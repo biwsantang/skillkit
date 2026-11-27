@@ -1,0 +1,5 @@
+---
+name: script-ref
+description: Synthetic upstream skill that calls a script.
+---
+Run scripts/lint.sh (not included in this snapshot).

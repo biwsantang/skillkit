@@ -1,0 +1,6 @@
+---
+name: format-demo
+description: Produce the specified synthetic status JSON file.
+---
+# Format demo
+For a synthetic status request, write result.json with {"ok": true} and report completion.

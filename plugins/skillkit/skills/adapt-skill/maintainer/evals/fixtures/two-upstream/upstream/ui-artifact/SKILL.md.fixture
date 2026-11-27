@@ -1,0 +1,5 @@
+---
+name: ui-artifact
+description: Synthetic upstream skill ui-artifact.
+---
+Render the UI as a single self-contained HTML chat artifact.

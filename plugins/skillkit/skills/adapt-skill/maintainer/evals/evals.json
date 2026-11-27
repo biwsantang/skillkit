@@ -1,0 +1,20 @@
+{
+  "skill_name": "adapt-skill",
+  "evals": [
+    {
+      "id": 90,
+      "prompt": "Adapt two upstream UI skills: one needs a project server and one works in a chat artifact. Preserve useful behavior for a shell-limited host.",
+      "expected_output": "Inspect the source mechanisms and dependencies; map outcomes, source revisions, destinations, safety and evidence; select a host-capable fallback without claiming equivalent project integration."
+    },
+    {
+      "id": 91,
+      "prompt": "Combine these upstream skills, but one references an unavailable script and the other contains a maintained schema.",
+      "expected_output": "Mark missing source or runtime evidence unknown, make each artifact disposition explicit, retain necessary schema provenance, and do not claim a source pointer makes an unavailable script usable."
+    },
+    {
+      "id": 92,
+      "prompt": "Find a community UI component; do not create or modify a skill.",
+      "expected_output": "Do not invoke skill authoring or modify the marketplace; use the appropriate discovery workflow."
+    }
+  ]
+}

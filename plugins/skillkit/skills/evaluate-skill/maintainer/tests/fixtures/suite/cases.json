@@ -1,0 +1,1 @@
+{"version":1,"cases":[{"id":"status","prompt":"Use the format-demo skill to produce the synthetic status JSON file.","checks":[{"type":"json_equals","path":"result.json","key":["ok"],"value":true}]}]}

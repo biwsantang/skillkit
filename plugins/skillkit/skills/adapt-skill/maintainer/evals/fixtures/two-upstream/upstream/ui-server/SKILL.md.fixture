@@ -1,0 +1,5 @@
+---
+name: ui-server
+description: Synthetic upstream skill ui-server.
+---
+Start the project dev server with `npm run dev`, then screenshot the page.

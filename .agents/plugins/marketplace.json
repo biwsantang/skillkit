@@ -1,0 +1,20 @@
+{
+  "name": "skillkit",
+  "interface": {
+    "displayName": "Skillkit"
+  },
+  "plugins": [
+    {
+      "name": "skillkit",
+      "source": {
+        "source": "local",
+        "path": "./plugins/skillkit"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

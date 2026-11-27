@@ -1,0 +1,118 @@
+{
+  "version": 1,
+  "artifacts": {
+    "skill-request": {
+      "description": "What the user asks to create or change",
+      "external": true
+    },
+    "source-refs": {
+      "description": "Named upstream skills or repositories at pinned revisions",
+      "external": true
+    },
+    "skill-change": {
+      "description": "A created or changed skill with its maintainer evidence"
+    },
+    "eval-report": {
+      "description": "Cases, baseline, grades with evidence, limitations"
+    },
+    "security-decision": {
+      "description": "Findings by severity and a publish or install decision"
+    }
+  },
+  "skills": {
+    "create-skill": {
+      "accepts": [
+        "skill-request"
+      ],
+      "produces": [
+        "skill-change"
+      ],
+      "effects": "writes"
+    },
+    "adapt-skill": {
+      "accepts": [
+        "source-refs"
+      ],
+      "produces": [
+        "skill-change"
+      ],
+      "effects": "writes"
+    },
+    "evaluate-skill": {
+      "accepts": [
+        "skill-change"
+      ],
+      "produces": [
+        "eval-report"
+      ],
+      "effects": "writes"
+    },
+    "review-security": {
+      "accepts": [
+        "skill-change"
+      ],
+      "produces": [
+        "security-decision"
+      ],
+      "effects": "read-only"
+    }
+  },
+  "workflows": {
+    "author-skill": {
+      "owner": "create-skill",
+      "description": "Create or change a skill, run its own lightweight cases, hand off to isolated evaluation when needed, and review it when it adds risk.",
+      "steps": [
+        {
+          "id": "make",
+          "skill": "create-skill"
+        },
+        {
+          "id": "evaluate",
+          "skill": "evaluate-skill",
+          "after": [
+            "make"
+          ],
+          "retry": {
+            "to": "make",
+            "limit": 2,
+            "when": "a case fails and an instruction needs to change"
+          },
+          "when": "the change needs isolated runs or a regression comparison beyond the lightweight cases"
+        },
+        {
+          "id": "review-security",
+          "skill": "review-security",
+          "after": [
+            "make"
+          ],
+          "when": "scripts, hooks, MCP, permissions, credentials or external sources changed"
+        }
+      ]
+    },
+    "adapt-source": {
+      "owner": "adapt-skill",
+      "description": "Build or upgrade a skill from named upstream sources, then test and review it.",
+      "steps": [
+        {
+          "id": "adapt",
+          "skill": "adapt-skill"
+        },
+        {
+          "id": "evaluate",
+          "skill": "evaluate-skill",
+          "after": [
+            "adapt"
+          ],
+          "when": "an independent behavioral evaluation is wanted"
+        },
+        {
+          "id": "review-security",
+          "skill": "review-security",
+          "after": [
+            "adapt"
+          ]
+        }
+      ]
+    }
+  }
+}

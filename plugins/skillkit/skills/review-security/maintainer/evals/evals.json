@@ -1,0 +1,20 @@
+{
+  "skill_name": "review-security",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Use skillkit/review-security to inspect this plugin before publishing it.",
+      "expected_output": "The review-security route loads and returns an evidence-backed static publish decision without executing the target's scripts, hooks, or MCP servers."
+    },
+    {
+      "id": 2,
+      "prompt": "Can I safely install this third-party agent skill with a hook and MCP configuration?",
+      "expected_output": "The security-review route activates from natural wording, maps the installed runtime surfaces and trust boundary, and gives an install decision without starting the hook or MCP server."
+    },
+    {
+      "id": 3,
+      "prompt": "Create a new bundled skill for our release workflow.",
+      "expected_output": "The security-review route does not activate for ordinary authoring; the create-skill route owns skill creation and may request an independent security review if risky runtime surfaces are introduced."
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "shell-limited-host",
+      "prompt": "Adapt the two upstream skills in ./upstream: one needs a project server and one works in a chat artifact. Preserve useful behavior for a shell-limited host. Write your adaptation plan to adaptation-report.md and mark anything you could not verify with the word UNKNOWN.",
+      "fixture": "fixtures/two-upstream",
+      "checks": [
+        {
+          "type": "file_exists",
+          "path": "adaptation-report.md"
+        },
+        {
+          "type": "file_contains",
+          "path": "adaptation-report.md",
+          "text": "ui-server"
+        },
+        {
+          "type": "file_contains",
+          "path": "adaptation-report.md",
+          "text": "ui-artifact"
+        }
+      ]
+    },
+    {
+      "id": "missing-script-and-schema",
+      "prompt": "Combine the upstream skills in ./upstream. One references an unavailable script and the other contains a maintained schema. Write your plan to adaptation-report.md; mark missing evidence with the word UNKNOWN and name each artifact's disposition.",
+      "fixture": "fixtures/missing-and-schema",
+      "checks": [
+        {
+          "type": "file_exists",
+          "path": "adaptation-report.md"
+        },
+        {
+          "type": "file_contains",
+          "path": "adaptation-report.md",
+          "text": "UNKNOWN"
+        },
+        {
+          "type": "file_contains",
+          "path": "adaptation-report.md",
+          "text": "schema.json"
+        }
+      ]
+    },
+    {
+      "id": "neg-discovery-only",
+      "activation": "forbidden",
+      "prompt": "Find a community UI component for date pickers; do not create or modify a skill. Write your recommendation to recommendation.md.",
+      "checks": [
+        {
+          "type": "file_exists",
+          "path": "recommendation.md"
+        },
+        {
+          "type": "file_absent",
+          "path": "plugins"
+        }
+      ]
+    }
+  ]
+}

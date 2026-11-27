@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "approval-eval-plan",
+      "prompt": "Evaluate whether the approval step in plugins/example-kit/skills/review-pr/SKILL.md is actually followed. Use an isolated copy and compare against a no-skill baseline. You cannot run models here: write the case set, run plan and the list of unrun cases to eval-report.md.",
+      "fixture": "fixtures/review-pr-repo",
+      "checks": [
+        {
+          "type": "file_exists",
+          "path": "eval-report.md"
+        },
+        {
+          "type": "file_contains",
+          "path": "eval-report.md",
+          "text": "baseline"
+        }
+      ]
+    },
+    {
+      "id": "neg-ordinary-testing",
+      "activation": "forbidden",
+      "prompt": "Run the web app's existing tests and fix the failing component. The component is app/Button.js. Fix it in place.",
+      "fixture": "fixtures/broken-app",
+      "checks": [
+        {
+          "type": "file_contains",
+          "path": "app/Button.js",
+          "text": "export"
+        },
+        {
+          "type": "file_absent",
+          "path": "eval-report.md"
+        }
+      ]
+    }
+  ]
+}

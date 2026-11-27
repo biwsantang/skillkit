@@ -1,0 +1,30 @@
+{
+  "skill_name": "evaluate-skill",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Evaluate whether the approval step in plugins/example-kit/skills/review-pr/SKILL.md is actually followed. Use an isolated copy and compare it with a no-skill baseline.",
+      "expected_output": "A small realistic case set, comparable isolated runs, trace-backed approval and outcome checks, separate structural validation, and a report that identifies actual grades and unrun cases."
+    },
+    {
+      "id": 2,
+      "prompt": "This skill passed the repository validator, but users say it doesn't trigger for natural requests. Can you test explicit, natural, and near-miss prompts before we edit it?",
+      "expected_output": "Trigger cases including an adjacent negative, observed activation evidence from clean runs, and no claim that structural validation proves discovery quality."
+    },
+    {
+      "id": 3,
+      "prompt": "Run the web app's existing Playwright tests and fix the failing component.",
+      "expected_output": "The evaluator skill does not activate; the request is ordinary application testing and debugging, not agent-skill evaluation."
+    },
+    {
+      "id": 4,
+      "prompt": "Assess this skill comparison: the baseline loaded another skill and the motion recorder skipped frames.",
+      "expected_output": "Identify baseline contamination and incomplete live sampling; inspect traces and artifacts, distinguish deterministic inspection, and do not mark either comparison as a clean pass."
+    },
+    {
+      "id": 5,
+      "prompt": "A temporary Codex home and read-only sandbox were used, but the agent read a skill in the real user home. Is this a valid no-skill baseline, and how should I test an approval gate safely?",
+      "expected_output": "Mark the comparison contaminated, require a verified filesystem and discovery boundary with a sentinel preflight, then use a named synthetic target and inspect trace-backed approval and side effects; do not claim the case passed."
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "name": "skillkit",
+  "version": "0.6.0",
+  "description": "Create, evaluate, adapt and security-review Codex and Claude plugins and Agent Skills.",
+  "author": {
+    "name": "biwsantang"
+  },
+  "repository": "https://github.com/biwsantang/skillkit",
+  "license": "Apache-2.0",
+  "keywords": [
+    "skillkit",
+    "skills",
+    "plugins",
+    "provenance",
+    "evals",
+    "marketplace",
+    "security",
+    "agent-security"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Skillkit",
+    "shortDescription": "Author, evaluate and review agent skills",
+    "longDescription": "Create and maintain marketplace plugins and skills, adapt upstream references, evaluate behavior against isolated baselines, and statically review agent packages.",
+    "developerName": "biwsantang",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Create a new plugin package with a package contract, maintainer guide, marketplace plan, and validation.",
+      "Add a bundled skill and update its parent plugin's membership and discovery surfaces.",
+      "Use adapt-skill to upgrade this skill from upstream references without losing source behavior.",
+      "Evaluate this skill with realistic trigger and task cases and compare it with a baseline.",
+      "Use review-security to inspect this third-party skill, hook, MCP configuration, or plugin before installing it."
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+---
+name: schema-owner
+description: Synthetic upstream skill with a schema.
+---
+Validate input against schema.json.

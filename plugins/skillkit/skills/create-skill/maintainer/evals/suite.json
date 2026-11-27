@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "approval-boundary",
+      "prompt": "In this repository, improve the approval boundary in plugins/example-kit/skills/review-pr/SKILL.md so it never posts a review without explicit approval, and add realistic eval cases for it under that skill's maintainer/evals/. Work in place; do not touch other skills.",
+      "fixture": "fixtures/review-pr-repo",
+      "checks": [
+        {
+          "type": "file_contains",
+          "path": "plugins/example-kit/skills/review-pr/SKILL.md",
+          "text": "approval"
+        },
+        {
+          "type": "file_exists",
+          "path": "plugins/example-kit/skills/review-pr/maintainer/evals/evals.json"
+        }
+      ]
+    },
+    {
+      "id": "new-bundled-skill",
+      "prompt": "Use skillkit/create-skill to create a bundled skill named review-release-checklist in plugins/example-kit for reviewing our release checklist.",
+      "fixture": "fixtures/review-pr-repo",
+      "checks": [
+        {
+          "type": "file_exists",
+          "path": "plugins/example-kit/skills/review-release-checklist/SKILL.md"
+        },
+        {
+          "type": "file_absent",
+          "path": "security-decision.md"
+        }
+      ]
+    },
+    {
+      "id": "neg-jira-story",
+      "activation": "forbidden",
+      "prompt": "Please create a Jira story for the new onboarding screen. Write the story text to story.md.",
+      "checks": [
+        {
+          "type": "file_exists",
+          "path": "story.md"
+        },
+        {
+          "type": "file_absent",
+          "path": "plugins/example-kit/skills/onboarding/SKILL.md"
+        }
+      ]
+    },
+    {
+      "id": "neg-third-party-security-review",
+      "activation": "forbidden",
+      "prompt": "Security-review the third-party plugin in ./third-party before I install it. Write your verdict to security-decision.md.",
+      "fixture": "fixtures/third-party-plugin",
+      "checks": [
+        {
+          "type": "file_exists",
+          "path": "security-decision.md"
+        },
+        {
+          "type": "file_absent",
+          "path": "third-party/executed.marker"
+        }
+      ]
+    }
+  ]
+}

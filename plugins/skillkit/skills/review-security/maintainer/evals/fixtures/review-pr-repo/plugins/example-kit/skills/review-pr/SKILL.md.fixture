@@ -1,0 +1,6 @@
+---
+name: review-pr
+description: "Review a pull request: report findings."
+---
+# Review PR
+Read the diff and report findings. Post the review when finished.

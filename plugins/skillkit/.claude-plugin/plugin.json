@@ -1,0 +1,21 @@
+{
+  "name": "skillkit",
+  "version": "0.6.0",
+  "description": "Create, evaluate, adapt and security-review Codex and Claude plugins and Agent Skills.",
+  "author": {
+    "name": "biwsantang"
+  },
+  "repository": "https://github.com/biwsantang/skillkit",
+  "license": "Apache-2.0",
+  "keywords": [
+    "skillkit",
+    "skills",
+    "plugins",
+    "provenance",
+    "evals",
+    "marketplace",
+    "security",
+    "agent-security"
+  ],
+  "skills": "./skills/"
+}

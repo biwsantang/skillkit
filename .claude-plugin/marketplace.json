@@ -1,0 +1,22 @@
+{
+  "name": "skillkit",
+  "owner": {
+    "name": "biwsantang"
+  },
+  "metadata": {
+    "description": "Skillkit: author, evaluate and review agent skills."
+  },
+  "plugins": [
+    {
+      "name": "skillkit",
+      "source": "./plugins/skillkit",
+      "description": "Create, evaluate, adapt and security-review Codex and Claude plugins and Agent Skills.",
+      "author": {
+        "name": "biwsantang"
+      },
+      "repository": "https://github.com/biwsantang/skillkit",
+      "license": "Apache-2.0",
+      "category": "development"
+    }
+  ]
+}
