@@ -1,9 +1,9 @@
 # Skillkit first beta candidate
 
-Candidate: Python distribution `biwsantang-skillkit` 0.7.0b1 and plugin
+Initial rehearsal: Python distribution `biwsantang-skillkit` 0.7.0b1 and plugin
 `skillkit` 0.6.16. They are independently versioned. Private tag `v0.7.0b1`
 points to `3257d697ef36568dfeb5842d2c186df935d1707a`. Nothing has been
-published to PyPI or released publicly.
+published to PyPI or released publicly at the time of that rehearsal.
 
 ## Product boundary
 

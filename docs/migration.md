@@ -4,7 +4,7 @@ The repository consolidates the local `skilllint`, `skill-actions`, and `skillki
 
 `skillkit`, `biwsantang-skillkit`, `skilllint`, and `skill-quality` currently invoke the same Python CLI. The latter two are temporary compatibility names. Behavioral evaluation is available as `skillkit eval` and uses an authenticated agent and disposable fixture; it does not establish a security boundary.
 
-The planned `biwsantang-skillkit` distribution is not published. Existing `skillkit` on PyPI belongs to another project. GitHub actions and the published marketplace have not been released or exercised on fresh hosted runners.
+The intended distribution is `biwsantang-skillkit`; the existing `skillkit` project on PyPI belongs to another owner. Hosted verification of the check action from a separate consumer repository remains outstanding.
 
 The Python package owns the sole evaluator implementation. It copies transitive Markdown-linked plugin files and records their hashes and modes, and checks them again after the run. Unlinked runtime dependencies are not automatically discovered. History-preserving consolidation and post-migration retirement of the separate local extractions are outstanding.
 
@@ -20,7 +20,7 @@ separately from those limitations; historical reports remain in `authoring/resul
 
 ## Release surface and compatibility
 
-The Python distribution and the Skillkit plugin have independent versions (currently 0.7.0b1 and 0.6.16 respectively); their numbers are not a compatibility assertion. Test a specific pair before release. The `skilllint` and `skill-quality` aliases are transitional; retire them only after checking real consumer usage, announcing a migration, and validating the replacement. The GitHub check action discovers `.skillkit.json` unless portable defaults are explicitly selected. It runs the marketplace validation engine, not the full semantic, behavioral, link, or security review performed or reported separately by `skillkit check`.
+The Python distribution and the Skillkit plugin have independent versions (currently 0.7.0b2 and 0.6.16 respectively); their numbers are not a compatibility assertion. Test a specific pair before release. The `skilllint` and `skill-quality` aliases are transitional; retire them only after checking real consumer usage, announcing a migration, and validating the replacement. The GitHub check action discovers `.skillkit.json` unless portable defaults are explicitly selected. It runs the marketplace validation engine, not the full semantic, behavioral, link, or security review performed or reported separately by `skillkit check`.
 
 The check action discovers the consumer's `.skillkit.json` by default; set
 `portable-defaults: 'true'` to opt out. An explicit `validation-policy-file`

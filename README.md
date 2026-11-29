@@ -1,16 +1,15 @@
 # Skillkit
 
-A Python toolkit and agent plugin for creating, validating, evaluating, and maintaining agent skills and marketplaces for Codex and Claude Code. This repository is in development; the distribution and GitHub actions are not published yet.
+A Python toolkit and agent plugin for creating, validating, evaluating, and maintaining agent skills and marketplaces for Codex and Claude Code. Skillkit is in beta.
 
-## Try the beta candidate
+## Try Skillkit
 
-The beta candidate is **not published yet**. From a reviewed local checkout,
-install [uv](https://docs.astral.sh/uv/) and run this in the repository you want
-to inspect (replace the path with your Skillkit checkout):
+Install [uv](https://docs.astral.sh/uv/) and run these commands in the repository
+you want to inspect:
 
 ```sh
-uvx --from /path/to/skillkit skillkit check
-uvx --from /path/to/skillkit skillkit inventory
+uvx --from biwsantang-skillkit==0.7.0b2 skillkit check
+uvx --from biwsantang-skillkit==0.7.0b2 skillkit inventory
 ```
 
 `check` reports structural checks, links, and advisory prose findings separately.
@@ -18,41 +17,36 @@ It does not claim that an agent ran the skill, that behavior was evaluated, or
 that a security review was performed. `inventory` reports files, not installed
 skills. Use `skillkit check --help` for output formats and host-specific options.
 
-For repeated use, run `uv tool install /path/to/skillkit` and then `skillkit
-check` in the target repository. After publication, the intended zero-install
-command is `uvx --from biwsantang-skillkit==0.7.0b1 skillkit check`; it will not
-work from PyPI until this candidate is actually published. To use a reviewed
-public Git commit instead, use `uvx --from
-'git+https://github.com/biwsantang/skillkit@COMMIT' skillkit check` after that
-commit is available remotely. The old `skilllint` and `skill-quality` commands
-are transitional aliases.
+For repeated use, run `uv tool install biwsantang-skillkit==0.7.0b2` and then
+`skillkit check` in the target repository. To use a local checkout instead, run
+`uvx --from /path/to/skillkit skillkit check`. The old `skilllint` and
+`skill-quality` commands are transitional aliases.
 
 ## Install the agent plugin
 
-For a local marketplace checkout, configure and install the plugin with the
-host you use. Replace the path with the absolute path to the Skillkit checkout:
+Configure the marketplace and install the plugin with the host you use:
 
 ```sh
 # Codex
-codex plugin marketplace add /path/to/skillkit
+codex plugin marketplace add biwsantang/skillkit
 codex plugin add skillkit@skillkit
 
 # Claude Code
-claude plugin marketplace add /path/to/skillkit
+claude plugin marketplace add biwsantang/skillkit
 claude plugin install skillkit@skillkit
 ```
 
-Start a new session after installation. The plugin and CLI are distributed
-separately: installing the plugin does not install the Python CLI. The plugin's
-skills can guide work without the CLI, but automated checks must be reported as
-unverified if they are not run. After a public repository release, a reviewed
-repository URL or commit can replace the local marketplace path.
+A local marketplace checkout can also be used as the source. Start a new session
+after installation. The plugin and CLI are distributed separately: installing
+the plugin does not install the Python CLI. The plugin's skills can guide work
+without the CLI, but automated checks must be reported as unverified if they
+are not run.
 
 ## Products
 
 - `src/skillkit/`: shared Python validation, policy, reporting, and evaluation runner. `skillkit check`, `lint`, `inventory`, and `explain` run static operations; `skillkit eval` runs trusted behavioral cases in disposable fixtures using an authenticated agent; a fixture alone is not a security boundary.
 - `plugins/skillkit/`: five agent-facing skills for creation, improvement, adaptation, behavioral evaluation, and security review. A plugin can be used without installing the CLI; report automated checks as unverified when they were not run.
-- `actions/check/` and `actions/release/`: GitHub automation. The check action installs a specified `biwsantang-skillkit` release; it cannot install an unpublished version from PyPI.
+- `actions/check/` and `actions/release/`: GitHub automation. The check action installs a specified `biwsantang-skillkit` release from PyPI.
 
 For source-quality rule defaults, configuration, and limits, see [the rule guide](docs/rules.md).
 
