@@ -2,6 +2,12 @@
 
 Skillkit checks observed source patterns. These findings do not prove instruction quality, security, or agent behavior, and Skillkit does not rewrite an instruction's meaning.
 
+`allowed-tools` is an experimental Agent Skills field. Skillkit warns when it
+is present because tool pre-approvals should be uncommon, justified, and narrow;
+review the actual host semantics and permissions. Repositories may promote the
+`allowed-tools` rule to `error` or turn it off through the severity policy.
+The warning does not claim that the field is invalid.
+
 ## Source and structure
 
 | Rule | Default | Scope | Behavior |

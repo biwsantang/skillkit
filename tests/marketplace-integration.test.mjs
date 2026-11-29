@@ -142,6 +142,14 @@ test('shared rule results are stable for portable marketplace fixtures', t => {
   compare('FAIL');
 });
 
+test('allowed-tools warns by default and can be enforced by policy', t => {
+  const { write, run, cwd } = fixture(t);
+  write('bundles/example/skills/reference/SKILL.md', '---\nname: reference\ndescription: test\nallowed-tools: Bash(git:*) Read\n---\nBody.\n');
+  assert.match(run(), /Review allowed-tools grants/);
+  write('policy.json', { rules: { 'allowed-tools': 'error' } });
+  assert.throws(() => run({ MARKETPLACE_VALIDATION_POLICY: path.join(cwd, 'policy.json') }), /Review allowed-tools grants/);
+});
+
 test('rules fail each isolated mutation', async t => {
   const cases = [
     ['manifest name', f => f.write('bundles/example/.codex-plugin/plugin.json', {name:'wrong',version:'1.0.0',skills:'./skills/'})],
@@ -151,7 +159,6 @@ test('rules fail each isolated mutation', async t => {
     ['codex catalog path', f => f.write('.agents/plugins/marketplace.json',{plugins:[{name:'example',source:{path:'wrong'}}]})],
     ['claude catalog path', f => f.write('.claude-plugin/marketplace.json',{plugins:[{name:'example',source:'wrong'}]})],
     ['skill name', f => f.write('bundles/example/skills/reference/SKILL.md','---\nname: wrong\ndescription: test\n---\nBody.\n')],
-    ['allowed tools', f => f.write('bundles/example/skills/reference/SKILL.md','---\nname: reference\ndescription: test\nallowed-tools: bash\n---\nBody.\n')],
     ['external runtime link', f => f.write('bundles/example/skills/reference/SKILL.md','---\nname: reference\ndescription: test\n---\n[bad](../outside)\n')],
     ['missing skills directory', f => fs.renameSync(path.join(f.cwd,'bundles/example/skills'),path.join(f.cwd,'bundles/example/not-skills'))],
     ['root skills directory', f => fs.mkdirSync(path.join(f.cwd,'skills'))],

@@ -64,7 +64,11 @@ def _check_name(ctx: Context, skill: Path, relative: str, front: str) -> None:
     if frontmatter_field(front, "name") != name:
         ctx.findings.fail(ids.SKILL_NAME, relative, "SKILL.md name must match folder")
     if re.search(r"^allowed-tools:", front, re.M):
-        ctx.findings.fail(ids.ALLOWED_TOOLS, relative, "SKILL.md must not declare allowed-tools")
+        ctx.findings.warn(
+            ids.ALLOWED_TOOLS,
+            relative,
+            "Review allowed-tools grants; use only when necessary and scope them narrowly",
+        )
     if not NAME_PATTERN.fullmatch(name) or len(name) > MAX_NAME_LENGTH:
         ctx.findings.fail(ids.SKILL_TAXONOMY, relative, "Invalid skill name")
 

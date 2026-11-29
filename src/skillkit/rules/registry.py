@@ -147,7 +147,12 @@ _BUILT_IN = (
         ids.SPEC, "The skill breaks the Agent Skills specification (frontmatter, fields, limits)."
     ),
     _spec(ids.SKILL_NAME, "The `name` in SKILL.md must match its folder."),
-    _spec(ids.ALLOWED_TOOLS, "SKILL.md must not declare `allowed-tools`."),
+    Rule(
+        ids.ALLOWED_TOOLS,
+        "specification",
+        "warn",
+        "Review experimental `allowed-tools` grants; use them only when justified.",
+    ),
     _spec(
         ids.SKILL_TAXONOMY,
         "The skill name is not lowercase hyphenated words within the length limit.",
