@@ -1,5 +1,11 @@
 # Skillkit first beta candidate
 
+On 2026-11-29, version 0.7.0b3 was published to PyPI and GitHub as a
+prerelease. A clean PyPI install and a GitHub-hosted check action in a separate
+consumer repository passed. The consumer verification repository was archived.
+A Codex plugin installation from the public tag also passed. The initial 0.7.0b1
+rehearsal and its remaining limitations are recorded below.
+
 Initial rehearsal: Python distribution `biwsantang-skillkit` 0.7.0b1 and plugin
 `skillkit` 0.6.16. They are independently versioned. Private tag `v0.7.0b1`
 points to `3257d697ef36568dfeb5842d2c186df935d1707a`. Nothing has been

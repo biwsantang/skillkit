@@ -48,6 +48,15 @@ are not run.
 - `plugins/skillkit/`: five agent-facing skills for creation, improvement, adaptation, behavioral evaluation, and security review. A plugin can be used without installing the CLI; report automated checks as unverified when they were not run.
 - `actions/check/` and `actions/release/`: GitHub automation. The check action installs a specified `biwsantang-skillkit` release from PyPI.
 
+To run the check action after checking out your repository in GitHub Actions:
+
+```yaml
+- uses: biwsantang/skillkit/actions/check@v0.7.0b3
+  with:
+    version: 0.7.0b3
+    comment: 'false'
+```
+
 For source-quality rule defaults, configuration, and limits, see [the rule guide](docs/rules.md).
 
 ## Configuration

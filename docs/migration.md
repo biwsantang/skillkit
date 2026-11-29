@@ -4,7 +4,7 @@ The repository consolidates the local `skilllint`, `skill-actions`, and `skillki
 
 `skillkit`, `biwsantang-skillkit`, `skilllint`, and `skill-quality` currently invoke the same Python CLI. The latter two are temporary compatibility names. Behavioral evaluation is available as `skillkit eval` and uses an authenticated agent and disposable fixture; it does not establish a security boundary.
 
-The intended distribution is `biwsantang-skillkit`; the existing `skillkit` project on PyPI belongs to another owner. Hosted verification of the check action from a separate consumer repository remains outstanding.
+The intended distribution is `biwsantang-skillkit`; the existing `skillkit` project on PyPI belongs to another owner. The check action passed a hosted run from a separate consumer repository using the published 0.7.0b3 package.
 
 The Python package owns the sole evaluator implementation. It copies transitive Markdown-linked plugin files and records their hashes and modes, and checks them again after the run. Unlinked runtime dependencies are not automatically discovered. History-preserving consolidation and post-migration retirement of the separate local extractions are outstanding.
 
@@ -26,4 +26,4 @@ The check action discovers the consumer's `.skillkit.json` by default; set
 `portable-defaults: 'true'` to opt out. An explicit `validation-policy-file`
 takes precedence over either choice. Its real installed-package marketplace
 validation, report and SARIF behavior are covered by
-`tests/actions/test_installed_marketplace.py`; hosted execution remains unverified.
+`tests/actions/test_installed_marketplace.py`. A separate hosted consumer run also passed with 0.7.0b3.
