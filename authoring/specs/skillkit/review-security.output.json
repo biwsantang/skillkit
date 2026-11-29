@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "default": "review",
+  "targets": {
+    "review": {"destination": "conversation", "format": "markdown"}
+  }
+}

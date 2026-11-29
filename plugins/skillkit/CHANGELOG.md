@@ -2,6 +2,31 @@
 
 Versioned independently of the actions package. Tag prefix: `skillkit-v`.
 
+## 0.6.16 - 2026-11-29
+
+- Bring the essential naming review decisions into the improvement entry point.
+
+## 0.6.15 - 2026-11-29
+
+- Make scope ambiguity and existing authorization explicit in naming reviews.
+
+## 0.6.14 - 2026-11-29
+
+- Refine naming decisions to use the selected catalog and distinguish evidence,
+  assumptions, scope, and independent entry points.
+
+## 0.6.13 - 2026-11-28
+
+- Integrate natural naming, naming-family review, and capability-preserving
+  consolidation into existing authoring and discovery guidance.
+
+## 0.6.11 - 2026-11-28
+
+- Simplify trusted evaluations with disposable local fixtures, optional baselines,
+  and separate task, skill-selection, comparison, and environment evidence.
+- Remove the dedicated observer and network-policy machinery. Stronger isolation
+  must be established separately for untrusted or high-risk evaluations.
+
 ## 0.6.0 - 2026-11-23
 
 - `create-skill`: the check that a skill is warranted is now step 2 of one ordered

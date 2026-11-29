@@ -5,6 +5,25 @@ skills to finish one job. A plugin is a package of capabilities. It is not a wor
 engine. Compose skills so each one has a clear job, hands off small verifiable results,
 and still works when installed alone.
 
+For substantial design or review, use [visual design](visual-design.md) to show
+the journey and capability ownership in the smallest useful form.
+
+## Start with Outcomes and Journeys
+
+For a new plugin or a material change to its membership, shared contracts, or
+journeys, first record its intent and non-goals, representative user journeys,
+and the capabilities each journey needs. Map each capability to an owner and
+note gaps and overlaps before deciding whether to reuse, extend, merge, split,
+or add skills. Review adjacent plugins when a journey crosses their boundaries.
+Keep this proportionate: a short table suffices for a small plugin. Store the
+reasoning in existing maintainer evidence, not mandatory runtime frontmatter.
+
+Capture shared terms, artifacts, state, invariants, permissions, and recovery
+only where relevant. Distinguish a required capability from an optional
+recommendation, a consumed artifact, and a complementary skill. Skills may
+cooperate through shared context without automatic invocation. Check producers
+and consumers when a shared contract changes.
+
 ## Draw Boundaries by Capability
 
 Split along capabilities a user could ask for on their own, not along the steps of one
@@ -85,7 +104,7 @@ a single capable agent with the same tools shows a gap the layer closes.
 ## Share Knowledge Without Sharing Files
 
 Skills may not read each other's files or plugin-root files. When several skills need the
-same facts, keep the canonical text in the plugin's `maintainer/` material and adapt it
+same facts, keep the canonical text in the plugin's repository authoring material and adapt it
 into each owning skill's local references, as
 [`skill-design/generated-skill-output-rules.md`](skill-design/generated-skill-output-rules.md)
 describes. Record in the maintainer guide which skills carry a copy, so a change to the
@@ -95,7 +114,7 @@ drift apart, when two descriptions overlap, or when a handoff names a skill that
 
 ## Declare the Composition (Optional)
 
-A plugin with a named workflow may keep a `maintainer/composition.json`. It records, as data,
+A plugin with a named workflow may keep a `authoring/specs/<plugin>/composition.json`. It records, as data,
 what each skill accepts and produces and which steps chain them. No host runs it, and it
 never ships as runtime guidance. Its value is that a checker can read it and a reviewer
 can see it.
@@ -117,7 +136,7 @@ user's request. A step must accept something its earlier steps produce or someth
 external. A loop is a `retry` with a limit from 1 to 10, because a workflow cannot contain
 a cycle any other way. Each workflow names its owner, a skill or `request`.
 
-With `composition-checks` on, `skill-quality check` validates the file and reports
+With `composition-checks` on, `skillkit check` validates the file and reports
 mistakes as errors. Run `evaluate-skill/scripts/render_workflow.py` on it to get a
 page with a diagram and a table to show the user before changing a workflow. Without that
 skill, list the steps in a table by hand: step, skill, what it follows, what it accepts and
@@ -125,8 +144,11 @@ produces.
 
 ## Prove the Composition
 
-Passing skills one by one does not show the plugin works. Add cases to the plugin's
-maintainer evals for:
+Passing skills one by one does not show the plugin works. For each material plugin design or composition change, define at least one
+representative end-to-end journey and an applicable failure, interruption, or
+recovery case against expectations independent of the instructions. Run them
+in an isolated fixture where applicable; record evidence or explicitly mark
+them unrun or inconclusive. Add cases to the plugin's maintainer evals for:
 
 - the right skills are selected, and unneeded ones are not;
 - the order and the conditions between steps hold;
@@ -135,7 +157,7 @@ maintainer evals for:
 - the end-to-end outcome, measured against a single agent without the composition.
 
 With a composition file, `evaluate-skill/scripts/composition_to_evals.py` drafts these
-cases (without that skill, write one case per item above by hand), and `skill-quality check`
+cases (without that skill, write one case per item above by hand), and `skillkit check`
 with `composition-checks` advises when a workflow lacks one.
 Today a reviewer grades them from the traces, because the runner records selection as an
 unordered set and cannot yet compare against a single agent. See

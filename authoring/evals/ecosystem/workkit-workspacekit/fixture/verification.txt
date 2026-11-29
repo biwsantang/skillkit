@@ -1,0 +1,1 @@
+FAILED: tests/test_checkout.py::test_total; expected 10, got 0.

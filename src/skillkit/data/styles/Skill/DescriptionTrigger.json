@@ -1,0 +1,13 @@
+{
+  "extends": "required",
+  "level": "warning",
+  "scope": "description",
+  "message": "Description should say when to use the skill (for example \"Use when ...\").",
+  "tokens": [
+    "\\buse (?:this |the )?(?:skill )?(?:when|for|to|if|before|after)\\b",
+    "\\bwhen\\b",
+    "\\bwhenever\\b",
+    "\\bif the user\\b",
+    "\\btriggers?\\b"
+  ]
+}

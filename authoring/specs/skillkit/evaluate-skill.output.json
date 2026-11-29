@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "default": "evaluation",
+  "targets": {
+    "evaluation": {"destination": "conversation", "format": "markdown"},
+    "contract-page": {
+      "destination": "file",
+      "format": "markdown",
+      "renderer": "scripts/render_contract.py"
+    }
+  }
+}

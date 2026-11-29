@@ -1,0 +1,15 @@
+{
+  "extends": "existence",
+  "level": "error",
+  "scope": "heading",
+  "message": "Placeholder '%s' must be resolved before publishing.",
+  "tokens": [
+    "TODO",
+    "TBD",
+    "FIXME",
+    "XXX",
+    "lorem ipsum",
+    "coming soon"
+  ],
+  "ignorecase": false
+}

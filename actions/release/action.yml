@@ -1,0 +1,73 @@
+name: Marketplace Release
+description: Prepare, verify, publish, or synchronize a fixed Codex and Claude marketplace release.
+branding:
+  icon: package
+  color: blue
+inputs:
+  release-operation:
+    description: 'preview (every flow), or prepare, verify-pr, verify-main, sync or publish (flow candidate-pr only). Write operations require a token.'
+    required: true
+  repository-directory:
+    description: Checked-out consumer repository with complete branch and tag history.
+    required: false
+    default: .
+  release-config-file:
+    description: Optional data-only JSON policy relative to the consumer checkout. Empty uses generic defaults.
+    required: false
+    default: ''
+  source-reference:
+    description: Optional fetched source reference for preview or prepare, including a hotfix branch.
+    required: false
+    default: ''
+  github-token:
+    description: Consumer repository token for prepare, sync, or publish; never needed for read-only operations.
+    required: false
+    default: ''
+outputs:
+  release-status:
+    description: ready, no-release, or needs-sync for preparation operations.
+    value: ${{ steps.release.outputs.release-status }}
+  release-plan-file:
+    description: Temporary preview JSON path; the signed candidate contains the durable release record.
+    value: ${{ steps.release.outputs.release-plan-file }}
+  release-version:
+    description: Proposed or successfully published semantic version.
+    value: ${{ steps.release.outputs.release-version }}
+  source-revision:
+    description: Fixed integration source SHA selected during preparation.
+    value: ${{ steps.release.outputs.source-revision }}
+  pull-request-url:
+    description: Created or reused candidate or synchronization PR.
+    value: ${{ steps.release.outputs.pull-request-url }}
+  release-required:
+    description: Whether verification or publication found a release.
+    value: ${{ steps.release.outputs.release-required }}
+runs:
+  using: composite
+  steps:
+    - name: Set up the pinned Node runtime
+      uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+      with:
+        node-version: 24.18.0
+    - name: Install action-owned preview dependencies
+      shell: bash
+      env:
+        ACTION_DIRECTORY: ${{ github.action_path }}
+      run: npm ci --prefix "$ACTION_DIRECTORY/tooling" --legacy-peer-deps --ignore-scripts --no-audit --no-fund
+    - name: Install the pinned publisher
+      if: inputs.release-operation == 'publish'
+      shell: bash
+      env:
+        ACTION_DIRECTORY: ${{ github.action_path }}
+      run: npm ci --install-links --prefix "$ACTION_DIRECTORY/publisher" --ignore-scripts --no-audit --no-fund
+    - name: Run the marketplace operation
+      id: release
+      shell: bash
+      env:
+        ACTION_DIRECTORY: ${{ github.action_path }}
+        MARKETPLACE_ROOT: ${{ inputs.repository-directory }}
+        MARKETPLACE_RELEASE_CONFIG: ${{ inputs.release-config-file }}
+        MARKETPLACE_SOURCE_REFERENCE: ${{ inputs.source-reference }}
+        MARKETPLACE_OPERATION: ${{ inputs.release-operation }}
+        MARKETPLACE_GITHUB_TOKEN: ${{ inputs.github-token }}
+      run: node "$ACTION_DIRECTORY/run.mjs"

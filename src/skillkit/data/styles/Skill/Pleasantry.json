@@ -1,0 +1,8 @@
+{
+  "extends": "existence",
+  "level": "suggestion",
+  "scope": "text",
+  "message": "Review the phrase '%s' for unnecessary instruction text.",
+  "tokens": ["please kindly"],
+  "ignorecase": true
+}

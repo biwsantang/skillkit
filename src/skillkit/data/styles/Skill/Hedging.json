@@ -1,0 +1,19 @@
+{
+  "extends": "existence",
+  "level": "warning",
+  "scope": "text",
+  "message": "Hedge '%s' weakens an instruction. State what to do.",
+  "tokens": [
+    "should probably",
+    "might want to",
+    "may want to",
+    "perhaps",
+    "maybe",
+    "possibly",
+    "try to",
+    "if possible",
+    "it is recommended",
+    "it might be a good idea",
+    "ideally"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../schemas/policy.schema.json",
+  "extends": "default",
+  "rules": {
+    "size": "off",
+    "size-read": "off",
+    "runtime-boundary-legacy": "off"
+  }
+}

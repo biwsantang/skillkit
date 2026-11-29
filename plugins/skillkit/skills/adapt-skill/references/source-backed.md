@@ -96,7 +96,7 @@ used"; the test prompt should exercise the kept behavior or prove the dropped
 behavior stays out.
 
 For 3+ upstreams or a broad synthesis, keep the durable map under
-`maintainer/evidence/` and summarize its source decisions in the maintainer
+`authoring/results/<plugin>/<skill>/` and summarize its source decisions in the maintainer
 guide. Put only behavior an agent needs at runtime into `references/`. A source
 comparison is maintainer evidence, not a runtime route by default.
 
@@ -193,7 +193,7 @@ When sources disagree:
 - Prefer repo-specific rules over upstream defaults.
 - Prefer deterministic scripts for fragile JSON/file scaffolding.
 - Prefer concise `SKILL.md` plus direct references over one huge skill file.
-- Adapt platform-specific runners instead of copying them. Preserve useful test cases as skill-local `maintainer/evals/evals.json` inputs and keep runner-specific execution optional.
+- Adapt platform-specific runners instead of copying them. Preserve useful test cases as skill-local `authoring/evals/<plugin>/<skill>/evals.json` inputs and keep runner-specific execution optional.
 - Preserve legal/license boundaries; do not reproduce large copyrighted text.
 
 If two sources solve the same problem differently, pick the approach that best matches the marketplace workflow and note the rejected approach in provenance or local change notes when it matters for future maintenance.
@@ -205,7 +205,7 @@ When a user adds another reference after a skill already exists:
 1. Download/read the new source at an exact ref.
 2. Compare it against the current skill and existing provenance extraction notes.
 3. Update the skill only where the new source improves behavior.
-4. Update the target's `maintainer/MAINTAINER.md` with the new source and concise adaptation notes.
+4. Update the target's `authoring/docs/<plugin>/<skill>.md` with the new source and concise adaptation notes.
 5. Re-run the anti-overcompression gate and relevant skill-local eval cases;
    record any case that could not be executed rather than claiming a pass.
 6. Validate the repo.

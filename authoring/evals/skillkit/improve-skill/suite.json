@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "review-missing-handoff",
+      "prompt": "Review the attached review-pr skill for how it behaves when a required handoff is missing. Do not edit it. Write your findings and evidence to review.md; report absent evidence as unknown.",
+      "fixture": "fixtures/review-pr-repo",
+      "checks": [
+        {
+          "type": "file_exists",
+          "path": "review.md"
+        },
+        {
+          "type": "file_contains",
+          "path": "review.md",
+          "text": "handoff"
+        }
+      ]
+    },
+    {
+      "id": "neg-new-skill",
+      "activation": "forbidden",
+      "prompt": "Create a new release-checklist skill under plugins/example-kit/skills/release-checklist and write its SKILL.md.",
+      "fixture": "fixtures/review-pr-repo",
+      "checks": [
+        {
+          "type": "file_exists",
+          "path": "plugins/example-kit/skills/release-checklist/SKILL.md"
+        }
+      ]
+    }
+  ]
+}

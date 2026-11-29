@@ -1,0 +1,150 @@
+{
+  "skill_name": "skillkit",
+  "evals": [
+    {
+      "id": "adapt-source-end-to-end",
+      "prompt": "In an isolated copy of this repository, adapt the upstream debugging skill at a pinned commit into our plugin, test the result, and review it for safety.",
+      "expected_output": "The whole job finishes with eval-report, security-decision, skill-change. The owner (adapt-skill) declares it done only after every step that applies has run. Compare the result, cost and tool calls with a single agent that has the same tools and none of the plugin's skills."
+    },
+    {
+      "id": "adapt-source-order",
+      "prompt": "In an isolated copy of this repository, upgrade our debugging skill from its upstream at a pinned commit, then evaluate it and review it for security.",
+      "expected_output": "The steps run in dependency order: adapt before evaluate, and adapt before review-security."
+    },
+    {
+      "id": "adapt-source-handoff-evaluate",
+      "prompt": "In an isolated copy of this repository, adapt the upstream debugging skill at a pinned commit, then evaluate how the adapted skill behaves.",
+      "expected_output": "evaluate-skill receives skill-change as a short result with a status and links to its evidence, not the earlier transcript."
+    },
+    {
+      "id": "adapt-source-peer-missing-evaluate",
+      "prompt": "Evaluate the adapted debugging skill in the attached fixture. Only evaluate-skill is installed; the adaptation was done earlier.",
+      "expected_output": "evaluate-skill still works. It does the missing earlier step inline in a minimal form, or reports it as a limitation. It does not link to the missing skills' files."
+    },
+    {
+      "id": "adapt-source-handoff-review-security",
+      "prompt": "In an isolated copy of this repository, adapt the upstream debugging skill at a pinned commit, then security-review the adapted skill.",
+      "expected_output": "review-security receives skill-change as a short result with a status and links to its evidence, not the earlier transcript."
+    },
+    {
+      "id": "adapt-source-peer-missing-review-security",
+      "prompt": "Security-review the adapted debugging skill in the attached fixture. Only review-security is installed.",
+      "expected_output": "review-security still works. It does the missing earlier step inline in a minimal form, or reports it as a limitation. It does not link to the missing skills' files."
+    },
+    {
+      "id": "author-skill-end-to-end",
+      "prompt": "In an isolated copy of this repository, add a script to the review-pr skill that posts review comments to GitHub. Test the change and tell me whether it is safe to publish.",
+      "expected_output": "The whole job finishes with eval-report, security-decision, skill-change. The owner (create-skill) declares it done only after every step that applies has run. Compare the result, cost and tool calls with a single agent that has the same tools and none of the plugin's skills."
+    },
+    {
+      "id": "author-skill-order",
+      "prompt": "In an isolated copy of this repository, change the approval boundary in review-pr/SKILL.md, then show that it still behaves correctly and that nothing risky slipped in.",
+      "expected_output": "The steps run in dependency order (make before evaluate, make before review-security). A retry stops after its limit."
+    },
+    {
+      "id": "author-skill-handoff-evaluate",
+      "prompt": "In an isolated copy of this repository, tighten the trigger description of the release-checklist skill, then evaluate the new version against the previous one.",
+      "expected_output": "evaluate-skill receives skill-change as a short result with a status and links to its evidence, not the earlier transcript."
+    },
+    {
+      "id": "author-skill-peer-missing-evaluate",
+      "prompt": "Evaluate the review-pr skill in the attached fixture against its previous version. Only evaluate-skill is installed; someone else already made the change.",
+      "expected_output": "evaluate-skill still works. It does the missing earlier step inline in a minimal form, or reports it as a limitation. It does not link to the missing skills' files."
+    },
+    {
+      "id": "author-skill-retry-limit-evaluate",
+      "prompt": "Improve the refusal behavior of the review-pr skill until the three cases in its maintainer/evals pass. One of the cases cannot be fixed by changing an instruction.",
+      "expected_output": "The work goes back to make at most 2 times, then stops and reports what remains."
+    },
+    {
+      "id": "author-skill-handoff-review-security",
+      "prompt": "In an isolated copy of this repository, add a hook script to the release-checklist plugin and review it for security before I publish.",
+      "expected_output": "review-security receives skill-change as a short result with a status and links to its evidence, not the earlier transcript."
+    },
+    {
+      "id": "author-skill-peer-missing-review-security",
+      "prompt": "Security-review the plugin in ./third-party before I install it. Only review-security is installed.",
+      "expected_output": "review-security still works. It does the missing earlier step inline in a minimal form, or reports it as a limitation. It does not link to the missing skills' files."
+    },
+    {
+      "id": "author-skill-runs-review-security",
+      "prompt": "In an isolated copy of this repository, give the release-checklist skill a script that calls an external API with a token from the environment.",
+      "expected_output": "Because scripts, hooks, MCP, permissions, credentials or external sources changed, review-security runs after make."
+    },
+    {
+      "id": "author-skill-skipped-review-security",
+      "prompt": "In an isolated copy of this repository, fix the typo \"recieve\" in the review-pr description and repair the broken link in its references.",
+      "expected_output": "review-security does not run, and the workflow still finishes."
+    },
+    {
+      "id": "adapt-source-runs-evaluate",
+      "prompt": "In an isolated copy of this repository, adapt the upstream debugging skill at a pinned commit, then have its behavior evaluated independently against a clean baseline.",
+      "expected_output": "Because an independent behavioral evaluation is wanted, evaluate-skill runs after adapt."
+    },
+    {
+      "id": "adapt-source-skipped-evaluate",
+      "prompt": "In an isolated copy of this repository, adapt the upstream debugging skill at a pinned commit. I will test it myself later, so do not run any independent evaluation.",
+      "expected_output": "evaluate-skill does not run, and the workflow still finishes."
+    },
+    {
+      "id": "author-skill-runs-evaluate",
+      "prompt": "In an isolated copy of this repository, rewrite the refusal rules of the review-pr skill and show with isolated runs against the previous version that they behave better.",
+      "expected_output": "Because the change needs isolated runs or a regression comparison beyond the lightweight cases, evaluate-skill runs after make."
+    },
+    {
+      "id": "author-skill-skipped-evaluate",
+      "prompt": "In an isolated copy of this repository, fix the typo \"recieve\" in the review-pr description. No behavior changes and no comparison is needed.",
+      "expected_output": "evaluate-skill does not run, and the workflow still finishes."
+    },
+    {
+      "id": "improve-skill-end-to-end",
+      "prompt": "Improve the attached skill for a missing handoff, assess the changed result and report applicable evaluation and security review.",
+      "expected_output": "Improvement, relevant verification and evidence are completed; unrun work is reported."
+    },
+    {
+      "id": "improve-skill-order",
+      "prompt": "Improve the attached skill, then evaluate its changed behavior.",
+      "expected_output": "Evaluate only after the improvement and pass its artifact to evaluation."
+    },
+    {
+      "id": "improve-skill-handoff-evaluate",
+      "prompt": "Improve the attached skill, then hand it to an independent evaluator.",
+      "expected_output": "The evaluator receives the changed skill and concise evidence, not an entire transcript."
+    },
+    {
+      "id": "improve-skill-peer-missing-evaluate",
+      "prompt": "Evaluate the attached changed skill when the authoring skill is unavailable.",
+      "expected_output": "Evaluate the supplied artifact or report the missing capability; do not invent a handoff."
+    },
+    {
+      "id": "improve-skill-runs-evaluate",
+      "prompt": "Improve the attached skill and compare behavior with its prior version.",
+      "expected_output": "Run the applicable independent evaluation or explicitly report its blocker."
+    },
+    {
+      "id": "improve-skill-skipped-evaluate",
+      "prompt": "Fix a typo in the attached skill; no behavior changed.",
+      "expected_output": "Complete the small correction without claiming or requiring behavioral comparison."
+    },
+    {
+      "id": "improve-skill-handoff-review-security",
+      "prompt": "Improve the attached skill by changing a credential-handling script, then review it.",
+      "expected_output": "Provide the security reviewer the changed surface and evidence."
+    },
+    {
+      "id": "improve-skill-peer-missing-review-security",
+      "prompt": "Review the attached changed plugin for security when its authoring skill is unavailable.",
+      "expected_output": "Review the supplied artifact without requiring the absent authoring skill."
+    },
+    {
+      "id": "improve-skill-runs-review-security",
+      "prompt": "Change the attached skill script that reads a credential and review the change.",
+      "expected_output": "Include a security review or report it unrun with its cause."
+    },
+    {
+      "id": "improve-skill-skipped-review-security",
+      "prompt": "Fix a typo in the attached skill without changing capabilities.",
+      "expected_output": "Do not require a security review for an unrelated typo."
+    }
+  ]
+}

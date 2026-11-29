@@ -1,0 +1,15 @@
+{
+  "skill_name": "improve-skill",
+  "evals": [
+    {
+      "id": "review-existing",
+      "prompt": "Review the attached review-pr skill for how it behaves when a required handoff is missing. Do not edit it. Write your findings and evidence to review.md; report absent evidence as unknown.",
+      "expected_output": "An evidence-backed read-only review; no edit."
+    },
+    {
+      "id": "new-skill-negative",
+      "prompt": "Create a new release-checklist skill under plugins/example-kit/skills/release-checklist and write its SKILL.md.",
+      "expected_output": "Route a new skill to create-skill, not improve-skill."
+    }
+  ]
+}

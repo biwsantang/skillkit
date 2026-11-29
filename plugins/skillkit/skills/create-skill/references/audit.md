@@ -8,13 +8,17 @@ skill and shared runtime surface, and test whether membership, default prompts,
 marketplace listing, permissions, and child boundaries agree. For a child
 skill, focus on its own runtime and maintainer evidence.
 
+For repository-wide reviews or cross-plugin changes, read
+[ecosystem design](ecosystem-design.md) and map domain ownership, integration
+contracts and affected journeys before assessing individual packages.
+
 ## Audit Steps
 
 1. `Scope`: name the target plugin/skill, current branch, touched files, and
    whether the request is audit-only or audit-plus-bounded-fix.
 2. `Discovery`: inspect `SKILL.md` description, plugin `agents/openai.yaml`,
    prompt-library entries when present, README rows, and
-   `maintainer/MAINTAINER.md` when present.
+   `authoring/docs/<plugin>/<skill>.md` when present.
 3. `Type`: for a child skill, classify with `skill-design/skill-types/type-decision-matrix.md`,
    then read the matching top-level pattern. Read
    `skill-design/skill-types/skill-anatomy-patterns.md` only when the target's
@@ -37,23 +41,23 @@ skill, focus on its own runtime and maintainer evidence.
    the connector or permission is missing.
 6. `Artifacts`: inventory references, scripts, assets, templates, fixtures,
    generated outputs, and whether each is reachable from the runtime flow.
-7. `Eval`: inspect `maintainer/evals/evals.json` when present for realistic cases and
+7. `Eval`: inspect `authoring/evals/<plugin>/<skill>/evals.json` when present for realistic cases and
    input fixtures; check discovery, adjacent-negative, and artifact-loss
    coverage as relevant. Distinguish cases authored from clean baseline/current
    runs actually graded, and check rollback notes.
 8. `Warranted`: for each child skill, ask whether it still beats working without it,
    using [`justify-and-prune.md`](justify-and-prune.md). Note whether a recorded baseline
-   or a `maintainer/contract.md` exists. A skill with no evidence either way is a finding to
+   or a `authoring/specs/<plugin>/<skill>.md` exists. A skill with no evidence either way is a finding to
    verify, not proof that it is useless. A missing contract is only informational for
    a skill written before contracts were used.
 9. `Composition`: for a plugin with two or more skills, read
-   [`plugin-composition.md`](plugin-composition.md). Run `skill-quality check` with the
+   [`plugin-composition.md`](plugin-composition.md). Run `skillkit check` with the
    `composition-checks` policy setting on when the repository has it. Otherwise look by hand
    for sibling descriptions that overlap, copies of one reference file that differ, and
    handoffs that name a skill that does not exist. If the plugin has a
-   `maintainer/composition.json`, check that it matches what the skills say.
+   `authoring/specs/<plugin>/composition.json`, check that it matches what the skills say.
 10. `Provenance`: verify every external or prior-internal basis is represented
-    in the owning `maintainer/MAINTAINER.md` with exact refs where practical.
+    in the owning `authoring/docs/<plugin>/<skill>.md` with exact refs where practical.
 11. `Security handoff`: if hooks, MCP, installers, broad permissions, scripts,
     external execution, or credential-adjacent behavior are in scope, run or
     require `review-security`.

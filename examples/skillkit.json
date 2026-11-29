@@ -1,0 +1,13 @@
+{
+  "developer-name": "Example",
+  "lint": {
+    "extends": "default",
+    "enforce-action-names": true,
+    "skill-name-exceptions": [
+      "wiki"
+    ],
+    "extra-validators": [
+      "tools/validate-brand.mjs"
+    ]
+  }
+}

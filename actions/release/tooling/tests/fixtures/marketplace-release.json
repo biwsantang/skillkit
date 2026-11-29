@@ -1,0 +1,21 @@
+{
+  "flow": "candidate-pr",
+  "releaseBranch": "main",
+  "integrationBranch": "develop",
+  "pluginDirectory": "plugins",
+  "candidatePrefix": "release/PROJ-0-skills-",
+  "commitPrefix": "release(PROJ-0)",
+  "excludedPaths": [
+    "skills-hub/"
+  ],
+  "notes": {
+    "preset": "conventionalcommits",
+    "parserOpts": {
+      "noteKeywords": [
+        "BREAKING CHANGE",
+        "BREAKING CHANGES",
+        "BREAKING"
+      ]
+    }
+  }
+}

@@ -13,6 +13,10 @@ This is locally authored guidance synthesized from Semia, AgentShield, ClawSec, 
 | Cisco skill-scanner | Strict structure validation, analyzability scoring, policy presets, multi-engine/static/behavioral/LLM pipeline, taxonomy mapping | Use strict/lenient decision points and fail-closed low-analyzability findings | Do not require cloud/LLM analyzers or custom YARA packs |
 | Established agent-security workflow | Static surface scan, finding schema, validation gates, report-only provenance tracking | Reuse the inventory helper and severity/reporting language | Do not duplicate broad repo security audit routing |
 
+The scanner is a keyword-based inventory, not a verdict. JSON output includes
+file and line locations for matched hints; inspect the surrounding source and
+report actual behavior and coverage rather than a numerical safety score.
+
 ## Unified Checks
 
 ### 1. Structure And Analyzability
@@ -71,7 +75,7 @@ Do not start MCP servers from an untrusted target. If MCP execution is required,
 
 Check:
 
-- The owning `maintainer/MAINTAINER.md` records copied, adapted, inspired, or derived source work.
+- The owning `authoring/docs/<plugin>/<skill>.md` records copied, adapted, inspired, or derived source work.
 - upstream refs are exact commits/tags or justified URL/date refs.
 - licenses are recorded, especially copyleft or copyrighted sources.
 - source-based skills are rewritten into locally authored guidance instead of silently vendoring upstream content.

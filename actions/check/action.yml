@@ -1,0 +1,92 @@
+name: Skillkit Check
+description: Validate Codex and Claude manifests, catalogues, skill structure, and optional maintainer policy.
+branding:
+  icon: check-circle
+  color: green
+inputs:
+  version:
+    description: Reviewed biwsantang-skillkit package version.
+    required: true
+  repository-directory:
+    description: Checked-out consumer repository.
+    required: false
+    default: .
+  validation-policy-file:
+    description: Optional JSON policy relative to the consumer checkout. Empty discovers .skillkit.json, then uses portable defaults.
+    required: false
+    default: ''
+  portable-defaults:
+    description: Set true to ignore the discovered project policy (an explicit policy still takes precedence).
+    required: false
+    default: 'false'
+  plugin-directory:
+    description: Single repository-relative directory containing plugin folders.
+    required: false
+    default: plugins
+  codex-catalog-file:
+    description: Repository-relative Codex marketplace JSON.
+    required: false
+    default: .agents/plugins/marketplace.json
+  claude-catalog-file:
+    description: Repository-relative Claude marketplace JSON.
+    required: false
+    default: .claude-plugin/marketplace.json
+  github-token:
+    description: Token used only to post the validation result as one updating pull-request comment. The default is the job's own token, so grant permissions pull-requests write to enable it. Empty disables the comment. Same-repository pull_request runs only; fork runs fall back to the job summary.
+    required: false
+    default: ${{ github.token }}
+  comment:
+    description: Set to false to never post a pull-request comment, even when the token can write.
+    required: false
+    default: 'true'
+  annotations:
+    description: Set to true to print GitHub annotations for the findings, which show on the pull request files. Off by default.
+    required: false
+    default: 'false'
+  sarif-file:
+    description: Optional path, relative to the job working directory, to write a SARIF 2.1.0 report to, for github/codeql-action/upload-sarif. Empty writes nothing.
+    required: false
+    default: ''
+outputs:
+  passed:
+    description: Number of skills that passed.
+    value: ${{ steps.validate.outputs.passed }}
+  failed:
+    description: Number of failed checks.
+    value: ${{ steps.validate.outputs.failed }}
+  recommendations:
+    description: Number of skill size recommendations.
+    value: ${{ steps.validate.outputs.recommendations }}
+runs:
+  using: composite
+  steps:
+    - name: Validate the consumer marketplace
+      id: validate
+      shell: bash
+      env:
+        SKILLKIT_VERSION: ${{ inputs.version }}
+        MARKETPLACE_REPORT: marketplace-quality.json
+        MARKETPLACE_ROOT: ${{ inputs.repository-directory }}
+        VALIDATION_POLICY_INPUT: ${{ inputs.validation-policy-file }}
+        MARKETPLACE_PORTABLE_DEFAULTS: ${{ inputs.portable-defaults }}
+        MARKETPLACE_PLUGIN_DIRECTORY: ${{ inputs.plugin-directory }}
+        MARKETPLACE_CODEX_CATALOG: ${{ inputs.codex-catalog-file }}
+        MARKETPLACE_CLAUDE_CATALOG: ${{ inputs.claude-catalog-file }}
+        MARKETPLACE_ANNOTATIONS: ${{ inputs.annotations }}
+        MARKETPLACE_SARIF: ${{ inputs.sarif-file }}
+        MARKETPLACE_COMMENT_TOKEN: ${{ inputs.comment == 'true' && inputs.github-token || '' }}
+      # Exit code 1 means findings at error severity, 2 a setup or configuration problem (bad
+      # policy, unknown rule, missing required program). Either fails the step: the shell GitHub
+      # starts for `shell: bash` uses pipefail, so the pipe to `tee` keeps the validator's code.
+      run: |
+        MARKETPLACE_ROOT="$(cd "$MARKETPLACE_ROOT" && pwd)"
+        export MARKETPLACE_ROOT
+        if [[ -n "$VALIDATION_POLICY_INPUT" ]]; then
+          export MARKETPLACE_VALIDATION_POLICY="$MARKETPLACE_ROOT/$VALIDATION_POLICY_INPUT"
+        fi
+        validation_env="$(mktemp -d "$RUNNER_TEMP/skillkit.XXXXXX")"
+        trap 'rm -rf "$validation_env"' EXIT
+        python3 -m venv "$validation_env"
+        [[ "$SKILLKIT_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+([a-zA-Z0-9.\-]*)?$ ]] || { echo "Invalid skillkit version" >&2; exit 2; }
+        "$validation_env/bin/python" -m pip install "biwsantang-skillkit==$SKILLKIT_VERSION"
+        "$validation_env/bin/python" -m skillkit marketplace 2>&1 | tee marketplace-validation.log

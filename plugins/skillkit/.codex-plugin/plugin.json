@@ -1,6 +1,6 @@
 {
   "name": "skillkit",
-  "version": "0.6.0",
+  "version": "0.6.16",
   "description": "Create, evaluate, adapt and security-review Codex and Claude plugins and Agent Skills.",
   "author": {
     "name": "biwsantang"
@@ -29,11 +29,9 @@
       "Write"
     ],
     "defaultPrompt": [
-      "Create a new plugin package with a package contract, maintainer guide, marketplace plan, and validation.",
-      "Add a bundled skill and update its parent plugin's membership and discovery surfaces.",
-      "Use adapt-skill to upgrade this skill from upstream references without losing source behavior.",
-      "Evaluate this skill with realistic trigger and task cases and compare it with a baseline.",
-      "Use review-security to inspect this third-party skill, hook, MCP configuration, or plugin before installing it."
+      "Design a plugin from user journeys and capability boundaries.",
+      "Improve a skill and check its plugin journey impact.",
+      "Evaluate a plugin journey and its failure recovery."
     ]
   }
 }

@@ -1,0 +1,30 @@
+# Copy to .github/workflows/ with release.config.mjs and package.json at the repository root,
+# then run `npm install` once and commit package-lock.json. Releases on every push to main
+# that contains a releasable commit. Validate the marketplace in a separate job first.
+name: Release
+on:
+  push:
+    branches: [main]
+permissions: {}
+# Never run two releases at once: a failure between the release commit and the tag leaves
+# a partial release that a second run would make worse.
+concurrency:
+  group: release
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          # semantic-release 26 declares Node 26.13 or newer.
+          node-version: '26'
+      - run: npm ci --no-audit --no-fund
+      - run: npx semantic-release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -4,11 +4,11 @@ Use this guide only when changing this creator skill or its runtime references.
 
 1. Start with [`audit.md`](audit.md). Record the current runtime path, touched
    files, and whether the request is audit-only or includes a bounded fix.
-2. Read the relevant sections of `maintainer/MAINTAINER.md`: Change Impact
+2. Read the relevant sections of `authoring/docs/<plugin>/<skill>.md`: Change Impact
    Map, the matching Discovery Contract or Evaluation Plan row, and Provenance
    when source basis changes. Do not load the entire maintainer guide by
    default.
-3. Read `maintainer/evidence/source-extraction.md` only when the
+3. Read `authoring/results/<plugin>/<skill>/source-extraction.md` only when the
    change alters retained source behavior, provenance, or source-placement
    rules.
 4. Follow the task guide that matches the actual change.

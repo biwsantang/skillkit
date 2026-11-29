@@ -1,0 +1,16 @@
+{
+  "extends": "existence",
+  "level": "warning",
+  "scope": "text",
+  "message": "'%s' goes stale. Give a date or version, or remove it.",
+  "tokens": [
+    "currently",
+    "recently",
+    "as of now",
+    "at the moment",
+    "nowadays",
+    "these days",
+    "new feature",
+    "soon"
+  ]
+}

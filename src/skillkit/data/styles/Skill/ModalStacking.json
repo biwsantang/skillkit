@@ -1,0 +1,9 @@
+{
+  "extends": "existence",
+  "level": "suggestion",
+  "scope": "text",
+  "message": "Review stacked emphasis '%s'; preserve the intended obligation.",
+  "tokens": ["\\bMUST\\s+ALWAYS\\b", "\\bNEVER\\s+EVER\\b"],
+  "raw": true,
+  "ignorecase": false
+}

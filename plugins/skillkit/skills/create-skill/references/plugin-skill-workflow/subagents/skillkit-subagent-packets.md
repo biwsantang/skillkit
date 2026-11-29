@@ -143,13 +143,13 @@ Skillkit packet use is incomplete until the lead records:
 - which packets were used, or why the task stayed direct.
 - source refs/retrieval dates and operational artifacts inspected.
 - what changed in `SKILL.md`, references, scripts, manifests, marketplace
-  files, README, and the owning `maintainer/MAINTAINER.md`.
+  files, README, and the owning `authoring/docs/<plugin>/<skill>.md`.
 - actual validation commands, working directory, exit status, and result.
 
 At minimum for Skillkit changes:
 
 ```bash
-skill-quality check
+skillkit check
 ```
 
 Hook-bearing changes are covered by the same gate when the repository policy enables `validate-python-hooks`; otherwise also run the repository's hook validation.

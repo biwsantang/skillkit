@@ -59,11 +59,14 @@ it to one page for a small skill.
    as an example and not a real result.
 6. **Exceptions:** what happens when input is missing, evidence conflicts, a tool fails,
    or the task is out of scope.
-7. **Acceptance scenarios:** Given, When, Then cases. Include a normal case, an
-   exception case, and a case where the skill must not activate.
+7. **Acceptance scenarios:** Observable examples appropriate to the capability.
+   Include a normal case, an exception case, and a case where the skill must not
+   activate. Use Given/When/Then when useful; transformations may use input/output
+   examples, and decisions may use tables. Use the format below when generating
+   cases with the contract parser.
 8. **Open decisions:** assumptions the user must confirm, each with your recommendation.
 
-Put the scenarios under a `## Acceptance scenarios` heading in the contract. Give each one
+To use `contract_to_evals.py`, put scenarios under a `## Acceptance scenarios` heading in the contract. Give each one
 a name and a tag, `normal`, `exception`, or `no-activation`, so a script can read it:
 
 ```text
@@ -86,7 +89,7 @@ one rule at a time. Update the contract first, then show which scenarios changed
 rewrite the whole contract for one correction.
 
 Show the contract as a page the user can scan. Write each of the eight parts under a `##`
-heading of the same name in `maintainer/contract.md`, then run
+heading of the same name in `authoring/specs/<plugin>/<skill>.md`, then run
 `evaluate-skill/scripts/render_contract.py` on it. The page has a behavior map, a
 scenario table, and the example result, and it lists any part you left out. Paste it
 into your reply. The map is plain Mermaid and the table says the same thing, so it reads
@@ -110,14 +113,14 @@ Check readiness before building:
 
 ## Hand Off to Building
 
-Save the agreed contract at `<skill>/maintainer/contract.md`. This is maintainer
+Save the agreed contract at `authoring/specs/<plugin>/<skill>.md`. This is maintainer
 evidence. Do not route it from `SKILL.md`. After the `skill` scaffold has created the
 directory, `scripts/plugin_skills_scaffold.py contract <plugin>/<skill>` writes a skeleton with
 the headings above; replace its placeholders with the agreed contract.
 
 Then build the smallest skill that satisfies it. Derive eval cases from the acceptance
 scenarios: the normal case, the exception case, and the non-activation case become cases
-in `maintainer/evals/evals.json`. `evaluate-skill` has
+in `authoring/evals/<plugin>/<skill>/evals.json`. `evaluate-skill` has
 `scripts/contract_to_evals.py` to draft them from the contract; without it, write one case
 per scenario by hand. A maintainer still writes the literal prompt, the fixture, and the
 checks. See

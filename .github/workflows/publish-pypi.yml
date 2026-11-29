@@ -1,0 +1,68 @@
+name: Prepare or publish Python distribution
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the reviewed artifacts to PyPI (false builds and checks only)
+        type: boolean
+        default: false
+        required: true
+permissions: {}
+concurrency:
+  group: pypi-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Check release tag and version
+        env:
+          RELEASE_REF: ${{ github.ref }}
+        run: |
+          python - <<'PY'
+          import os
+          import tomllib
+          from pathlib import Path
+
+          metadata = tomllib.loads(Path('pyproject.toml').read_text())
+          expected = 'refs/tags/v' + metadata['project']['version']
+          actual = os.environ['RELEASE_REF']
+          if actual != expected:
+              raise SystemExit(f'Run on {expected}; got {actual}')
+          PY
+      - run: python -m pip install uv==0.11.28
+      - run: uv lock --check
+      - run: uv sync --locked
+      - run: uvx --from rust-just==1.55.1 just quality
+      - run: uvx --from rust-just==1.55.1 just python-tests
+      - run: uv build
+      - run: uvx --from twine==7.0.0 twine check --strict dist/*
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: python-distributions
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 7
+  publish:
+    if: inputs.publish
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: python-distributions
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@ed0c53931b1dc9bd32cbe73a98c7f6766f8a527e # v1.13.0

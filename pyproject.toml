@@ -1,0 +1,88 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "biwsantang-skillkit"
+version = "0.7.0b1"
+description = "Create, check, and evaluate agent skills and plugin marketplaces."
+readme = "README.md"
+authors = [{name = "biwsantang"}]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Topic :: Software Development :: Quality Assurance",
+]
+requires-python = ">=3.10"
+license = "Apache-2.0"
+dependencies = [
+  "agnix==0.52.1",
+  "markdown-it-py==4.3.0",
+  "httpx==0.29.0",
+  "httpcore==1.0.9",
+  "pymarkdownlnt==0.9.38",
+  "pyyaml==6.0.4",
+]
+
+[project.urls]
+Repository = "https://github.com/biwsantang/skillkit"
+Documentation = "https://github.com/biwsantang/skillkit#readme"
+Issues = "https://github.com/biwsantang/skillkit/issues"
+
+[dependency-groups]
+dev = [
+    "ruff==0.15.20",
+    "mypy==1.19.1",
+    "hypothesis>=6.168.5",
+    "coverage>=7.16.2",
+    "deptry>=0.25.1",
+    "pip-audit>=2.10.1",
+    "tomli>=2 ; python_full_version < '3.11'",
+    "lefthook==2.1.15",
+]
+
+[tool.mypy]
+python_version = "3.10"
+ignore_missing_imports = true
+
+[project.scripts]
+skillkit = "skillkit.core:main"
+biwsantang-skillkit = "skillkit.core:main"
+skilllint = "skillkit.core:main"
+skill-quality = "skillkit.core:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/skillkit"]
+
+
+[tool.ruff]
+# Python 3.10 is the minimum supported runtime; see docs/conventions.md.
+target-version = "py310"
+line-length = 100
+unsafe-fixes = false
+extend-exclude = ["**/node_modules", "**/fixtures/**"]
+
+[tool.ruff.lint]
+select = [
+  "E", "W", "F", "I", "B", "A", "PLE", "UP", "C4", "SIM", "RET", "PIE",
+  "TRY201", "TRY203", "BLE", "ASYNC", "LOG", "G", "PGH003", "PGH004", "RUF",
+  "S110", "S112", "S301", "S324", "S501", "S506", "S608",
+]
+ignore = [
+  "E501",   # The formatter manages line wrapping; some strings cannot be wrapped.
+  "SIM108", # An explicit branch can be clearer than a conditional expression.
+]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["B011", "SIM117", "E402"]
+"**/test_*.py" = ["B011", "SIM117", "E402"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "auto"
+
+[tool.deptry.per_rule_ignores]
+# Loaded via import_module("pymarkdown.api") in rules/external.py.
+DEP002 = ["pymarkdownlnt"]

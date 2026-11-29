@@ -1,0 +1,10 @@
+{
+  "extends": "existence",
+  "level": "suggestion",
+  "scope": "heading",
+  "message": "Headings do not need a trailing period.",
+  "tokens": [
+    "\\.$"
+  ],
+  "raw": true
+}

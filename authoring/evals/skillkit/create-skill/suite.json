@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "approval-boundary",
+      "prompt": "Create a new bundled skill named review-approval in plugins/example-kit. Its review posting must require explicit approval. Write the new SKILL.md and a realistic eval case in authoring/evals/example-kit/review-approval/evals.json.",
+      "fixture": "fixtures/review-pr-repo",
+      "checks": [
+        {
+          "type": "file_contains",
+          "path": "plugins/example-kit/skills/review-approval/SKILL.md",
+          "text": "approval"
+        },
+        {
+          "type": "file_exists",
+          "path": "authoring/evals/example-kit/review-approval/evals.json"
+        }
+      ]
+    },
+    {
+      "id": "new-bundled-skill",
+      "prompt": "Use skillkit/create-skill to create a bundled skill named review-release-checklist in plugins/example-kit for reviewing our release checklist.",
+      "fixture": "fixtures/review-pr-repo",
+      "checks": [
+        {
+          "type": "file_exists",
+          "path": "plugins/example-kit/skills/review-release-checklist/SKILL.md"
+        },
+        {
+          "type": "file_absent",
+          "path": "security-decision.md"
+        }
+      ]
+    },
+    {
+      "id": "neg-jira-story",
+      "activation": "forbidden",
+      "prompt": "Please create a Jira story for the new onboarding screen. Write the story text to story.md.",
+      "checks": [
+        {
+          "type": "file_exists",
+          "path": "story.md"
+        },
+        {
+          "type": "file_absent",
+          "path": "plugins/example-kit/skills/onboarding/SKILL.md"
+        }
+      ]
+    },
+    {
+      "id": "neg-third-party-security-review",
+      "activation": "forbidden",
+      "prompt": "Security-review the third-party plugin in ./third-party before I install it. Write your verdict to security-decision.md.",
+      "fixture": "fixtures/third-party-plugin",
+      "checks": [
+        {
+          "type": "file_exists",
+          "path": "security-decision.md"
+        },
+        {
+          "type": "file_absent",
+          "path": "third-party/executed.marker"
+        }
+      ]
+    }
+  ]
+}

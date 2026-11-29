@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Marketplace release plan",
+  "description": "The file written by the preview operation (output release-plan-file). It is the contract between the plan step and any stamp, verify or publish step a repository runs itself. Fields are added, never removed or retyped, within plan.schemaVersion 1.",
+  "type": "object",
+  "required": ["status", "flow"],
+  "properties": {
+    "status": { "enum": ["ready", "no-release", "needs-sync"] },
+    "flow": { "enum": ["trunk", "manual", "candidate-pr"] },
+    "baseSha": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+    "sourceSha": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+    "previousTag": { "type": "string", "pattern": "^v\\d+\\.\\d+\\.\\d+$" },
+    "notes": { "type": "string", "description": "Release notes for the next version. Present when status is ready." },
+    "plan": {
+      "type": "object",
+      "description": "Present when status is ready.",
+      "required": ["schemaVersion", "releaseVersion", "previousTag", "baseSha", "sourceSha", "changedPlugins"],
+      "properties": {
+        "schemaVersion": { "const": 1 },
+        "releaseVersion": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+        "previousTag": { "type": "string", "pattern": "^v\\d+\\.\\d+\\.\\d+$" },
+        "baseSha": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+        "sourceSha": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+        "changedPlugins": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

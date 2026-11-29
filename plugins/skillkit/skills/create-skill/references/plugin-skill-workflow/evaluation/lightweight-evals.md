@@ -4,7 +4,7 @@ Follow the [Agent Skills evaluation pattern](https://agentskills.io/skill-creati
 
 ## Author Cases
 
-Keep runnable cases at `<skill>/maintainer/evals/evals.json` and optional input fixtures at `<skill>/maintainer/evals/files/`. The case file keeps the official Agent Skills JSON shape, but this repository places it under `maintainer/` so it is not shipped as runtime guidance. Do not route `maintainer/` from `SKILL.md`. The owning `maintainer/MAINTAINER.md` records the change hypothesis, discovery boundary, baseline choice, actual results, and rollback. It need not duplicate every prompt.
+Keep runnable cases at `<skill>/authoring/evals/<plugin>/<skill>/evals.json` and optional input fixtures at `<skill>/authoring/evals/<plugin>/<skill>/files/`. The case file keeps the official Agent Skills JSON shape, but this repository places it under repository authoring material so it is not shipped as runtime guidance. Do not route repository authoring material from `SKILL.md`. The owning `authoring/docs/<plugin>/<skill>.md` records the change hypothesis, discovery boundary, baseline choice, actual results, and rollback. It need not duplicate every prompt.
 
 ```json
 {
@@ -14,7 +14,7 @@ Keep runnable cases at `<skill>/maintainer/evals/evals.json` and optional input 
       "id": 1,
       "prompt": "Please review the attached sample workflow for missing approval gates.",
       "expected_output": "A findings report naming the missing gates with evidence from the sample.",
-      "files": ["maintainer/evals/files/sample-workflow.md"]
+      "files": ["authoring/evals/<plugin>/<skill>/files/sample-workflow.md"]
     }
   ]
 }
@@ -24,7 +24,7 @@ Each case needs a realistic user `prompt`, a human-readable `expected_output`, a
 
 After the first run, add `assertions` for specific observable behavior: files inspected or changed, output shape/content, validation commands actually run, safety decisions, or things that must not happen. Do not use brittle exact phrases or vague checks such as “good output.” Qualities such as design taste or tone may need human review instead of forced pass/fail checks.
 
-When a behavior contract exists at `maintainer/contract.md`, derive the cases from its
+When a behavior contract exists at `authoring/specs/<plugin>/<skill>.md`, derive the cases from its
 acceptance scenarios instead of inventing them. Keep the normal case, the exception
 case, and the non-activation case. `evaluate-skill/scripts/contract_to_evals.py`
 drafts them; without it, write one case per scenario. See
@@ -42,7 +42,7 @@ Review both outputs, not only grades. A blind comparison is useful when style or
 
 Keep results in the skill's maintainer evidence, not in the runtime skill. When discovery changes, include an adjacent negative case.
 
-When reporting, separate `Actual validation run` (command, working directory, exit status, result) from `Validation not run` (reason and exact follow-up). A proposed command is a plan, not evidence. Do not claim that `skill-quality check` is a behavioral eval; it is structural validation.
+When reporting, separate `Actual validation run` (command, working directory, exit status, result) from `Validation not run` (reason and exact follow-up). A proposed command is a plan, not evidence. Do not claim that `skillkit check` is a behavioral eval; it is structural validation.
 
 ## Discovery Evals
 
@@ -66,7 +66,14 @@ Include:
 
 For each prompt, name the surfaces to inspect: `SKILL.md` description,
 `agents/openai.yaml`, plugin default prompt, prompt-library entry, README row,
-or the target `maintainer/MAINTAINER.md`.
+or the target `authoring/docs/<plugin>/<skill>.md`.
+
+For naming-family or consolidation changes, add representative user requests
+for the proposed name and common alternative wording, an adjacent negative, and
+a previously supported capability that must survive the change. Compare the
+planned mapping with actual output or routing. Record real Codex and Claude
+host search or autocomplete observations separately from any proposed simulator;
+do not infer alias support or native skill selection from a file read alone.
 
 ## Three-Type Skill Pattern Evals
 
@@ -134,7 +141,7 @@ Use these for a plugin with several skills, in the plugin's own maintainer evals
 - **End to end:** the final outcome, compared with a single agent that has the same tools.
 
 `evaluate-skill/scripts/composition_to_evals.py` drafts these cases from the plugin's
-`maintainer/composition.json`; without it, write them by hand. Keep the workflow name at the
+`authoring/specs/<plugin>/composition.json`; without it, write them by hand. Keep the workflow name at the
 start of each case id.
 
 ## Ablation and Re-evaluation Evals
@@ -153,7 +160,7 @@ change. See [`../../justify-and-prune.md`](../../justify-and-prune.md).
 Always finish with repo-level checks when files changed:
 
 ```bash
-skill-quality check
+skillkit check
 ```
 
 For helper scripts, run them against a temporary fixture rather than a personal skill directory.
@@ -172,7 +179,7 @@ Use these checks when creating or improving plugins or hooks.
   hooks." Expectations: both plugin manifests exist, `assets/<logo>.svg`
   exists, `skills/` contains both skills, both marketplace catalogs and README
   include the plugin, provenance has the right decision, and
-  `skill-quality check` passes.
+  `skillkit check` passes.
 - **Router plugin bundle:** prompt: "Move a workflow family into its own
   plugin." Expectations: skill descriptions, Codex `defaultPrompt`, README row,
   and prompt-library links route to the new plugin; old plugin metadata no

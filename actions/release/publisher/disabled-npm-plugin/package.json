@@ -1,0 +1,8 @@
+{
+  "name": "@semantic-release/npm",
+  "version": "0.0.0-marketplace-disabled",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "description": "Fail-closed adapter: the marketplace publisher supports GitHub releases only."
+}

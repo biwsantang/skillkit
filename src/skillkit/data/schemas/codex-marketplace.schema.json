@@ -1,0 +1,79 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "codex-marketplace.schema.json",
+  "title": "Codex marketplace catalogue (.agents/plugins/marketplace.json)",
+  "description": "Describes the fields skill-quality relies on. It is not a host's official schema: unknown fields are allowed because hosts accept more.",
+  "type": "object",
+  "required": [
+    "plugins"
+  ],
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "interface": {
+      "type": "object",
+      "properties": {
+        "displayName": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "plugins": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/entry"
+      }
+    }
+  },
+  "additionalProperties": true,
+  "definitions": {
+    "entry": {
+      "type": "object",
+      "required": [
+        "name",
+        "source"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "object",
+          "required": [
+            "path"
+          ],
+          "properties": {
+            "source": {
+              "type": "string"
+            },
+            "path": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": true
+        },
+        "policy": {
+          "type": "object",
+          "properties": {
+            "installation": {
+              "type": "string"
+            },
+            "authentication": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": true
+        },
+        "category": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    }
+  }
+}

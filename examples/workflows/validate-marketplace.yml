@@ -1,0 +1,21 @@
+# Copy to .github/workflows/ in your marketplace repository.
+# Replace REVIEWED_COMMIT_SHA with the full commit SHA you reviewed; never pin to a
+# branch or tag.
+name: Validate marketplace
+on:
+  pull_request:
+permissions: {}
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: biwsantang/skillkit/actions/check@REVIEWED_COMMIT_SHA
+        with:
+          plugin-directory: plugins
+          version: "REVIEWED_RELEASE_VERSION"
+          validation-policy-file: .skillkit.json

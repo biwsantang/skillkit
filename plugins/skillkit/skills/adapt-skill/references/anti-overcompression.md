@@ -44,7 +44,7 @@ small by accident.
 - Put routing, mandatory first steps, and non-negotiable rules in `SKILL.md`.
 - Put source-derived playbooks in selectively loaded references.
 - Put reviewer-visible source mapping in `source-patterns.md`,
-  `maintainer/evidence/source-extraction.md`, provenance, or PR notes.
+  `authoring/results/<plugin>/<skill>/source-extraction.md`, provenance, or PR notes.
 - Prefer 600-1200 word references when the source set is rich and runtime
   behavior would otherwise become a checklist of generic nouns.
 - Split references by mode only when that helps selective loading. Do not split

@@ -1,0 +1,12 @@
+{
+  "extends": "existence",
+  "level": "warning",
+  "scope": "description",
+  "message": "Write the description in the third person; avoid '%s'.",
+  "tokens": [
+    "\\bI(?:'m|'ll| can| will| help)?\\b",
+    "\\b(?:you|we|your|our) (?:can|will|are)\\b"
+  ],
+  "raw": true,
+  "ignorecase": false
+}

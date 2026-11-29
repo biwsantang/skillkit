@@ -1,0 +1,14 @@
+{
+  "$schema": "../schemas/policy.schema.json",
+  "extends": "default",
+  "require-maintainer-guides": true,
+  "composition-checks": true,
+  "rules": {
+    "size": "error",
+    "size-read": "error",
+    "runtime-boundary-legacy": "error",
+    "manifest-schema": "error",
+    "catalog-schema": "error",
+    "composition-schema": "error"
+  }
+}

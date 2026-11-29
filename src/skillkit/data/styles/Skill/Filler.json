@@ -1,0 +1,19 @@
+{
+  "extends": "existence",
+  "level": "suggestion",
+  "scope": "text",
+  "message": "'%s' adds no instruction. Remove it.",
+  "tokens": [
+    "simply",
+    "just",
+    "basically",
+    "obviously",
+    "actually",
+    "very",
+    "really",
+    "easily",
+    "quite",
+    "of course",
+    "clearly"
+  ]
+}

@@ -1,0 +1,5 @@
+# Requires a published, reviewed package version; replace the placeholder.
+pre-commit:
+  commands:
+    skillkit-advisory:
+      run: uvx biwsantang-skillkit@REVIEWED_VERSION check --staged --defer-global || true

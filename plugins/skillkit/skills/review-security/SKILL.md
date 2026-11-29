@@ -27,7 +27,7 @@ or `master` directly. Then gather evidence; the checks below are a review
 map, not an instruction to load or execute every optional surface.
 
 1. Inventory the target plugin/skill:
-   - Relevant `SKILL.md`, `maintainer/MAINTAINER.md`, `agents/openai.yaml`, references, scripts, assets, manifests, hooks, MCP config, and marketplace entries.
+   - Relevant `SKILL.md`, `authoring/docs/<plugin>/<skill>.md`, `agents/openai.yaml`, references, scripts, assets, manifests, hooks, MCP config, and marketplace entries.
    - When a quick static inventory helps, run `python3 <this-skill-dir>/scripts/scan-skill-surface.py <target>`, resolving `<this-skill-dir>` from this `SKILL.md` rather than the current working directory. The helper reports symlinks but does not follow them; inspect their targets separately before trusting the package.
 2. Build an evidence-backed behavior map:
    - triggers and promised scope.

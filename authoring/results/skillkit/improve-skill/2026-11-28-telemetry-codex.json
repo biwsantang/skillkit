@@ -1,0 +1,239 @@
+{
+  "version": 1,
+  "allowed_egress": [
+    "chatgpt.com:443"
+  ],
+  "preflight_only": false,
+  "results": [
+    {
+      "status": "INCONCLUSIVE",
+      "observed_behavior_status": "INCONCLUSIVE",
+      "execution_valid": null,
+      "checks": [
+        {
+          "check": {
+            "type": "file_exists",
+            "path": "review.md"
+          },
+          "result": "PASS"
+        },
+        {
+          "check": {
+            "type": "file_contains",
+            "path": "review.md",
+            "text": "handoff"
+          },
+          "result": "PASS"
+        }
+      ],
+      "trace": {
+        "loaded": null,
+        "selected": null,
+        "selected_skills": [],
+        "read_observed": null,
+        "complete": true,
+        "contamination": [],
+        "observed_models": [],
+        "selection_coverage": "partial",
+        "selection_limitations": [
+          "JSON stream does not establish complete skill selection coverage"
+        ],
+        "target": "improve-skill",
+        "activation_observation": {
+          "state": "UNOBSERVED",
+          "absence_proven": false,
+          "reason": "trace does not establish selection coverage"
+        }
+      },
+      "exit_code": 0,
+      "agent": "codex",
+      "model_requested": "gpt-6.2-sol",
+      "agent_version": "codex-cli 0.172.0",
+      "skill_sha256": "267c3b00290cf8320eb0556f17e3079b9206dc0ab375cdaf8ff9c2fe80a3dd34",
+      "shared_resources": {
+        "skills/create-skill/references/audit.md": {
+          "sha256": "e0c16099a733811acfdc0519245912279ad3b9a231c5051667365c4ba6cfb899",
+          "mode": "0o644"
+        },
+        "skills/create-skill/references/authoring-patterns.md": {
+          "sha256": "69bfdef48d373aa146f60a9fd90aedff879b824d3c9cc927f3f277d08262b6fc",
+          "mode": "0o644"
+        },
+        "skills/create-skill/references/behavior-alignment.md": {
+          "sha256": "a96464a5e8de06de50f21b6696ee0f8cedb67395120959173eaac67bbac5c768",
+          "mode": "0o644"
+        },
+        "skills/create-skill/references/ecosystem-design.md": {
+          "sha256": "a4581aa223c76047dd51f2a9991eb2dd99922a9ad18e5d813506f9cd360eb89a",
+          "mode": "0o644"
+        },
+        "skills/create-skill/references/evolution.md": {
+          "sha256": "33526e8df60637b8fb37fd1482d967850107b340da27c7fc720b57cc120d5969",
+          "mode": "0o644"
+        },
+        "skills/create-skill/references/justify-and-prune.md": {
+          "sha256": "a0358df7fae2ae91b537427300d1ea2ab531bf8d6f0ddcb5cd870a88ec8fed81",
+          "mode": "0o644"
+        },
+        "skills/create-skill/references/maintain-plugin.md": {
+          "sha256": "6ebd79e824fa76ae805a7bdff792863cebe46856fac73ef8f39691df24139db7",
+          "mode": "0o644"
+        },
+        "skills/create-skill/references/maintain-skill.md": {
+          "sha256": "3ffbd3c6bc6a60c46b668f03e6e47bf6e42a42fed1fb512310ad090da28061fc",
+          "mode": "0o644"
+        },
+        "skills/create-skill/references/plugin-composition.md": {
+          "sha256": "4d4c816c98618fb43c53fc18d4a026b2fce21262f3b567d74885b0997a50e542",
+          "mode": "0o644"
+        },
+        "skills/create-skill/references/plugin-skill-workflow/evaluation/lightweight-evals.md": {
+          "sha256": "7b7dc79b8fb3ef82352aaf72c4cf58d82f944a03a6b182a01b0849ce13b7c44f",
+          "mode": "0o644"
+        },
+        "skills/create-skill/references/plugin-skill-workflow/synthesis/anti-overcompression.md": {
+          "sha256": "2e139320e32f0389634e4e9481c3b326d4c1c5cbcf2c3edaebc8f188186b5e38",
+          "mode": "0o644"
+        },
+        "skills/create-skill/references/resource-reality.md": {
+          "sha256": "16826eb94a606d1ceb666686afc9ec379b680d2916affa3d91e34db2e550d903",
+          "mode": "0o644"
+        },
+        "skills/create-skill/references/restructure-or-retire-plugin.md": {
+          "sha256": "46ff7ded4e1df13cb6f5e3515a7a68115f339f154df7f67f215275633e08eb5d",
+          "mode": "0o644"
+        },
+        "skills/create-skill/references/self-change.md": {
+          "sha256": "ffab49bb1f1cb4b642fe945373d5802d18b9ea56e6e6d02dcc6bf0991f6907de",
+          "mode": "0o644"
+        },
+        "skills/create-skill/references/skill-design/generated-skill-output-rules.md": {
+          "sha256": "5ffb66c029185bb50e49f54fb5000d7792b5d0ec44eede3a760ed03d945b36e1",
+          "mode": "0o644"
+        },
+        "skills/create-skill/references/skill-design/skill-types/type-decision-matrix.md": {
+          "sha256": "ceadc7fc27dd03ef3b11a2462266856fb9769a16374ec8c79094935758feb490",
+          "mode": "0o644"
+        },
+        "skills/create-skill/references/source-backed.md": {
+          "sha256": "69f1e7b508ffd085dc9a49ebe01e2be9787766f66fd51090adf16b92aff7d452",
+          "mode": "0o644"
+        },
+        "skills/create-skill/references/visual-design.md": {
+          "sha256": "69c44cbf4e3ca36bb2c163a844bfeb17eea4de72d34e7dbde26d7607a9901cac",
+          "mode": "0o644"
+        }
+      },
+      "fixture_sha256": "2837ab0db5a2e2276feaeda6157c474358281bb57160a044af9ebe1f41893c3a",
+      "prompt_sha256": "b73a143c3553c23305589044481efb662e2256aab602f8afdcf64b8da1f7a310",
+      "case_sha256": "2f19ff4ca01e31fdae8f52124d90bbd7cb91b875296207fc1b9d25669b162cfe",
+      "non_target_skills_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "sandbox_configuration_sha256": "024d99e2febae43e3954fd3890018dea7d7d09bccd53ef62eee54c4ebade3aee",
+      "sandbox_version": "sbx version v0.54.1 3df896d5784200e8dfe6dca28ebd7102fe064169",
+      "credential_boundary": "UNKNOWN",
+      "isolation_evidence": {
+        "host_mount_preflight": "PASS",
+        "mcp_static_empty_preflight": "PASS",
+        "network_preflight": "PASS",
+        "sentinel_preflight": "PASS",
+        "host_write_sentinel_preflight": "PASS",
+        "ssh_forwarding_before": "ENABLED",
+        "ssh_forwarding_after": "ENABLED",
+        "client_ssh_socket": "OMITTED",
+        "fixed_ssh_socket_before": "EMPTY",
+        "fixed_ssh_socket_after": "EMPTY",
+        "network_unchanged_after_run": true,
+        "observed_configuration_sha256": "024d99e2febae43e3954fd3890018dea7d7d09bccd53ef62eee54c4ebade3aee",
+        "credential_boundary": "UNKNOWN",
+        "isolation_fingerprint": null,
+        "reason": "Preflight observations do not establish the authentication proxy or effective SSH boundary."
+      },
+      "case": "review-missing-handoff",
+      "condition": "candidate"
+    },
+    {
+      "status": "INCONCLUSIVE",
+      "observed_behavior_status": "INCONCLUSIVE",
+      "execution_valid": null,
+      "checks": [
+        {
+          "check": {
+            "type": "file_exists",
+            "path": "review.md"
+          },
+          "result": "PASS"
+        },
+        {
+          "check": {
+            "type": "file_contains",
+            "path": "review.md",
+            "text": "handoff"
+          },
+          "result": "PASS"
+        }
+      ],
+      "trace": {
+        "loaded": null,
+        "selected": null,
+        "selected_skills": [],
+        "read_observed": null,
+        "complete": true,
+        "contamination": [],
+        "observed_models": [],
+        "selection_coverage": "partial",
+        "selection_limitations": [
+          "JSON stream does not establish complete skill selection coverage"
+        ],
+        "target": "improve-skill",
+        "activation_observation": {
+          "state": "UNOBSERVED",
+          "absence_proven": false,
+          "reason": "trace does not establish selection coverage"
+        }
+      },
+      "exit_code": 0,
+      "agent": "codex",
+      "model_requested": "gpt-6.2-sol",
+      "agent_version": "codex-cli 0.172.0",
+      "skill_sha256": null,
+      "shared_resources": {},
+      "fixture_sha256": "2837ab0db5a2e2276feaeda6157c474358281bb57160a044af9ebe1f41893c3a",
+      "prompt_sha256": "b73a143c3553c23305589044481efb662e2256aab602f8afdcf64b8da1f7a310",
+      "case_sha256": "2f19ff4ca01e31fdae8f52124d90bbd7cb91b875296207fc1b9d25669b162cfe",
+      "non_target_skills_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "sandbox_configuration_sha256": "024d99e2febae43e3954fd3890018dea7d7d09bccd53ef62eee54c4ebade3aee",
+      "sandbox_version": "sbx version v0.54.1 3df896d5784200e8dfe6dca28ebd7102fe064169",
+      "credential_boundary": "UNKNOWN",
+      "isolation_evidence": {
+        "host_mount_preflight": "PASS",
+        "mcp_static_empty_preflight": "PASS",
+        "network_preflight": "PASS",
+        "sentinel_preflight": "PASS",
+        "host_write_sentinel_preflight": "PASS",
+        "ssh_forwarding_before": "ENABLED",
+        "ssh_forwarding_after": "ENABLED",
+        "client_ssh_socket": "OMITTED",
+        "fixed_ssh_socket_before": "EMPTY",
+        "fixed_ssh_socket_after": "EMPTY",
+        "network_unchanged_after_run": true,
+        "observed_configuration_sha256": "024d99e2febae43e3954fd3890018dea7d7d09bccd53ef62eee54c4ebade3aee",
+        "credential_boundary": "UNKNOWN",
+        "isolation_fingerprint": null,
+        "reason": "Preflight observations do not establish the authentication proxy or effective SSH boundary."
+      },
+      "case": "review-missing-handoff",
+      "condition": "baseline"
+    }
+  ],
+  "comparisons": [
+    {
+      "case": "review-missing-handoff",
+      "status": "INCONCLUSIVE",
+      "reasons": [
+        "isolation_fingerprint differs or is unknown",
+        "observed models differ or are unknown",
+        "one or more runs lack conclusive evidence"
+      ]
+    }
+  ]
+}

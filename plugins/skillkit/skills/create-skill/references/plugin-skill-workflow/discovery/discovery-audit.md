@@ -37,7 +37,7 @@ Write or update a short contract for every new or materially changed skill:
 | Runtime proof | Where the behavior lives: `SKILL.md`, reference, script, template, or eval. |
 
 Keep the contract beside the changed skill at
-`maintainer/MAINTAINER.md`. It is maintainer evidence, not a runtime
+`authoring/docs/<plugin>/<skill>.md`. It is maintainer evidence, not a runtime
 reference: do not link it from the target `SKILL.md`. For tiny wording fixes,
 it can stay in PR notes if no durable artifact is needed.
 
@@ -46,6 +46,8 @@ it can stay in PR notes if no durable artifact is needed.
 - Start with the action and domain: "Create...", "Review...", "Maintain...",
   "Research...", "Generate...", or "Debug...".
 - Include user phrases likely to appear in prompts, not only internal taxonomy.
+  Natural-language alternatives in a description are not guaranteed command
+  aliases; verify autocomplete, search and alias behavior in each target host.
 - Name concrete file types, systems, platforms, or workflows when they are
   trigger-critical.
 - Include negative routing only for real collision risks.

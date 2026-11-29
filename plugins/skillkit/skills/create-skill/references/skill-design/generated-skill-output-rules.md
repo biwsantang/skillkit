@@ -9,7 +9,7 @@ folders, including `skill-design/` and `plugin-skill-workflow/`, are authoring
 guidance for this creator skill. They are not output templates.
 
 When a new or materially changed target needs durable authoring evidence, keep
-its maintainer guide in a sibling `maintainer/MAINTAINER.md` file. That
+its maintainer guide in the repository `authoring/docs/<plugin>/<skill>.md` file. That
 folder is intentionally not routed from the target `SKILL.md`; runtime support
 remains inside the owning skill directory in `references/`, `scripts/`, and
 domain-shaped folders.
@@ -24,7 +24,7 @@ Skillkit's authoring references from a target runtime skill.
 
 When several skills need similar runtime context, adapt it into each owning
 skill's local references. Keep the canonical source, extraction matrix, and
-cross-skill maintenance note in `maintainer/` and provenance, not in a global
+cross-skill maintenance note in repository authoring material and provenance, not in a global
 runtime reference. This duplication is intentional: it keeps every skill usable
 when installed or loaded by itself.
 
@@ -148,10 +148,10 @@ schema, decision checklist, provider-specific command guide, or reusable
 template.
 
 Put upstream repository URLs, pinned revisions, source-extraction matrices, and
-keep/adapt/drop mappings in `maintainer/MAINTAINER.md` or
-`maintainer/evidence/`. Those records explain how the skill was made and how
+keep/adapt/drop mappings in `authoring/docs/<plugin>/<skill>.md` or
+`authoring/results/<plugin>/<skill>/`. Those records explain how the skill was made and how
 to maintain it; they are not user-task runtime material. Preserve the canonical
-source identity in the owning `maintainer/MAINTAINER.md` as well.
+source identity in the owning `authoring/docs/<plugin>/<skill>.md` as well.
 
 If an upstream idea changes runtime behavior, write the adapted rule in a
 directly routed repository reference. Do not make an upstream-explanation file a

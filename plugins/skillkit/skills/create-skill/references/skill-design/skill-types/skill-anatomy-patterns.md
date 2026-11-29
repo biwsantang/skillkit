@@ -72,7 +72,7 @@ because an upstream supports them.
 Do not add `allowed-tools`. It does not reliably constrain runtime tools in
 real executions, so runtime tool policy belongs to the host environment. If an
 upstream uses this unsupported field, record the keep/drop decision in the
-owning `maintainer/MAINTAINER.md` instead of copying it into `SKILL.md`.
+owning `authoring/docs/<plugin>/<skill>.md` instead of copying it into `SKILL.md`.
 
 ## Body Section Patterns
 

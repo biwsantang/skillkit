@@ -1,0 +1,9 @@
+# Marketplace benchmark
+
+`uv run python benchmarks/marketplace.py --skills 100`, `--skills 1000`, or `--skills 10000` creates a temporary Git repository, builds a synthetic single-plugin marketplace, and measures one offline `skillkit check` with prose lint skipped. The measurement includes the managed host and Markdown checks; use `--skip-host` to exclude agnix. Fixture creation and Git setup occur before the timer. Network checks and model calls do not run. Results depend on hardware, cache state, other activity, and fixture shape; repeat and profile before drawing conclusions.
+
+One local macOS measurement on 2026-11-27 produced approximately 0.852 seconds for 100 skills, 5.426 seconds for 1,000, and 52.848 seconds for 10,000 with host checks enabled. They were single runs, not statistically controlled benchmarks. A previous 10,000-skill run exceeded agnix's upstream 10,000-file default because the fixture also has a host configuration file; Skillkit now uses a bounded 20,000-file cap and reports failures explicitly. A core run with the host check disabled passed in 60.283 seconds while other benchmarks were running concurrently, so that number is not comparable to the other results.
+
+The proposed target of under 30 seconds for 10,000 skills was not met in this run. No CPU or memory profile has yet established the cause. Larger scans can still reach the explicit file limit and report a setup error.
+
+A separate 1,000-skill `cProfile` run took 8.954 seconds with profiling overhead. Its cumulative Python timings attributed about 6.96 seconds of the 8.84-second profiled run to the managed Markdown check. This is a lead for investigation, not a controlled performance comparison or proof of the underlying cause. Run `uv run python benchmarks/marketplace.py --skills 1000 --profile /tmp/skillkit.prof`, then inspect the file with `python -m pstats /tmp/skillkit.prof`.

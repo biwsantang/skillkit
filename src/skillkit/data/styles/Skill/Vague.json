@@ -1,0 +1,14 @@
+{
+  "extends": "existence",
+  "level": "suggestion",
+  "scope": "text",
+  "message": "'%s' is vague. List the items.",
+  "tokens": [
+    "etc.",
+    "and so on",
+    "and the like",
+    "things like that",
+    "stuff",
+    "and more"
+  ]
+}

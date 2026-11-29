@@ -7,7 +7,7 @@ package membership, lifecycle, or another skill's behavior.
 
 ## Scope the Change
 
-1. Read the target `SKILL.md` and its `maintainer/MAINTAINER.md`.
+1. Read the target `SKILL.md` and its `authoring/docs/<plugin>/<skill>.md`.
 2. State the change hypothesis, baseline behavior, intended result, and
    rollback commit or files.
 3. Check the parent plugin's maintainer guide when it exists. Do not edit it
@@ -27,7 +27,7 @@ package membership, lifecycle, or another skill's behavior.
 
 Keep runtime instructions, task-local references, and task-local scripts in
 the skill directory. Keep discovery evidence, source decisions, and long-lived
-evaluation notes under the skill's `maintainer/` directory. Update the skill
+evaluation notes under the skill's repository authoring material directory. Update the skill
 maintainer guide for material behavior, safety, discovery, source, or runtime
 support changes.
 
@@ -39,7 +39,7 @@ before publishing a change that touches scripts, hooks, MCP, permissions, extern
 credentials, provenance, or external sources.
 
 Run `python3 scripts/check_skill_links.py <skill-dir>` from this skill after every
-edit; it needs no marketplace checkout or network. Finish with `skill-quality check`
+edit; it needs no marketplace checkout or network. Finish with `skillkit check`
 (or the repository's equivalent gate) and record the actual result against the
 exact reviewed commit.
 
@@ -57,7 +57,7 @@ retire every skill in a plugin, use
 3. Delete the skill directory, then update the manifests, default prompts, README rows,
    and marketplace listing that name it.
 4. Find what still points at it: handoffs in sibling skills, and steps in the plugin's
-   `maintainer/composition.json`. `skill-quality check` with `composition-checks` reports a
+   `authoring/specs/<plugin>/composition.json`. `skillkit check` with `composition-checks` reports a
    handoff to a skill that no longer exists.
 5. When the repository keeps retired ids in its validation policy, add the id so a stale
    reference fails the check. Then run the checks under Change and Prove.

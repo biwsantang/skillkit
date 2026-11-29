@@ -28,7 +28,7 @@ right mechanism:
 | An exact computation that must repeat | A script with its own test |
 
 If the baseline shows no repeated failure, do not create the skill. Record the gap you
-found in the contract's purpose and in the skill's `maintainer/MAINTAINER.md`. Mark a gap
+found in the contract's purpose and in the skill's `authoring/docs/<plugin>/<skill>.md`. Mark a gap
 you could not measure as a hypothesis.
 
 ## Set the Level of Control

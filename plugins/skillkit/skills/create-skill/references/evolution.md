@@ -31,7 +31,7 @@ review surface.
 
 1. Define the target skill, runtime, user prompts, expected outputs, and known
    failure modes.
-2. Build or refresh a small task set in `maintainer/evals/evals.json` using
+2. Build or refresh a small task set in `authoring/evals/<plugin>/<skill>/evals.json` using
    [`plugin-skill-workflow/evaluation/lightweight-evals.md`](plugin-skill-workflow/evaluation/lightweight-evals.md).
    Keep diagnosis and validation prompts
    separate where examples permit; use a held-out prompt when enough examples

@@ -1,0 +1,6 @@
+{
+  "extends": "repetition",
+  "level": "warning",
+  "scope": "text",
+  "message": "'%s' is repeated."
+}

@@ -62,13 +62,13 @@ variant, reusable, or substantial detail.
 Use `scripts/` only for deterministic repeatable operations with explicit
 input, output, and verification. Keep runtime files inside the owning skill;
 keep provenance, extraction matrices, discovery evidence, and maintenance notes
-in `maintainer/`.
+in repository authoring material.
 
 ## Finish
 
 For material behavior, prove the new skill with
 [`plugin-skill-workflow/evaluation/lightweight-evals.md`](plugin-skill-workflow/evaluation/lightweight-evals.md),
-comparing against no skill. Update `maintainer/MAINTAINER.md` for material
+comparing against no skill. Update `authoring/docs/<plugin>/<skill>.md` for material
 behavior, safety, runtime-support, discovery, or source changes. Record which
 target objects or authoritative schemas were inspected, what was generalized,
 and what remains unverified without copying sensitive object content. Run

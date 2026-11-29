@@ -1,0 +1,21 @@
+{
+  "extends": "substitution",
+  "level": "suggestion",
+  "scope": "text",
+  "message": "Use '%s' instead of '%s'.",
+  "swap": {
+    "in order to": "to",
+    "utilize": "use",
+    "utilise": "use",
+    "leverage": "use",
+    "make use of": "use",
+    "a number of": "several",
+    "prior to": "before",
+    "due to the fact that": "because",
+    "is able to": "can",
+    "in the event that": "if",
+    "with regard to": "about",
+    "at this point in time": "now",
+    "for the purpose of": "for"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "marketplace-release-publisher",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "semantic-release": "25.0.5",
+    "@semantic-release/github": "12.0.11",
+    "@semantic-release/commit-analyzer": "13.0.1",
+    "@semantic-release/release-notes-generator": "14.1.1",
+    "conventional-changelog-conventionalcommits": "9.3.1",
+    "semantic-release-jira-notes": "4.0.2",
+    "@semantic-release/npm": "file:disabled-npm-plugin"
+  },
+  "overrides": {
+    "@semantic-release/npm": "$@semantic-release/npm"
+  }
+}

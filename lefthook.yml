@@ -1,0 +1,16 @@
+min_version: 2.1.15
+pre-commit:
+  parallel: true
+  commands:
+    config-syntax:
+      run: uv run --locked python scripts/check_staged_config.py
+    whitespace:
+      run: git diff --cached --check
+    python-lint:
+      glob: "*.py"
+      exclude: "(^|/)fixtures/"
+      run: uv run --locked ruff check --force-exclude {staged_files}
+    python-format:
+      glob: "*.py"
+      exclude: "(^|/)fixtures/"
+      run: uv run --locked ruff format --check --force-exclude {staged_files}

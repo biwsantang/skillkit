@@ -1,0 +1,9 @@
+{
+  "extends": "occurrence",
+  "level": "warning",
+  "scope": "text",
+  "unit": "sentence",
+  "max": 40,
+  "token": "[\\w'-]+",
+  "message": "Sentence has %d words; keep it under %d."
+}

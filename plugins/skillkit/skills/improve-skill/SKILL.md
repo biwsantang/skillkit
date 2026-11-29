@@ -7,8 +7,18 @@ compatibility: Works in Claude Code and Codex. Uses the shared authoring guidanc
 
 # Improve an existing skill
 
-Identify the owning marketplace and inspect the existing skill, related plugin contract, usage evidence, and tests. Agree on the observable behavior and preserve existing work. For a review-only request, report findings without editing.
+For a substantial change or review, first read [visual design](../create-skill/references/visual-design.md); use its guidance to present the behavior change and affected consumers. Identify the owning marketplace and inspect the existing skill, related plugin contract, usage evidence, and tests. Agree on the observable behavior and preserve existing work. For a review-only request, report findings without editing.
 
-Read the applicable shared guide bundled with this plugin: [maintain a skill](../create-skill/references/maintain-skill.md), [maintain a plugin](../create-skill/references/maintain-plugin.md), [audit](../create-skill/references/audit.md), or [restructure or retire](../create-skill/references/restructure-or-retire-plugin.md). Use [authoring patterns](../create-skill/references/authoring-patterns.md) and [behavior alignment](../create-skill/references/behavior-alignment.md) as relevant. For source-backed adaptation use `skillkit:adapt-skill`; for independent behavior evaluation use `skillkit:evaluate-skill`.
+For naming or discovery work, first identify the selected catalog and its known
+capabilities. Treat skills installed elsewhere as possible neighbors, not proven
+conflicts. Consider a cohesive entry point with per-action permissions as well as
+splitting it. If a name can obscure a supported capability, propose a broader
+name; descriptions alone do not fix the name. Distinguish explicit authorization
+from missing or additional approvals, subject to governing instructions. Read
+the [naming taxonomy](../create-skill/references/plugin-skill-workflow/repo/repo-conventions.md#skill-naming-taxonomy)
+and [discovery audit](../create-skill/references/plugin-skill-workflow/discovery/discovery-audit.md).
+For repository-wide work or work affecting another plugin, read [ecosystem design](../create-skill/references/ecosystem-design.md).
+
+Read the applicable shared guide bundled with this plugin: [maintain a skill](../create-skill/references/maintain-skill.md), [maintain a plugin](../create-skill/references/maintain-plugin.md), [audit](../create-skill/references/audit.md), or [restructure or retire](../create-skill/references/restructure-or-retire-plugin.md). Use [authoring patterns](../create-skill/references/authoring-patterns.md) and [behavior alignment](../create-skill/references/behavior-alignment.md) as relevant. For source-backed adaptation use `skillkit:adapt-skill`; for independent behavior evaluation use `skillkit:evaluate-skill`. If an optional peer route is unavailable, continue the safe work within the current scope and report the missing evaluation or review; do not claim the peer ran.
 
 Implement authorized changes, validate local references and repository checks, and assess behavioral regressions with suitable evidence. Report the outcome, checks run, and any unverified behavior.

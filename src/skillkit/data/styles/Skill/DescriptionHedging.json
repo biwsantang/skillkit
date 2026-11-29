@@ -1,0 +1,14 @@
+{
+  "extends": "existence",
+  "level": "warning",
+  "scope": "description",
+  "message": "Hedge '%s' blurs when the skill applies.",
+  "tokens": [
+    "maybe",
+    "perhaps",
+    "possibly",
+    "might",
+    "try to",
+    "sometimes"
+  ]
+}

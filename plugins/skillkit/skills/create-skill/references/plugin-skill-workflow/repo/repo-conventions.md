@@ -2,7 +2,7 @@
 
 Default conventions for a Codex and Claude plugin marketplace. A repository can
 override any of them in its own `AGENTS.md`, `CONTRIBUTING` guide or
-`.marketplace-validation.json`; the repository wins over this reference.
+`.skillkit.json`; the repository wins over this reference.
 
 ## Load Only the Relevant Sections
 
@@ -32,7 +32,6 @@ Each plugin directory must contain:
 plugins/<plugin-name>/
 ├── .codex-plugin/plugin.json
 ├── .claude-plugin/plugin.json
-├── maintainer/MAINTAINER.md
 ├── assets/<logo>.svg
 └── skills/
 ```
@@ -56,7 +55,7 @@ Also update the plugin table in `README.md`.
 ### Plugin Maintainer Artifact
 
 Every published plugin has a package-level maintainer guide at
-`maintainer/MAINTAINER.md`. It records shared package ownership, bundled
+`authoring/docs/<plugin>/index.md` in the separate layout. It records shared package ownership, bundled
 skill membership, manifests and shared runtime, lifecycle, provenance, and
 package-level evaluation. It does not repeat child skill instructions.
 
@@ -72,7 +71,7 @@ reviewed: YYYY-MM-DD
 ```
 
 Keep task-specific boundaries, evidence, and runtime behavior in each child
-skill's own `maintainer/MAINTAINER.md` and `SKILL.md`.
+skill's own `authoring/docs/<plugin>/<skill>.md` and `SKILL.md`.
 
 ## Plugin Design
 
@@ -104,6 +103,11 @@ Plugin manifests should be user-facing but not inflated. Codex
 sentence. Claude manifests should stay minimal unless the runtime needs a field.
 
 ## Hook Shape
+
+The following Python shape is this marketplace's portable convention, not a
+universal Codex or Claude requirement. Confirm event, matcher, handler, trust,
+and registration against each targeted runtime. A static scan or direct fixture
+run cannot prove that a host actually loads and executes the hook.
 
 Hooks live under:
 
@@ -185,28 +189,20 @@ Rules:
 
 ## Maintainer Artifacts
 
-Keep maintainer-only discovery and evaluation evidence beside its skill, but
-outside runtime references:
+Keep contributor-only evidence outside the distributable plugin. In the separate
+layout, use the configured docs, specs, evals, results and tests folders, for
+example `authoring/docs/<plugin>/<skill>.md` and
+`authoring/evals/<plugin>/<skill>/`. In inline repositories, resolve their
+existing configured layout instead. Runtime files stay inside the skill.
 
-```text
-plugins/<plugin-name>/skills/<skill-name>/
-├── SKILL.md
-├── references/       # runtime material, routed from SKILL.md
-└── maintainer/
-    ├── MAINTAINER.md # discovery, impact, and provenance guide
-    └── evals/
-        ├── evals.json # realistic behavioral cases, when needed
-        └── files/     # optional input fixtures
-```
-
-Every published skill has `maintainer/MAINTAINER.md`. It contains the fixed
+Every published skill has `authoring/docs/<plugin>/<skill>.md`. It contains the fixed
 **Purpose and Boundaries**, **Change Impact Map**, **Discovery Contract**,
 **Evaluation Plan**, **Provenance**, and **Review Status** sections, plus the
 compact `provenance:` and `reviewed:` frontmatter fields. Do not link
-`maintainer/` from the target `SKILL.md`; Skillkit loads it while
+repository authoring material from the target `SKILL.md`; Skillkit loads it while
 authoring, reviewing, or improving the target. Tiny prose-only fixes may omit
 an artifact update when they do not change routing, behavior, or provenance.
-Use `maintainer/evidence/` only for durable supporting detail that would
+Use `authoring/results/<plugin>/<skill>/` only for durable supporting detail that would
 make the main guide hard to scan.
 
 ## Reference Organization
@@ -238,13 +234,13 @@ Rules:
 - Keep `SKILL.md` routes exact: name the specific file or index to read.
 - Keep every runtime route self-contained under its owning
   `plugins/<plugin>/skills/<skill>/` directory. If two skills need the same
-  runtime rule, adapt it locally in both; use `maintainer/` and provenance to
+  runtime rule, adapt it locally in both; use repository authoring material and provenance to
   record common sources and synchronize future changes.
 - Do not ask agents to read an entire folder vaguely.
 - Use numbered prefixes only when files have a required read order.
 - Keep one-time implementation reports and PR review notes out of runtime
   references. Keep durable discovery, impact, and evaluation guidance in
-  `maintainer/MAINTAINER.md`; use PR notes for one-time evidence.
+  `authoring/docs/<plugin>/<skill>.md`; use PR notes for one-time evidence.
 - Do not nest references just to look organized; a flat folder is better when
   there are only a few durable references.
 
@@ -262,6 +258,36 @@ the skill name unless it is semantically part of the artifact.
 | Asset-generating skill | `create-object` or `build-object` | `create-pptx`, `build-loan-calculator` |
 | Object command surface | short object/domain name | `wiki`, `dreaming`, `learn-repo` |
 | Type-specific lifecycle command surface | `<type>-ticket` only for a deliberately routed family | `epic-ticket`, `story-ticket`, `bug-ticket`, `subtask-ticket` |
+
+Choose a name from observed usage, not from taxonomy alone:
+
+1. Identify the user's request, intended outcome, domain, and actual scope.
+   Compare relevant existing entry points and real user phrases when evidence
+   exists; do not treat unrelated installed skills as catalog conflicts.
+2. Decide whether to reuse, extend, rename, split, merge, or introduce a skill.
+   Consider independent usefulness, distinct outcomes, specialized judgment,
+   permissions and verification boundaries. An internal step or a new name alone
+   does not justify a separate skill.
+3. Propose a few concise names that an intended user would naturally say. Prefer
+   action-object names for actions, but retain established terms, clear single
+   verbs, and noun-based reference names where they fit. Avoid vague `manage`,
+   `handle`, or `process` when a more precise word matches the whole scope;
+   these words are not violations or automatic reasons to split a lifecycle.
+   Do not change meaning merely to use an approved verb: synthesis can exceed
+   summarization. A name that can be read narrowly needs explicit assessment
+   against the full scope: if it may obscure a supported capability, suggest
+   an accurate broader name alongside any defensible case for retaining it.
+4. Compare the candidates with their namespace and related verb and object
+   families. Keep meaningful distinctions; do not repeat the namespace solely
+   for symmetry or force an unfamiliar form for autocomplete. Review whether a
+   short name actually covers every advertised operation. If not, propose a
+   broader accurate name or explain the trade-off; description keywords alone
+   cannot make an underinclusive name clear.
+5. Put useful alternative user phrases in the description and discovery cases,
+   rather than creating duplicate skills. A phrase in a description is not a
+   host command alias. Confirm actual host search, autocomplete or alias support
+   before promising it. Test direct, natural and adjacent-negative requests
+   using the [discovery audit](../discovery/discovery-audit.md).
 
 Decision rules:
 
@@ -339,10 +365,16 @@ to inspect the intended paths without writing.
 Use the normal repo gate for every plugin or skill change:
 
 ```bash
-skill-quality check
+skillkit check
 ```
 
 Hook-bearing changes are covered by the same gate when the repository policy enables `validate-python-hooks`; otherwise also run the repository's hook validation.
+
+For broader plugin compatibility, use `skillkit hook lint --runtime codex` and
+`--runtime claude` for bounded structural inspection. Run trusted handler fixtures
+with `skillkit hook test`; this executes local code and is not a sandbox. Verify
+actual registration and event delivery in the selected hosts separately. Avoid
+unbounded completion retries and test irrelevant input, timeout, and repeat runs.
 
 For hook script changes, add targeted smoke commands. For stateful hooks, include
 a concurrent invocation smoke that would expose shared-temp-file races.

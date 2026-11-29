@@ -1,0 +1,31 @@
+# Copy to .github/workflows/ together with the two JSON files, next to the repository root.
+# Trunk flow: every merge to main updates one release pull request; merging it stamps the
+# version into the plugin manifests, tags vX.Y.Z and publishes the GitHub Release.
+#
+# Before use:
+#   - Replace the example plugin paths in release-please-config.json (one pair of manifests per plugin).
+#   - Set the manifest version to your last released version and tag it vX.Y.Z first. From a
+#     0.0.0 baseline the first release is 1.0.0, not 0.1.0.
+#   - Pull requests opened with the default token do not trigger other workflows, so required
+#     checks stay pending on the release pull request. Use a GitHub App token or a personal
+#     access token in the token input if you require checks on it.
+name: Release Please
+on:
+  push:
+    branches: [main]
+permissions: {}
+concurrency:
+  group: release-please
+  cancel-in-progress: false
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+    steps:
+      - uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
+        with:
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json

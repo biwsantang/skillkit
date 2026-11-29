@@ -5,6 +5,9 @@ integration, package-level hooks or MCP configuration, or a coherent new
 family of skills. Do not create a plugin merely because one skill has several
 references; first prove that no existing plugin is the closer owner.
 
+Read [ecosystem design](ecosystem-design.md) before deciding whether a new plugin
+is the right owner, including its cross-plugin boundaries and affected journeys.
+
 ## Discover Before Scaffolding
 
 1. Work in a feature, fix, or chore worktree and confirm the repository root,
@@ -18,7 +21,14 @@ references; first prove that no existing plugin is the closer owner.
 4. Define the package contract: its user outcome, bundled-skill boundary,
    shared runtime surfaces, external systems, permission boundary, and what it
    must not own.
-5. Run the preflight in [`behavior-alignment.md`](behavior-alignment.md) for each child
+5. Before choosing skills, identify representative user journeys, map each to
+   required capabilities and an owner, and identify shared artifacts and
+   invariants. Include interruption and recovery when relevant. Record this
+   compactly in the package maintainer evidence; use a matrix when it clarifies
+   coverage. An uncovered journey, overlapping ownership, or unused capability
+   is a review signal, not proof that another skill is needed. See
+   [`plugin-composition.md`](plugin-composition.md).
+6. Run the preflight in [`behavior-alignment.md`](behavior-alignment.md) for each child
    skill before scaffolding: discover, check a skill is the right fix, write the
    contract, get agreement.
 
@@ -32,7 +42,7 @@ when public discovery or overlap is uncertain.
 Create both platform manifests and keep their common identity aligned. Add the
 plugin to both marketplaces and the README only after the package name,
 description, and ownership boundary are settled. Create the package-level
-`maintainer/MAINTAINER.md` before opening a PR; it records shared runtime,
+`authoring/docs/<plugin>/index.md` before opening a PR; it records shared runtime,
 ownership, lifecycle, source basis, and package-level evaluation without
 duplicating each child skill's task guidance.
 
@@ -60,10 +70,13 @@ steps above.
 
 ## Finish
 
-Test a direct package-creation prompt, a natural-language ownership prompt,
+Design and run at least one representative end-to-end plugin journey against an
+independent expected outcome, including an applicable failure or recovery case.
+Record actual evidence and distinguish unrun or inconclusive cases; a set of
+passing individual skills is not a plugin journey pass. Test a direct package-creation prompt, a natural-language ownership prompt,
 and an adjacent prompt that should route to an existing package. For packages
 with hooks, MCP, scripts, permissions, external execution, credentials, or
 state, run `review-security` and the relevant targeted smoke checks. Run
 `scripts/check_skill_links.py <plugin-dir>` on every skill you scaffolded. Always run
-`skill-quality check` (or the repository's equivalent gate); hook-bearing
+`skillkit check` (or the repository's equivalent gate); hook-bearing
 packages also run the repository's hook validation.

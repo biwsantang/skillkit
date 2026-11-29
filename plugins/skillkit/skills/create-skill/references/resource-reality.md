@@ -28,7 +28,7 @@ live target; record that as not applicable rather than forcing a lookup.
 4. Put task-critical decisions and safe lookup/verification steps in the
    target `SKILL.md` or a directly routed runtime reference. Put source links,
    redacted observations, date/environment, disagreements, and unresolved
-   assumptions in its `maintainer/` evidence. Do not copy private issue bodies,
+   assumptions in its repository authoring material evidence. Do not copy private issue bodies,
    customer data, credentials, or raw responses into a published skill.
 5. Build a redacted fixture or realistic eval case from the observed *shape*,
    including a missing-field, invalid-state, or neighboring-type case when

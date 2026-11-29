@@ -1,0 +1,18 @@
+{
+  "lint": {
+    "extends": "default",
+    "allow-plugin-references": true,
+    "composition-checks": true,
+    "layout": "separate",
+    "docs-folder": "authoring/docs",
+    "specs-folder": "authoring/specs",
+    "evals-folder": "authoring/evals",
+    "results-folder": "authoring/results",
+    "tests-folder": "authoring/tests"
+  },
+  "prose": {
+    "styles": [
+      "Skill"
+    ]
+  }
+}

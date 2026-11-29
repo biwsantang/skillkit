@@ -1,0 +1,7 @@
+{
+  "styles": ["Skill", "Team"],
+  "styles-path": [".skill-styles"],
+  "disable": ["Skill.Vague"],
+  "levels": { "Skill.Hedging": "error" },
+  "vocabulary": { "accept": ["maybe"], "reject": ["synergy"] }
+}
