@@ -36,9 +36,10 @@ validation only. It requires the selected ref to be the version tag
 `v<project.version>`, runs Python quality checks and tests, builds wheel and source
 distributions, checks package
 metadata, and uploads the artifacts to that workflow run. The publishing job
-runs only when `publish` is explicitly selected, and uses the protected `pypi`
-environment and PyPI Trusted Publishing. Before a real release, configure the
-pending publisher on PyPI for this repository, workflow filename, and environment;
+runs only when `publish` is explicitly selected, and uses the `pypi`
+environment and PyPI Trusted Publishing. The environment must be configured
+separately; creating it does not add protection rules. Before a real release,
+configure the pending publisher on PyPI for this repository, workflow filename, and environment;
 review the tag, workflow and environment protections. A dry run does not verify
 PyPI credentials or publish anything. Do not select `publish` without the release
 decision. Hosted execution is not established by local validation.
