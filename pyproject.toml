@@ -21,7 +21,7 @@ dependencies = [
   "markdown-it-py==4.3.0",
   "httpx==0.29.0",
   "httpcore==1.0.9",
-  "pymarkdownlnt==0.9.38",
+  "pymarkdownlnt==0.9.41",
   "pyyaml==6.0.4",
 ]
 
