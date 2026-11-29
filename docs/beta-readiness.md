@@ -1,8 +1,9 @@
 # Skillkit first beta candidate
 
 Candidate: Python distribution `biwsantang-skillkit` 0.7.0b1 and plugin
-`skillkit` 0.6.16. They are independently versioned. Nothing has been published
-or tagged as part of this preparation.
+`skillkit` 0.6.16. They are independently versioned. Private tag `v0.7.0b1`
+points to `3257d697ef36568dfeb5842d2c186df935d1707a`. Nothing has been
+published to PyPI or released publicly.
 
 ## Product boundary
 
@@ -13,7 +14,7 @@ security boundary. The plugin supplies authoring and review guidance. The check
 action runs marketplace validation; it does not establish behavioral or
 security review. See the README and rule guide for commands and limitations.
 
-## Evidence gathered locally
+## Evidence gathered
 
 - Built a wheel and source distribution and ran strict Twine metadata checks.
 - Installed the wheel in a new environment and ran `skillkit check` and
@@ -29,12 +30,14 @@ security review. See the README and rule guide for commands and limitations.
   `authoring/results/skillkit/create-skill/2026-11-29-naming-guidance.md`.
 - The full local `just verify` suite passed. The workflow passed static checks;
   its matching and mismatching tag gate and safe manual default were tested.
-  A hosted workflow dispatch, PyPI
-  Trusted Publisher configuration, and upload have not been tested.
+  Hosted CI passed at the tagged commit on Python 3.10, 3.12 and 3.14, and
+  the manually dispatched release workflow built artifacts with `publish=false`
+  and skipped the publish job. PyPI Trusted Publisher and upload remain untested.
 
 ## Before deciding to publish
 
-1. Review the candidate snapshot and choose the exact release commit. The
+1. Review the candidate snapshot at the private tag, including commit history
+   and author metadata. The
    `biwsantang/skillkit` repository was created private on 2026-11-29; keeping
    it private does not constitute a public release.
 2. Run the full checks on that exact commit and review the results, package
@@ -43,9 +46,9 @@ security review. See the README and rule guide for commands and limitations.
 3. Repeat the fresh Claude consumer test after the session limit resets and
    report the observed behavior. Do not promise deterministic agent judgment.
 4. Configure the `pypi` environment and pending Trusted Publisher for the exact
-   repository and workflow. Create the matching version tag only after review,
-   and run the manually dispatched workflow with `publish` left false. Inspect
-   the artifacts and hosted results.
+   repository and workflow. Inspect the hosted dry-run artifacts and results. If
+   the candidate code changes, create and test a new version and tag; do not
+   silently repoint the existing tag.
 5. Treat enabling `publish` as a separate release decision. After publication,
    verify the real PyPI install and update the README's unpublished status. Do
    not claim PyPI or hosted action verification before it actually happens.
