@@ -2,6 +2,14 @@
 
 Versioned independently of the actions package. Tag prefix: `skillkit-v`.
 
+## 0.6.24 - 2026-11-30
+
+- Align prompt examples with the response-preview format and support linked assets.
+
+## 0.6.23 - 2026-11-30
+
+- Guide authors to build and evaluate natural, task-centered prompts and concrete examples.
+
 ## 0.6.18 - 2026-11-30
 
 - Add guidance for reusable Agent Prompts and their behavioral evaluation.

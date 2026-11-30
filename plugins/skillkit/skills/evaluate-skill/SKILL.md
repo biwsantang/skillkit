@@ -7,11 +7,13 @@ compatibility: "Codex or Claude Code with Python 3.10+ for the optional CLI runn
 
 # Evaluate an Agent Skill
 
-For a reusable Agent Prompt, use the same evidence discipline: compare the
-original request and rendered prompt against identical fixtures and available
-capabilities. Package validity, capability resolution, observed task behavior,
-and security are separate results. Do not claim native prompt discovery or skill
-invocation without runtime evidence. See the [prompt guidance](../create-skill/references/agent-prompts.md).
+For a reusable Agent Prompt, compare a realistic original request, the previous
+prompt, and the revised prompt when that comparison helps, with equivalent
+fixtures and available capabilities. Inspect task outcomes and the conversation;
+use a real follow-up turn for interactive work, and test recovery, blockers or
+missing capabilities when relevant. Package validity, capability resolution,
+observed behavior, and security are separate results. Do not claim native prompt
+discovery or skill invocation without runtime evidence. See the [prompt guidance](../create-skill/references/agent-prompts.md).
 
 Choose the smallest evaluation that answers the user's question. Distinguish
 what the agent produced, whether skill use was observed, how comparable runs
