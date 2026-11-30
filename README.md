@@ -44,6 +44,20 @@ are not run.
 
 ## Products
 
+For Agent Prompts, use a trusted, separately obtained reference CLI; Skillkit
+does not download or execute prompt content. For example:
+
+```sh
+skillkit prompt validate ./prompts/example --validator /path/to/agent-prompts-spec/scripts/agent-prompts.mjs
+skillkit prompt render ./prompts/example --args values.json --validator /path/to/agent-prompts-spec/scripts/agent-prompts.mjs
+```
+
+Pin the reference checkout and install its Node dependencies separately. The
+`AGENT_PROMPTS_CLI` environment variable can supply the CLI path. This adapter
+passes through validation, read, render, resolve and examples operations; it
+does not establish native discovery, capability availability, behavior, or
+security. The Agent Prompts format is a draft and may change.
+
 - `src/skillkit/`: shared Python validation, policy, reporting, and evaluation runner. `skillkit check`, `lint`, `inventory`, and `explain` run static operations; `skillkit eval` runs trusted behavioral cases in disposable fixtures using an authenticated agent; a fixture alone is not a security boundary.
 - `plugins/skillkit/`: five agent-facing skills for creation, improvement, adaptation, behavioral evaluation, and security review. A plugin can be used without installing the CLI; report automated checks as unverified when they were not run.
 - `actions/check/` and `actions/release/`: GitHub automation. The check action installs a specified `biwsantang-skillkit` release from PyPI.
