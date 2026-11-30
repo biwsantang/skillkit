@@ -22,3 +22,13 @@ After the evaluator guidance was updated and installed as 0.6.21, a separate
 fresh Codex session explicitly requested the evaluation skill and read both its
 installed entry and the shared prompt guidance. It explained a comparison plan;
 that session did not itself execute an evaluation.
+
+After a user identified disclaimer-only examples, the 0.6.22 creator guidance
+was updated to distinguish an example's argument values, context and concrete
+illustrative or observed result. A fresh Codex session, with the reference
+validator explicitly configured, was asked to add a useful example to an
+existing reflection prompt. It read the installed guidance and produced an
+illustrative handoff scenario with a possible reflection, a hypothesis, an
+experiment, a trade-off and a measure. It ran package validation and example
+inspection successfully. This single trial is not a comparison or a guarantee
+of future behavior; the example itself is authored, not an observed outcome.

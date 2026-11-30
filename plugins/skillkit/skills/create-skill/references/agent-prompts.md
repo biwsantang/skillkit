@@ -49,10 +49,20 @@ actionable findings with locations and disclose what you could not verify. Use
 establish the learner's starting point, explain one idea, ask a question and
 adapt to the answer. Neither example is a mandatory template or a recorded run.
 
-Check that a realistic example supplies the declared arguments and shows why a
-person would choose the prompt. Treat format validation, a natural-language
-review, and observed behavior as separate evidence. A catalog reference is
-not proof that the prompt meaningfully covers a capability.
+An example demonstrates the prompt in use: supply realistic argument values,
+give enough scenario context, and show a concrete possible or observed result.
+An argument value followed only by a disclaimer does not demonstrate a result.
+For example, a handoff scenario can show the goal, completed work, blocker and
+next action in a sample handoff, not merely say that a handoff would be useful.
+Mark an authored example illustrative; only call an actual run observed, and
+preserve its provenance. Do not duplicate a separately maintained rendered copy
+of the canonical prompt. The format does not mandate particular example headings
+or require every package to contain examples.
+
+Review examples for task-specific substance and coherence, not just valid
+frontmatter. Treat format validation, natural-language review, and observed
+behavior as separate evidence. A catalog reference is not proof that the prompt
+meaningfully covers a capability.
 
 Validate the package separately from capability availability, behavior, and
 security. Use `skillkit prompt` with a trusted, version-pinned reference

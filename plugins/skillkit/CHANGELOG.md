@@ -2,9 +2,9 @@
 
 Versioned independently of the actions package. Tag prefix: `skillkit-v`.
 
-## 0.6.21 - 2026-11-30
+## 0.6.22 - 2026-11-30
 
-- Guide authors to build and evaluate natural, task-centered prompts.
+- Guide authors to build and evaluate natural, task-centered prompts and concrete examples.
 
 ## 0.6.18 - 2026-11-30
 
