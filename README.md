@@ -8,8 +8,8 @@ Install [uv](https://docs.astral.sh/uv/) and run these commands in the repositor
 you want to inspect:
 
 ```sh
-uvx --from biwsantang-skillkit==0.7.0b4 skillkit check
-uvx --from biwsantang-skillkit==0.7.0b4 skillkit inventory
+uvx --from biwsantang-skillkit==0.7.0b5 skillkit check
+uvx --from biwsantang-skillkit==0.7.0b5 skillkit inventory
 ```
 
 `check` reports structural checks, links, and advisory prose findings separately.
@@ -17,7 +17,7 @@ It does not claim that an agent ran the skill, that behavior was evaluated, or
 that a security review was performed. `inventory` reports files, not installed
 skills. Use `skillkit check --help` for output formats and host-specific options.
 
-For repeated use, run `uv tool install biwsantang-skillkit==0.7.0b4` and then
+For repeated use, run `uv tool install biwsantang-skillkit==0.7.0b5` and then
 `skillkit check` in the target repository. To use a local checkout instead, run
 `uvx --from /path/to/skillkit skillkit check`. The old `skilllint` and
 `skill-quality` commands are transitional aliases.
@@ -65,9 +65,9 @@ security. The Agent Prompts format is a draft and may change.
 To run the check action after checking out your repository in GitHub Actions:
 
 ```yaml
-- uses: biwsantang/skillkit/actions/check@v0.7.0b4
+- uses: biwsantang/skillkit/actions/check@v0.7.0b5
   with:
-    version: 0.7.0b4
+    version: 0.7.0b5
     comment: 'false'
 ```
 
