@@ -2,6 +2,10 @@
 
 Versioned independently of the actions package. Tag prefix: `skillkit-v`.
 
+## 0.6.21 - 2026-11-30
+
+- Guide authors to build and evaluate natural, task-centered prompts.
+
 ## 0.6.18 - 2026-11-30
 
 - Add guidance for reusable Agent Prompts and their behavioral evaluation.
