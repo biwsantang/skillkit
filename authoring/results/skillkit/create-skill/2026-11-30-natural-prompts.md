@@ -17,3 +17,8 @@ a package that an independent reference validation subsequently accepted. The
 configured run does not prove that automatic discovery works without the
 explicit environment variable. Further Claude runs were skipped per the user's
 prior request.
+
+After the evaluator guidance was updated and installed as 0.6.21, a separate
+fresh Codex session explicitly requested the evaluation skill and read both its
+installed entry and the shared prompt guidance. It explained a comparison plan;
+that session did not itself execute an evaluation.
