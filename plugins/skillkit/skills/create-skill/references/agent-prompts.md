@@ -22,8 +22,7 @@ needed to pursue it. For substantial work describe the consequential approach,
 checks, decisions, communication and recovery; keep a simple task simple.
 Specify observable actions and evidence, not a private reasoning transcript.
 Do not turn every task into a fixed lifecycle or impose a universal output shape.
-Show examples when helpful, label illustrative outcomes, and never imply they
-are executed results.
+Show examples when helpful. Do not present an authored preview as an actual run.
 
 Add only arguments needed to customize the task. Every declared argument needs
 a supplied string at render time; optional context can stay in the request.
@@ -49,15 +48,17 @@ actionable findings with locations and disclose what you could not verify. Use
 establish the learner's starting point, explain one idea, ask a question and
 adapt to the answer. Neither example is a mandatory template or a recorded run.
 
-An example demonstrates the prompt in use: supply realistic argument values,
-give enough scenario context, and show a concrete possible or observed result.
-An argument value followed only by a disclaimer does not demonstrate a result.
-For example, a handoff scenario can show the goal, completed work, blocker and
-next action in a sample handoff, not merely say that a handoff would be useful.
-Mark an authored example illustrative; only call an actual run observed, and
-preserve its provenance. Do not duplicate a separately maintained rendered copy
-of the canonical prompt. The format does not mandate particular example headings
-or require every package to contain examples.
+An example is a response that a reader can inspect. Give it a descriptive
+filename under `examples/` so a package can contain multiple examples. Supply
+argument values in frontmatter when needed; the Markdown body is the response
+itself. Do not add context, simulated workflow, or result-wrapper headings
+unless they are part of the response. Responses can use whatever structure the
+task calls for, including links to relevant supporting artifacts under `assets/`.
+Keep links inside the package and use actual artifacts where an example claims
+they were produced. Put run provenance in maintainer records, not the response;
+an authored preview is not evidence of an actual execution. Do not duplicate a
+separately maintained rendering of the canonical prompt. Examples, assets and
+evaluation cases are optional, and serve different purposes.
 
 Review examples for task-specific substance and coherence, not just valid
 frontmatter. Treat format validation, natural-language review, and observed
