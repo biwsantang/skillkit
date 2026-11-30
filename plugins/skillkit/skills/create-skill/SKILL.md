@@ -7,6 +7,10 @@ compatibility: "Requires Python 3.10+ for the bundled scaffold and link-check sc
 
 # Manage Skills and Plugins
 
+For reusable task prompts, read [Agent Prompts guidance](references/agent-prompts.md).
+Choose the owner from the user's goal; a prompt does not replace an existing
+skill merely because both contain instructions.
+
 Create and maintain plugins and bundled skills in the
 marketplace repository you are working in. A plugin owns its shared package
 contract; each child skill owns its task behavior. Make the smallest change

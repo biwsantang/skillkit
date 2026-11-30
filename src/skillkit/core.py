@@ -632,6 +632,12 @@ def build_parser() -> argparse.ArgumentParser:
         help=f"Policy JSON file (default: {policy.POLICY_FILE}, else built-in defaults)",
     )
     commands = parser.add_subparsers(dest="command", required=True)
+    from . import prompt
+
+    prompt_parser = commands.add_parser(
+        "prompt", help="Use an explicit Agent Prompts reference CLI"
+    )
+    prompt.add_arguments(prompt_parser)
     check_parser = commands.add_parser("check", help="Run marketplace checks and advisory links")
     check_parser.add_argument("path", nargs="?", help="Marketplace root (alternative to --root)")
     scope = check_parser.add_mutually_exclusive_group()
@@ -893,6 +899,12 @@ def main(argv: list[str] | None = None) -> int:
         apply_global_options(args)
     except ValueError as exc:
         parser.error(str(exc))
+    if args.command == "prompt":
+        from . import prompt
+
+        if args.root and not args.package.is_absolute():
+            args.package = ROOT / args.package
+        return prompt.run(args, parser)
     if args.command == "check" and args.runtime_version and args.runtime == "portable":
         parser.error("--runtime-version requires --runtime claude or codex")
     if (
