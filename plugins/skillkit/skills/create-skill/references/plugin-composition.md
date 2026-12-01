@@ -3,49 +3,46 @@
 Use this guide when a plugin has two or more skills, or when a request needs several
 skills to finish one job. A plugin is a package of capabilities. It is not a workflow
 engine. Compose skills so each one has a clear job, hands off small verifiable results,
-and still works when installed alone.
+and supports its declared installation boundary.
 
 For substantial design or review, use [visual design](visual-design.md) to show
 the journey and capability ownership in the smallest useful form.
 
-## Start with Outcomes and Journeys
+## Review the Affected Journey Before Changing a Skill
 
-For a new plugin or a material change to its membership, shared contracts, or
-journeys, first record its intent and non-goals, representative user journeys,
-and the capabilities each journey needs. Map each capability to an owner and
-note gaps and overlaps before deciding whether to reuse, extend, merge, split,
-or add skills. Review adjacent plugins when a journey crosses their boundaries.
-Keep this proportionate: a short table suffices for a small plugin. Store the
-reasoning in existing maintainer evidence, not mandatory runtime frontmatter.
+Start with a real request and the result the user needs. Map each material
+capability to an owner. For a new plugin, use representative journeys. For
+one changed skill, inspect its closest neighbors, shared references, and known
+callers. Compare skill descriptions and methods against the same request:
+check the trigger, inputs, result, evidence, and side effects. Inspect a
+consumer when its input or a shared rule changes. Review adjacent plugins when
+the journey crosses the package boundary.
 
-Capture shared terms, artifacts, state, invariants, permissions, and recovery
-only where relevant. Distinguish a required capability from an optional
-recommendation, a consumed artifact, and a complementary skill. Skills may
-cooperate through shared context without automatic invocation. Check producers
-and consumers when a shared contract changes.
+| Change | Question to answer | Evidence to verify |
+| --- | --- | --- |
+| Add | Which request would this skill serve, and who handles it today? | A real request that needs the method and a nearby request that should stay with its current owner. |
+| Update | Does the edit change routing, outputs, access, shared knowledge, or a handoff? | The changed case and an adjacent case or consumer that should still work. Pure wording changes need only targeted checks. |
+| Merge, rename, or remove | Where does each useful behavior, resource, and explicit invocation go? | Map to a surviving owner or an explicit retirement. Check prompts, package declarations, handoffs, and known callers. Re-run a request that relied on the old route. |
+
+A compact table in existing maintainer evidence is enough when it clarifies the
+decision. Repository checks can flag similar descriptions or drifted copies.
+Use the actual methods and expected results to decide ownership.
 
 ## Draw Boundaries by Capability
 
-Split along capabilities a user could ask for on their own, not along the steps of one
-process. A skill that only exists to feed the next step usually belongs inside it.
-
-| Question | If yes |
+| What the comparison shows | What to change |
 | --- | --- |
-| Can a user ask for this on its own? | Lean toward a separate skill |
-| Does it have its own trigger and its own outcome? | Lean toward a separate skill |
-| Does it need different expertise or different references? | Lean toward a separate skill |
-| Can its result be checked without running the other skills? | Lean toward a separate skill |
-| Is it a small internal operation, such as fetching the next log page? | A script or a reference inside the owning skill |
-| Do two skills share a trigger and always run together? | Merge them |
+| Same request, method, and result | Flatten to one public owner. Carry over useful rules and supported outcomes. If results differ, clarify which request goes to each owner. |
+| Shared knowledge, distinct tasks | Level out the shared definitions and evidence rules. Preserve the specialists' methods and output contracts. |
+| Broad workflow and focused specialist overlap | Give the broad route the overall result and the specialist its focused method and checkable finding. Keep direct requests to the specialist viable. |
+| Missing work between skills | Fix the artifact or handoff in the closest owner first. Add a skill in between when people can ask for it independently and its distinct method produces a useful result on its own. |
+| Existing methods cover the job, with a recurring combined request | Use an [Agent Prompt](agent-prompts.md) for the request and the handoff. Use a workflow skill when a repeatable coordination method owns decisions, recovery, or completion. |
 
-Test each candidate by asking whether it still makes sense outside the process you drew it
-for. A verify skill does, because a user can ask to verify without asking for anything
-else. A "read next page" skill does not. When the answer is unclear, start with one
-skill and split when a second trigger appears. See
-[`skill-design/skill-types/type-decision-matrix.md`](skill-design/skill-types/type-decision-matrix.md)
-and [`justify-and-prune.md`](justify-and-prune.md). Use
-[`restructure-or-retire-plugin.md`](restructure-or-retire-plugin.md) to split or merge an
-existing plugin.
+Ask what would be lost if each route disappeared. A small internal operation
+belongs with its owner as guidance, a reference, or a script. Use
+[`justify-and-prune.md`](justify-and-prune.md) to test a proposed new method and
+[`restructure-or-retire-plugin.md`](restructure-or-retire-plugin.md) for a change
+to plugin boundaries.
 
 ## Name an Owner for Each Concern
 
@@ -64,12 +61,13 @@ completion test for its own outcome only.
 
 ## Hand Off Safely
 
-A skill may be installed without its siblings, so a handoff must be safe when the peer is
-missing.
+An optional peer may be unavailable even when a host can read the plugin.
+Verify the fallback at the intended installation boundary.
 
 - Keep handoffs optional and generic. Name a sibling skill only when correctness needs
   it. Say in plain text what to do when it is absent: do the step inline in a minimal
-  form, or report the missing step as a limitation. Do not link to a sibling's files.
+  form, or report the missing step as a limitation. Use a capability handoff
+  for another skill's work. Follow the package reference rules below for shared guidance.
 - Pass a small structured result, not a transcript. The producing skill ends with the
   result in a fixed shape. The receiving skill states the shape it accepts and what it
   does when a field is missing.
@@ -101,15 +99,19 @@ Requests that need only one capability stay with that capability's skill.
 Do not add agents or orchestration layers by default. Add one only when a baseline run of
 a single capable agent with the same tools shows a gap the layer closes.
 
-## Share Knowledge Without Sharing Files
+## Share Knowledge at the Installation Boundary
 
-Skills may not read each other's files or plugin-root files. When several skills need the
-same facts, keep the canonical text in the plugin's repository authoring material and adapt it
-into each owning skill's local references, as
-[`skill-design/generated-skill-output-rules.md`](skill-design/generated-skill-output-rules.md)
-describes. Record in the maintainer guide which skills carry a copy, so a change to the
-source reaches them. Load nothing plugin-wide into every skill. A marketplace that runs
-`skill-quality` can turn on its `composition-checks` setting to get a warning when copies
+For a skill distributed independently, keep all required references inside
+that skill. Use one authoring source and maintain local distribution copies
+when several independent skills need the same knowledge. See
+[`skill-design/generated-skill-output-rules.md`](skill-design/generated-skill-output-rules.md).
+
+When the whole plugin is the installable unit, use shared references inside
+that bundle if repository policy allows them. Skillkit uses
+`allow-plugin-references` for its own packaged authoring guidance. Check that
+every required target ships and can be read under the intended host setup.
+Cross-plugin work uses a skill handoff or an explicit fallback. A marketplace that runs
+`skillkit check` can turn on its `composition-checks` setting to get a warning when copies
 drift apart, when two descriptions overlap, or when a handoff names a skill that is gone.
 
 ## Declare the Composition (Optional)

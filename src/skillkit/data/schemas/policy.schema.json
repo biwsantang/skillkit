@@ -17,6 +17,7 @@
     "enforce-action-names": { "type": "boolean" },
     "validate-python-hooks": { "type": "boolean" },
     "allow-plugin-references": { "type": "boolean" },
+    "require-prompt-coverage": { "type": "boolean", "description": "Require at least two distinct Agent Prompt packages to reference each skill." },
     "max-body-lines": { "type": "integer", "minimum": 1, "description": "Warning threshold for physical instruction body lines (default 500)." },
     "max-code-block-lines": { "type": "integer", "minimum": 1, "description": "Warning threshold for fenced code block lines (default 50)." },
     "max-list-depth": { "type": "integer", "minimum": 1, "description": "Threshold for the opt-in list-depth rule (default 3)." },

@@ -32,7 +32,13 @@ class InstalledMarketplaceTest(unittest.TestCase):
             )
             root = scratch / "marketplace"
             root.mkdir()
-            for directory in ("plugins/skillkit", "authoring", ".claude-plugin", ".agents/plugins"):
+            for directory in (
+                "plugins/skillkit",
+                "authoring",
+                "prompts",
+                ".claude-plugin",
+                ".agents/plugins",
+            ):
                 source = ROOT / directory
                 if source.is_dir():
                     shutil.copytree(source, root / directory, dirs_exist_ok=True)

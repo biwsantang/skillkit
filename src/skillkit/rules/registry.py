@@ -80,6 +80,17 @@ _BUILT_IN = (
         setup=True,
         scope="repo",
     ),
+    _spec(
+        ids.PROMPT_CATALOG,
+        "An Agent Prompt coverage entry cannot be read.",
+        policy="require-prompt-coverage",
+        scope="repo",
+    ),
+    _spec(
+        ids.PROMPT_COVERAGE,
+        "Each skill needs two distinct Agent Prompt references.",
+        policy="require-prompt-coverage",
+    ),
     _spec(ids.DEPENDENCY, "A program the check depends on is missing.", setup=True, scope="repo"),
     # Repository and manifests.
     _spec(

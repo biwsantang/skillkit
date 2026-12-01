@@ -18,6 +18,7 @@ reviewed: 2026-11-20
 | Material change | Update in this guide | Update in the runtime surface | Validate |
 | --- | --- | --- | --- |
 | Discovery, description, or public routing | Discovery Contract | `SKILL.md`, manifest/default prompt, README, or prompt library when applicable | Positive and adjacent-negative routing prompts |
+| Add a skill or change membership | Compare the affected request and its nearest owners | `SKILL.md` and the composition guide | New request and adjacent route |
 | Root workflow or reference navigation | Evaluation Plan and source-retention evidence | `SKILL.md`, the selected task guide, and affected detailed reference | Direct task-table selection without inherited route rows |
 | Behavior, safety boundary, tools, scripts, or runtime support | Evaluation Plan | Exact runtime files and provenance when applicable | Targeted scenario plus repository validation |
 | Claims about a real target resource | Evaluation Plan and redacted resource evidence | The selected task guide and target runtime contract | Authorized object/schema comparison or explicit unverified label; no write for discovery |
@@ -33,9 +34,9 @@ This contract keeps `skillkit/create-skill` discoverable for plugin and bundled-
 
 | Surface | Contract |
 | --- | --- |
-| `SKILL.md` name | `create-skill`: an action-object entrypoint for the full skill/plugin lifecycle, not creation alone. |
-| `SKILL.md` description | Trigger on marketplace plugin/skill creation, maintenance, restructure, retirement, audit, source-backed upgrade, provenance, and validation; exclude ordinary repository docs, code, and application-security audits. |
-| `agents/openai.yaml` | Advertise a classify-first, package-versus-skill entrypoint for plugin/skill lifecycle work. |
+| `SKILL.md` name | `create-skill`: an action-object entrypoint for designing and creating a new capability. |
+| `SKILL.md` description | Trigger on skill discovery from selected work, skill creation, and new plugin design. Route existing changes to `improve-skill` and named source adaptation to `adapt-skill`. |
+| `agents/openai.yaml` | Advertise a classify-first entrypoint for new skill and plugin authoring. |
 | Plugin manifests | Keep `skillkit` as the plugin namespace; do not repeat the namespace in the skill ID. |
 | Prompt-library and README | Route general skill/plugin authoring and Skillkit evolution to `create-skill`; route named upstream adaptation to `adapt-skill`. |
 | Security companion | Route pre-publish skill/plugin security review to `review-security`; broad application security audits belong to a different specialist. |
@@ -46,12 +47,12 @@ This contract keeps `skillkit/create-skill` discoverable for plugin and bundled-
 | --- | --- | --- | --- |
 | Direct positive | "Use Skillkit to create a plugin skill" | Load `skillkit/create-skill`. | `SKILL.md` description and task guide. |
 | Direct positive | "Create a new plugin for analytics workflows" | Load `create-skill`, then `create-plugin.md`. | `SKILL.md` task table and `references/create-plugin.md`. |
-| Direct positive | "Update this plugin's shared hook configuration" | Load `create-skill`, then `maintain-plugin.md`. | `SKILL.md` task table and `references/maintain-plugin.md`. |
-| Direct positive | "Split this plugin and retire its old skill route" | Load `create-skill`, then `restructure-or-retire-plugin.md`. | `SKILL.md` task table and `references/restructure-or-retire-plugin.md`. |
+| Adjacent maintenance | "Update this plugin's shared hook configuration" | Route to `improve-skill`, then `maintain-plugin.md`. | Entry-point ownership and package maintenance guide. |
+| Adjacent retirement | "Split this plugin and retire its old skill route" | Route to `improve-skill`, then the restructuring guide. | Entry-point ownership and composition review. |
 | Natural positive | "Turn these upstream skills into one marketplace skill" | Use `adapt-skill` for the source adaptation. | The local `references/source-backed.md` handoff and the available skill catalog. |
-| Natural positive | "Improve this skill from our wiki research and update provenance" | Use `adapt-skill` for source adaptation or `create-skill` for local evolution. | `references/source-backed.md`, `references/evolution.md`, and the owning maintainer guide. |
-| Implicit positive | "This skill was probably copied from another repo; audit the hidden base" | Load `create-skill` for hidden-base audit and provenance repair. | Provenance rule in `SKILL.md`. |
-| Implicit positive | "Self evolve this skill from past failures" | Load `create-skill`, but treat it as validation-gated evolution. | `references/evolution.md`, `maintainer/MAINTAINER.md`. |
+| Natural positive | "Improve this skill from our wiki research and update provenance" | Use `adapt-skill` for source adaptation or `improve-skill` for local evolution. | `references/source-backed.md`, `references/evolution.md`, and the owning maintainer guide. |
+| Implicit positive | "This skill was probably copied from another repo; audit the hidden base" | Use `improve-skill` to audit existing provenance. | The audit guide and the existing package evidence. |
+| Implicit positive | "Self evolve this skill from past failures" | Use `improve-skill` and apply validation-gated evolution guidance. | `references/evolution.md`, `maintainer/MAINTAINER.md`. |
 | Companion route | "Security review this skill/plugin before publish" | Load `review-security` for the static trust review. | `review-security/SKILL.md`. |
 | Adjacent negative | "Create Jira story for OpsX" | Do not route to Skillkit; use the canonical Jira/spec workflow. | Skillkit only owns skills/plugins, not product backlog creation. |
 | Adjacent negative | "Open a GitHub PR for this repo change" | Use the GitHub PR workflow, not Skillkit, unless the PR changes skill/plugin structure. | GitHub action is a dev workflow, not creator-toolkit reasoning. |
@@ -64,8 +65,8 @@ Skillkit should not name sibling plugins in routine execution steps. Use generic
 
 ### Acceptance Checks
 
-- [ ] Public route text uses `create-skill`, not the earlier `create-skill` or `awesome-plugin-skills` route.
-- [ ] Plugin creation, package maintenance, and bundled-skill prompts route to `create-skill`.
+- [ ] Public route text uses the current namespaced Skillkit routes.
+- [ ] New plugin and skill creation route to `create-skill`. Existing behavior, contracts, and retirement route to `improve-skill`.
 - [ ] Pre-publish skill/plugin security prompts route to `review-security`.
 - [ ] Jira/spec, GitHub PR, QA, DevOps, database, and broad security prompts do not over-trigger Skillkit.
 - [ ] Source-backed improvements require source reading, extraction, provenance, eval prompts, and rollback notes before canonical mutation.
@@ -85,13 +86,12 @@ Current `create-skill` should:
 - distinguish a plugin package contract from a task-local child skill change
   before selecting a task guide.
 - prefer improving the closest existing skill unless discovery proves a new route is needed.
-- for a plugin with several skills, split by capability, name one owner for the whole job, pass small structured results with a status, bound loops, and keep each skill installable alone; shared text is copied into each skill and recorded in maintainer material.
+- for a plugin with several skills, split by capability, name one owner for the whole job, pass small structured results with a status, bound loops, and keep each skill installable alone; shared guidance follows the installation boundary and is recorded in maintainer material.
 - confirm a skill is the right fix (baseline gap, correct mechanism), match instruction strength to risk, and prune instructions on evidence; never remove a safety or approval invariant on ablation alone.
 - agree a behavior contract with the user before creating a skill or changing its observable behavior, scaled by risk: skip for a no-behavior-change fix, checkpoint a fully specified request, gate real ambiguity or broad access. Never wait for an approval nobody can give in an unattended run.
 - preserve source-specific behavior through extraction matrices, references, scripts, templates, and provenance instead of over-compressing into `SKILL.md`.
-- keep every target runtime skill self-contained: its `SKILL.md` may route only
-  to descendants of its own skill directory, never plugin-root or sibling
-  references.
+- keep standalone skills self-contained. For bundled skills, inspect the
+  installable plugin and repository policy before using shared bundle files.
 - keep mandatory, always-read guidance and one short standard template in
   `SKILL.md`; use local references only for selectively loaded, variant,
   reusable, or genuinely large/complex material.

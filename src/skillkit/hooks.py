@@ -14,6 +14,8 @@ from typing import Any
 
 import yaml  # type: ignore[import-untyped]
 
+from .yaml_frontmatter import UniqueKeyLoader
+
 CODEX_EVENTS = frozenset(
     {
         "SessionStart",
@@ -71,17 +73,6 @@ CLAUDE_EVENTS = frozenset(
 CLAUDE_EVENT_MIN = {"PreSkillShellCommand": (2, 1, 332)}
 
 
-class _UniqueLoader(yaml.SafeLoader):
-    def construct_mapping(self, node: Any, deep: bool = False) -> dict[Any, Any]:
-        result: dict[Any, Any] = {}
-        for key_node, value_node in node.value:
-            key = self.construct_object(key_node, deep=deep)
-            if not isinstance(key, str) or key in result:
-                raise ValueError(f"invalid or duplicate frontmatter key: {key!r}")
-            result[key] = self.construct_object(value_node, deep=deep)
-        return result
-
-
 def _skill_frontmatter(text: str) -> tuple[Any, str]:
     lines = text.splitlines()
     if not lines or lines[0].strip() != "---":
@@ -98,7 +89,7 @@ def _skill_frontmatter(text: str) -> tuple[Any, str]:
     try:
         if any(isinstance(token, yaml.tokens.AliasToken) for token in yaml.scan(front)):
             raise ValueError("YAML aliases are not supported in hook inspection")
-        data = yaml.load(front, Loader=_UniqueLoader)  # noqa: S506 — _UniqueLoader inherits SafeLoader.
+        data = yaml.load(front, Loader=UniqueKeyLoader)  # noqa: S506 — UniqueKeyLoader inherits SafeLoader.
     except yaml.YAMLError as exc:
         raise ValueError(f"invalid skill frontmatter: {exc}") from exc
     if not isinstance(data, dict):
@@ -107,7 +98,7 @@ def _skill_frontmatter(text: str) -> tuple[Any, str]:
         raise ValueError("skill hooks must be an event mapping")
     if "hooks" not in data:
         return None, text
-    node = yaml.compose(front, Loader=_UniqueLoader)
+    node = yaml.compose(front, Loader=UniqueKeyLoader)
     for key_node, value_node in node.value:
         if key_node.value == "hooks":
             without = front[: key_node.start_mark.index] + front[value_node.end_mark.index :]

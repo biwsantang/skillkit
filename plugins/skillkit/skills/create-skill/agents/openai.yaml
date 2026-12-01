@@ -1,6 +1,6 @@
 interface:
   display_name: "Skillkit"
-  short_description: "Create and maintain marketplace plugins and skills"
+  short_description: "Design and create marketplace plugins and skills"
   default_prompt: "Use $create-skill to create a plugin or bundled skill. Choose the owning package and task guide, then validate the changed route."
 
 policy:

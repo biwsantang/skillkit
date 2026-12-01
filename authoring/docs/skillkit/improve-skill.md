@@ -18,6 +18,12 @@ handoffs, missing peers and applicable skipped steps. Cases are not run results.
 The prior visual-routing pilot and its inconclusive comparison are in
 `authoring/results/skillkit/improve-skill/2026-11-28-visual-routing-pilot.md`.
 
+For updates that affect peers, and for merge, rename, or removal, use the shared
+composition review. Verify the changed result and a neighboring route. When
+removing a skill, trace a former caller to its surviving owner or documented retirement.
+For a mixed add-and-retire change, improvement owns the migration and creation
+owns the new capability. Bound repeatable evaluation loops to two revisions.
+
 For future material changes, compare the old and new routes on isolated
 fixtures, inspect actual traces and artifacts, and report incomplete selection
 and sandbox evidence. Preserve a no-mutation audit case and a missing-peer case.

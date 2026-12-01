@@ -16,8 +16,18 @@ check to the same ceremony:
 | Checkpoint | Reason from the failure the request describes and mark the gap a hypothesis. Run nothing. |
 | Review gate | Run two or three representative tasks without the skill, taken from the user's examples |
 
-When you do run tasks, note what goes wrong more than once. Then match the failure to the
-right mechanism:
+First decide what needs to be reused. An ordinary request is enough if it
+already works. An Agent Prompt packages a request, inputs, scope, and result,
+and can hand evidence between existing skills. A skill teaches a reusable
+method, such as a judgment rule, an inspection technique, or a reliable
+sequence. Put the method in the closest existing skill when it owns the job.
+Propose a new skill when the method has a distinct boundary and evidence of
+value across real requests. A memorable name or several steps can fit either
+form. Use both when the user-facing request and the method are useful
+independently. See [Agent Prompts guidance](agent-prompts.md) for packaging.
+
+When you run tasks, note what goes wrong more than once. Match the failure to
+the mechanism:
 
 | Repeated failure | Better fix |
 | --- | --- |

@@ -3,6 +3,7 @@
     "extends": "default",
     "allow-plugin-references": true,
     "composition-checks": true,
+    "require-prompt-coverage": true,
     "layout": "separate",
     "docs-folder": "authoring/docs",
     "specs-folder": "authoring/specs",

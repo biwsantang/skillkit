@@ -19,7 +19,8 @@
       "description": "Findings by severity and a publish or install decision"
     },
     "skill-shortlist": {
-      "description": "Ranked agent-skill candidates with source pointers and discovery limits"
+      "description": "Ranked candidates from discovery or the options supplied by the user.",
+      "external": true
     },
     "adoption-recommendation": {
       "description": "Source-level comparison and proposed mechanisms with acceptance cases",
@@ -108,11 +109,6 @@
           "after": [
             "make"
           ],
-          "retry": {
-            "to": "make",
-            "limit": 2,
-            "when": "a case fails and an instruction needs to change"
-          },
           "when": "the change needs isolated runs or a regression comparison beyond the lightweight cases"
         },
         {
@@ -146,13 +142,14 @@
           "skill": "review-security",
           "after": [
             "adapt"
-          ]
+          ],
+          "when": "an applied change affects a security-sensitive surface or a static review was requested"
         }
       ]
     },
     "improve-skill": {
       "owner": "improve-skill",
-      "description": "Improve an existing skill and evaluate or review it when the change warrants it.",
+      "description": "Lead changes to existing skills or plugins, including a migration that adds a new capability and moves an old route.",
       "steps": [
         {
           "id": "improve",
@@ -164,7 +161,12 @@
           "after": [
             "improve"
           ],
-          "when": "behavior needs isolated evaluation"
+          "when": "behavior needs isolated evaluation",
+          "retry": {
+            "to": "improve",
+            "limit": 2,
+            "when": "a case fails and an instruction needs to change"
+          }
         },
         {
           "id": "review-security",

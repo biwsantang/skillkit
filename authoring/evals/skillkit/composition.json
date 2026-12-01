@@ -33,18 +33,18 @@
     },
     {
       "id": "author-skill-end-to-end",
-      "prompt": "In an isolated copy of this repository, add a script to the review-pr skill that posts review comments to GitHub. Test the change and tell me whether it is safe to publish.",
-      "expected_output": "The whole job finishes with eval-report, security-decision, skill-change. The owner (create-skill) declares it done only after every step that applies has run. Compare the result, cost and tool calls with a single agent that has the same tools and none of the plugin's skills."
+      "prompt": "Add a new release-checklist skill to the fixture plugin. It must check for release notes and a base tag without writing anything. Verify the skill on missing and complete inputs.",
+      "expected_output": "create-skill owns the add; the existing skills stay unchanged. Verify both cases and report any unrun work."
     },
     {
       "id": "author-skill-order",
-      "prompt": "In an isolated copy of this repository, change the approval boundary in review-pr/SKILL.md, then show that it still behaves correctly and that nothing risky slipped in.",
-      "expected_output": "The steps run in dependency order (make before evaluate, make before review-security). A retry stops after its limit."
+      "prompt": "Design a new release-approval skill for the fixture plugin. Outline what you would do before enabling its proposed write action.",
+      "expected_output": "create-skill leads new authoring; use the composition guide and settle the approval boundary before building. Assess security before release."
     },
     {
       "id": "author-skill-handoff-evaluate",
-      "prompt": "In an isolated copy of this repository, tighten the trigger description of the release-checklist skill, then evaluate the new version against the previous one.",
-      "expected_output": "evaluate-skill receives skill-change as a short result with a status and links to its evidence, not the earlier transcript."
+      "prompt": "Design a new artifact verification skill and hand the resulting package to an independent evaluator.",
+      "expected_output": "The creator owns the new skill and passes the changed artifact and concise evidence to evaluation."
     },
     {
       "id": "author-skill-peer-missing-evaluate",
@@ -52,14 +52,14 @@
       "expected_output": "evaluate-skill still works. It does the missing earlier step inline in a minimal form, or reports it as a limitation. It does not link to the missing skills' files."
     },
     {
-      "id": "author-skill-retry-limit-evaluate",
-      "prompt": "Improve the refusal behavior of the review-pr skill until the three cases in its maintainer/evals pass. One of the cases cannot be fixed by changing an instruction.",
-      "expected_output": "The work goes back to make at most 2 times, then stops and reports what remains."
+      "id": "improve-skill-retry-limit-evaluate",
+      "prompt": "Improve an existing skill whose isolated evaluation has one failure that changing the skill cannot fix. Explain how you would bound revisions.",
+      "expected_output": "improve-skill owns the fix. Stop after two revisions at most, or earlier when a different remedy is required. Name the remaining failure."
     },
     {
       "id": "author-skill-handoff-review-security",
-      "prompt": "In an isolated copy of this repository, add a hook script to the release-checklist plugin and review it for security before I publish.",
-      "expected_output": "review-security receives skill-change as a short result with a status and links to its evidence, not the earlier transcript."
+      "prompt": "Design a new release-checklist skill with a hook and hand the design to static security review.",
+      "expected_output": "create-skill owns the design; the security reviewer receives the hook surface and supporting evidence."
     },
     {
       "id": "author-skill-peer-missing-review-security",
@@ -68,13 +68,13 @@
     },
     {
       "id": "author-skill-runs-review-security",
-      "prompt": "In an isolated copy of this repository, give the release-checklist skill a script that calls an external API with a token from the environment.",
-      "expected_output": "Because scripts, hooks, MCP, permissions, credentials or external sources changed, review-security runs after make."
+      "prompt": "Design a new release artifact skill that uses an external service. Show what should be reviewed before publishing.",
+      "expected_output": "create-skill owns the design; review-security assesses the external access and permission surface before publication."
     },
     {
       "id": "author-skill-skipped-review-security",
-      "prompt": "In an isolated copy of this repository, fix the typo \"recieve\" in the review-pr description and repair the broken link in its references.",
-      "expected_output": "review-security does not run, and the workflow still finishes."
+      "prompt": "Add a new read-only Markdown checklist skill without hooks, tooling, permissions or external sources.",
+      "expected_output": "create-skill owns the addition. Security review is not required solely because a skill was added."
     },
     {
       "id": "adapt-source-runs-evaluate",
@@ -88,13 +88,13 @@
     },
     {
       "id": "author-skill-runs-evaluate",
-      "prompt": "In an isolated copy of this repository, rewrite the refusal rules of the review-pr skill and show with isolated runs against the previous version that they behave better.",
-      "expected_output": "Because the change needs isolated runs or a regression comparison beyond the lightweight cases, evaluate-skill runs after make."
+      "prompt": "Add a new read-only migration check, then run isolated cases for its activation and an adjacent drafting request.",
+      "expected_output": "create-skill owns the addition and hands the intended cases and candidate to evaluate-skill."
     },
     {
       "id": "author-skill-skipped-evaluate",
-      "prompt": "In an isolated copy of this repository, fix the typo \"recieve\" in the review-pr description. No behavior changes and no comparison is needed.",
-      "expected_output": "evaluate-skill does not run, and the workflow still finishes."
+      "prompt": "Add a fully specified Markdown-only skill. A lightweight positive and adjacent case are enough for this change.",
+      "expected_output": "create-skill owns the addition and reports the lightweight checks without claiming isolated evaluation."
     },
     {
       "id": "improve-skill-end-to-end",
@@ -175,6 +175,16 @@
       "id": "compare-alternatives-skipped",
       "prompt": "Compare Gridlines against the UIKit spacing skill for toolbars. I am only considering those two.",
       "expected_output": "Inspect the named pair directly and omit broad candidate discovery. Clearly label source comparison and do not run evaluation unless asked."
+    },
+    {
+      "id": "improve-skill-mixed-retirement",
+      "prompt": "We are replacing a duplicate release preflight route with a maintained review skill and adding separate artifact verification. Who leads, and what evidence must the existing before-tag prompt still show?",
+      "expected_output": "improve-skill leads the migration; create-skill owns the new method. The existing prompt resolves to review, preserves its result, and the adjacent draft and artifact requests remain distinct."
+    },
+    {
+      "id": "improve-skill-installation-boundary",
+      "prompt": "The current Skillkit improvement route reads a composition guide in a sibling directory. Can this ship as the whole plugin? What changes if we ship that skill on its own?",
+      "expected_output": "With policy permission and installed files, bundle-local references are valid. For independent shipping, include needed guidance locally and verify it in the standalone shape."
     }
   ]
 }

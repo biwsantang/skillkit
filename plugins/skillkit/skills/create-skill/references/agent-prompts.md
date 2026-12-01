@@ -74,7 +74,9 @@ evaluation cases are optional, and serve different purposes.
 Review examples for task-specific substance and coherence, not just valid
 frontmatter. Treat format validation, natural-language review, and observed
 behavior as separate evidence. A catalog reference is not proof that the prompt
-meaningfully covers a capability.
+meaningfully covers a capability. When `lint.require-prompt-coverage` is enabled,
+`skillkit check` requires each skill to be declared by two distinct packages
+under `prompts/`. Use a real request and a distinct contribution in each package.
 
 Validate the package separately from capability availability, behavior, and
 security. Use `skillkit prompt` with a trusted, version-pinned reference
