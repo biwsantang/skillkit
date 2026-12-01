@@ -17,6 +17,13 @@
     },
     "security-decision": {
       "description": "Findings by severity and a publish or install decision"
+    },
+    "skill-shortlist": {
+      "description": "Ranked agent-skill candidates with source pointers and discovery limits"
+    },
+    "adoption-recommendation": {
+      "description": "Source-level comparison and proposed mechanisms with acceptance cases",
+      "external": true
     }
   },
   "skills": {
@@ -31,7 +38,8 @@
     },
     "adapt-skill": {
       "accepts": [
-        "source-refs"
+        "source-refs",
+        "adoption-recommendation"
       ],
       "produces": [
         "skill-change"
@@ -64,6 +72,25 @@
         "skill-change"
       ],
       "effects": "writes"
+    },
+    "find-skills": {
+      "accepts": [
+        "skill-request"
+      ],
+      "produces": [
+        "skill-shortlist"
+      ],
+      "effects": "read-only"
+    },
+    "compare-skills": {
+      "accepts": [
+        "skill-shortlist",
+        "source-refs"
+      ],
+      "produces": [
+        "adoption-recommendation"
+      ],
+      "effects": "read-only"
     }
   },
   "workflows": {
@@ -146,6 +173,24 @@
             "improve"
           ],
           "when": "security-sensitive capabilities change"
+        }
+      ]
+    },
+    "compare-alternatives": {
+      "owner": "compare-skills",
+      "description": "Find candidates when needed, then compare them for a specific task.",
+      "steps": [
+        {
+          "id": "find",
+          "skill": "find-skills",
+          "when": "the user has not supplied a usable shortlist"
+        },
+        {
+          "id": "compare",
+          "skill": "compare-skills",
+          "after": [
+            "find"
+          ]
         }
       ]
     }

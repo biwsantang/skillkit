@@ -11,6 +11,46 @@ from skillkit.evaluation import runner
 
 
 class PracticalEvaluationTests(unittest.TestCase):
+    def test_codex_receives_fixture_images_and_other_hosts_fail_closed(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            skill = root / "sample"
+            skill.mkdir()
+            (skill / "SKILL.md").write_text("test")
+            fixture = root / "fixture"
+            fixture.mkdir()
+            (fixture / "screen.png").write_bytes(b"synthetic image")
+            case = {
+                "id": "image",
+                "fixture": "fixture",
+                "images": ["screen.png"],
+                "prompt": "Inspect the image",
+                "checks": [{"type": "file_exists", "path": "screen.png"}],
+            }
+            runner.validate_suite({"version": 1, "cases": [case]})
+
+            def fake(*args, check=True, cwd=None):
+                if "--version" in args:
+                    return subprocess.CompletedProcess(args, 0, "codex 1\n", "")
+                image = Path(args[args.index("-i") + 1])
+                self.assertEqual(image.read_bytes(), b"synthetic image")
+                self.assertEqual(args[-2:], ("--", "Inspect the image"))
+                return subprocess.CompletedProcess(
+                    args, 0, '{"type":"thread.started"}\n{"type":"turn.completed"}\n', ""
+                )
+
+            with patch.object(runner, "command", side_effect=fake):
+                result = runner.run_case(
+                    case, root, skill, "candidate", "codex", "model", root / "out"
+                )
+                self.assertEqual(result["input_images"], ["screen.png"])
+                with self.assertRaisesRegex(ValueError, "only for Codex"):
+                    runner.run_case(
+                        case, root, skill, "candidate", "claude", "model", root / "other"
+                    )
+            with self.assertRaises(ValueError):
+                runner.validate_suite({"version": 1, "cases": [{**case, "images": ["../x.png"]}]})
+
     def test_fixture_outcome_and_unobserved_selection_are_both_retained(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)

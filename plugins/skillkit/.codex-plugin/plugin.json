@@ -1,7 +1,7 @@
 {
   "name": "skillkit",
-  "version": "0.6.24",
-  "description": "Create, evaluate, adapt and security-review Codex and Claude plugins and Agent Skills.",
+  "version": "0.6.25",
+  "description": "Find, compare, create, adapt, evaluate and security-review Codex and Claude plugins and Agent Skills.",
   "author": {
     "name": "biwsantang"
   },
@@ -21,7 +21,7 @@
   "interface": {
     "displayName": "Skillkit",
     "shortDescription": "Author, evaluate and review agent skills",
-    "longDescription": "Create and maintain marketplace plugins and skills, adapt upstream references, evaluate behavior against isolated baselines, and statically review agent packages.",
+    "longDescription": "Find and compare existing skills, create and maintain marketplace plugins and skills, adapt upstream references, evaluate behavior against isolated baselines, and statically review agent packages.",
     "developerName": "biwsantang",
     "category": "Developer Tools",
     "capabilities": [

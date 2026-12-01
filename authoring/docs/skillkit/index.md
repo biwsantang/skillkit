@@ -7,7 +7,7 @@ reviewed: 2026-11-28
 
 # Skillkit maintainer guide
 
-Skillkit is distributed as one complete plugin. Its five routes may share files
+Skillkit is distributed as one complete plugin. Its seven routes may share files
 within that plugin; copying a child skill alone is not a supported installation.
 A route must still handle an unavailable optional peer route without inventing
 its outcome. Runtime files stay inside the plugin; contracts, cases, and evidence
@@ -17,7 +17,9 @@ stay in the repository's `authoring/` tree.
 | --- | --- |
 | `create-skill` | Create a skill or plugin; design package-wide contracts. |
 | `improve-skill` | Review, improve, restructure, or retire an existing skill or plugin. |
-| `adapt-skill` | Adapt named upstream sources with provenance and safety. |
+| `find-skills` | Produce a ranked shortlist of existing skills for a task. |
+| `compare-skills` | Inspect named options and recommend what to keep, adapt, or skip. |
+| `adapt-skill` | Selectively adapt upstream mechanisms with provenance and safety. |
 | `evaluate-skill` | Independently assess behavior, selection, and comparisons. |
 | `review-security` | Statically review an agent package without executing its target. |
 

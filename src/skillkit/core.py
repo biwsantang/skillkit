@@ -769,6 +769,13 @@ def build_parser() -> argparse.ArgumentParser:
     hook_test.add_argument(
         "handler", nargs=argparse.REMAINDER, help="Command and arguments after --"
     )
+    author_parser = commands.add_parser(
+        "author",
+        help="Run a bundled scaffold or evidence review utility",
+        description="Use: skillkit author {scaffold,coverage,review,compare} [arguments]. "
+        "For utility-specific help run, for example, skillkit author scaffold --help.",
+    )
+    author_parser.add_argument("author_arguments", nargs=argparse.REMAINDER)
     eval_parser = commands.add_parser(
         "eval", help="Run practical behavioral cases in disposable fixtures (requires an agent)"
     )
@@ -899,6 +906,10 @@ def main(argv: list[str] | None = None) -> int:
         apply_global_options(args)
     except ValueError as exc:
         parser.error(str(exc))
+    if args.command == "author":
+        from . import authoring
+
+        return authoring.main(args.author_arguments, ROOT)
     if args.command == "prompt":
         from . import prompt
 

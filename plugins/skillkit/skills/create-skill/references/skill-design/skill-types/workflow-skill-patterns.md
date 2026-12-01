@@ -24,6 +24,17 @@ to choose controlled values, who owns the choice, and how to proceed when a
 value is unknown. Do not reduce the guide to a field ID, a copied enum snapshot,
 or a generic instruction to query metadata.
 
+## Domain review workflows
+
+For a specialist review, name the user's task and the relationships the reviewer
+must inspect. Teach how to identify candidates, distinguish intentional cases,
+choose evidence, and explain impact. A list of concepts such as “balance” or
+“alignment” is not itself a review method. Route conditional techniques and a
+concrete defect plus intentional exception to a focused runtime reference when
+they add value. Scripts can measure supplied relationships; state who identifies
+them and what the measurements cannot decide. Verify the complete final artifact,
+including regressions, not only the issue named by a test prompt.
+
 ## Stateful Lifecycle Variant
 
 Use this variant when the workflow maintains an object across delivery phases or

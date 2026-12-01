@@ -235,13 +235,34 @@ def command_skill(args: argparse.Namespace) -> None:
     skill_dir = plugin_dir / "skills" / skill_name
     if skill_dir.exists():
         raise SystemExit(f"skill already exists: {skill_dir}")
+    support = set(args.support or [])
+    if args.knowledge:
+        support.add("knowledge")
+    paths = [skill_dir / "SKILL.md", authoring_path(root, plugin_name, skill_name, "docs")]
+    if "knowledge" in support:
+        paths.append(skill_dir / "references" / "domain-guide.md")
     if args.dry_run:
-        print_plan(skill_dir / "SKILL.md", skill_dir / "maintainer" / "MAINTAINER.md")
+        print_plan(*paths)
         return
     skill_dir.mkdir(parents=True, exist_ok=True)
 
     skill_md = skill_dir / "SKILL.md"
     if not skill_md.exists():
+        shapes = {
+            "workflow": "Describe the outcome, evidence to gather, decisions, exceptions, and how to verify completion.",
+            "tool": "Describe inputs, the authorized action, outputs, verification, and failure handling.",
+            "knowledge": "Describe the source boundary, concepts, lookup path, and when to refresh the knowledge.",
+        }
+        body = shapes.get(args.type) or (
+            "Match the instruction shape to the task: ordered gates for fragile actions, "
+            "evidence and judgment criteria for reviews, or a retrieval map for reference knowledge."
+        )
+        if "knowledge" in support:
+            body += "\n\nFor domain-specific decisions, read [domain guide](references/domain-guide.md)."
+        if "tool" in support:
+            body += "\n\nTODO(skillkit): Describe the actual tool inputs, outputs, errors, and side effects."
+        if "verification" in support:
+            body += "\n\nTODO(skillkit): Describe observable verification and unverified outcomes."
         skill_md.write_text(
             "\n".join(
                 [
@@ -253,12 +274,20 @@ def command_skill(args: argparse.Namespace) -> None:
                     "",
                     f"# {skill_name.replace('-', ' ').title()}",
                     "",
-                    "Describe the user outcome, scope boundary, and completion evidence. Replace this starter before publishing.",
+                    "TODO(skillkit): Describe the user outcome, scope boundary, and completion evidence.",
                     "",
-                    "Match the instruction shape to the task: ordered gates for fragile actions, evidence and judgment criteria for reviews, or a retrieval map for reference knowledge. Link selective detail only to files inside this skill directory; an installed agent may not have sibling skills or plugin-root files.",
+                    f"TODO(skillkit): {body}",
                     "",
                 ]
             ),
+            encoding="utf-8",
+        )
+    if "knowledge" in support:
+        reference = skill_dir / "references" / "domain-guide.md"
+        reference.parent.mkdir(parents=True, exist_ok=True)
+        reference.write_text(
+            "# Domain guide\n\nTODO(skillkit): Explain concepts, decisions, examples, "
+            "exceptions, and evidence needed for this skill.\n",
             encoding="utf-8",
         )
     command_skill_maintainer(
@@ -621,6 +650,14 @@ def command_check_skill(args: argparse.Namespace) -> None:
         raise SystemExit("SKILL.md name must match directory")
     if not re.search(r"(?m)^description:\s*\S", frontmatter[1]):
         raise SystemExit("SKILL.md needs a description")
+    if args.ready:
+        for path in skill_dir.rglob("*.md"):
+            if path.is_symlink():
+                raise SystemExit(
+                    f"cannot check symlinked scaffold file: {path.relative_to(skill_dir)}"
+                )
+            if path.is_file() and "TODO(skillkit)" in path.read_text(encoding="utf-8"):
+                raise SystemExit(f"unfinished scaffold marker: {path.relative_to(skill_dir)}")
     report = check_skill_links.check(skill_dir)
     if report["errors"]:
         first = report["findings"][0]
@@ -659,6 +696,14 @@ def main() -> None:
     skill.add_argument("plugin")
     skill.add_argument("name")
     skill.add_argument("--description", required=True)
+    skill.add_argument("--type", choices=("workflow", "tool", "knowledge"))
+    skill.add_argument("--knowledge", action="store_true", help="Add a routed domain guide starter")
+    skill.add_argument(
+        "--support",
+        action="append",
+        choices=("knowledge", "tool", "verification"),
+        help="Add a selected supporting authoring prompt; may be repeated",
+    )
     skill.add_argument("--dry-run", action="store_true")
     skill.set_defaults(func=command_skill)
 
@@ -693,6 +738,9 @@ def main() -> None:
 
     check_skill = sub.add_parser("check-skill")
     check_skill.add_argument("skill_id", help="<plugin-name>/<skill-name>")
+    check_skill.add_argument(
+        "--ready", action="store_true", help="Also reject unfinished scaffold markers"
+    )
     check_skill.set_defaults(func=command_check_skill)
 
     args = parser.parse_args()

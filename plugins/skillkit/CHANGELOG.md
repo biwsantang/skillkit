@@ -2,6 +2,15 @@
 
 Versioned independently of the actions package. Tag prefix: `skillkit-v`.
 
+## 0.6.25 - 2026-12-01
+
+- Add read-only skill discovery and source comparison, with selective upstream
+  adaptation for the mechanisms a user chooses.
+- Add six Agent Prompt packages to the repository catalog and record the
+  explicit render-and-run workflow tested in Codex and Claude Code.
+- Improve skill scaffolds, authoring checks, and behavioral evaluation
+  evidence, including Codex image inputs and Markdown review reports.
+
 ## 0.6.24 - 2026-11-30
 
 - Align prompt examples with the response-preview format and support linked assets.

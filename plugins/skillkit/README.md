@@ -1,6 +1,6 @@
 # Skillkit plugin
 
-Five Codex and Claude Code skills support creating (`create-skill`), improving (`improve-skill`), adapting (`adapt-skill`), evaluating (`evaluate-skill`), and reviewing the security of (`review-security`) agent skills. They are distributed together as an agent plugin; the shared Python CLI and GitHub actions are separate distribution surfaces in this repository.
+Seven Codex and Claude Code skills support finding (`find-skills`), comparing (`compare-skills`), creating (`create-skill`), improving (`improve-skill`), adapting (`adapt-skill`), evaluating (`evaluate-skill`), and reviewing the security of (`review-security`) agent skills. They are distributed together as an agent plugin; the shared Python CLI and GitHub actions are separate distribution surfaces in this repository.
 
 A core workflow designs plugins from user journeys and capability ownership, then verifies individual skills and end-to-end composition separately. Cross-plugin journeys are evaluated when relevant; authored cases are not reported as executed results.
 

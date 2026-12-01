@@ -55,6 +55,13 @@ skill-quality = "skillkit.core:main"
 [tool.hatch.build.targets.wheel]
 packages = ["src/skillkit"]
 
+[tool.hatch.build.targets.wheel.force-include]
+"plugins/skillkit/skills/create-skill/scripts/plugin_skills_scaffold.py" = "skillkit/_authoring/create/plugin_skills_scaffold.py"
+"plugins/skillkit/skills/create-skill/scripts/check_skill_links.py" = "skillkit/_authoring/create/check_skill_links.py"
+"plugins/skillkit/skills/evaluate-skill/scripts/coverage_report.py" = "skillkit/_authoring/evaluate/coverage_report.py"
+"plugins/skillkit/skills/evaluate-skill/scripts/render_review.py" = "skillkit/_authoring/evaluate/render_review.py"
+"plugins/skillkit/skills/evaluate-skill/scripts/compare_reports.py" = "skillkit/_authoring/evaluate/compare_reports.py"
+
 
 [tool.ruff]
 # Python 3.10 is the minimum supported runtime; see docs/conventions.md.

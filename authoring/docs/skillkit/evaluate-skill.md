@@ -105,3 +105,25 @@ not proof of natural routing, broad quality, or a measured improvement. The
 explicit prompts name the absent skill, so the baseline is a harness check and
 is not a fair estimate of the skill's benefit. Manual trace review and a fair
 natural-language baseline are still needed.
+
+### Explicit behavior coverage
+
+`coverage_report.py` presents a maintainer-authored map of behavior IDs to runtime
+files and evaluation case IDs, optionally checking case presence in a suite and
+reporting recorded candidate/baseline statuses. It does not infer routing,
+comparability, actual visual inspection, or quality from a path or PASS result.
+Unobserved case outcomes are `NOT_RUN`. The comparison helper separately reports
+invalid or unavailable candidates as inconclusive, rather than regressions.
+
+The optional `render_review.py` renders a local Markdown index to recorded
+conditions, selection, comparisons, output files, and traces. It never executes
+artifacts. Inspection, visual review, and security start as unestablished and
+need independent evidence. The renderer lists at most 30 files per condition.
+Previous-skill comparisons require observed previous-skill selection and known,
+distinct skill hashes; no-skill comparisons require evidence of skill absence.
+
+The Python distribution also exposes the bundled utilities as `skillkit author
+coverage`, `skillkit author review`, and `skillkit author compare`. A suite may
+supply up to five fixture-relative image inputs to the Codex runner. Paths and
+attachment submission are recorded; they do not prove visual interpretation.
+Other hosts reject requested image attachments instead of dropping them.

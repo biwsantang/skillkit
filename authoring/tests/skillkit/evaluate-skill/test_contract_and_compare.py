@@ -138,11 +138,12 @@ def table(**rows):
 
 
 class RegressionTests(unittest.TestCase):
-    def test_pass_to_fail_and_pass_to_invalid_are_regressions(self):
+    def test_pass_to_fail_is_regression_and_invalid_is_inconclusive(self):
         previous = table(a_candidate="PASS", b_candidate="PASS")
         new = table(a_candidate="FAIL", b_candidate="INVALID")
         result = compare_reports.compare(new, previous)
-        self.assertEqual(len(result["regressions"]), 2)
+        self.assertEqual(len(result["regressions"]), 1)
+        self.assertEqual(len(result["inconclusive"]), 1)
 
     def test_improvement_and_new_case_do_not_fail(self):
         previous = table(a_candidate="FAIL")
@@ -176,6 +177,10 @@ class RegressionTests(unittest.TestCase):
                 json.dumps({"version": 1, "results": [{"case": "a", "condition": "other"}]})
             )
             with self.assertRaisesRegex(ValueError, "condition"):
+                compare_reports.load(bad)
+            result = {"case": "a", "condition": "candidate", "status": "PASS"}
+            bad.write_text(json.dumps({"version": 2, "results": [result, result]}))
+            with self.assertRaisesRegex(ValueError, "duplicate result"):
                 compare_reports.load(bad)
 
     def test_cli_exit_codes(self):

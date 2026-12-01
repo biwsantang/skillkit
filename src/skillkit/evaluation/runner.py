@@ -56,6 +56,7 @@ def validate_suite(data):
             "prompt",
             "activation",
             "fixture",
+            "images",
             "checks",
             "expected_output",
             "legacy",
@@ -68,6 +69,13 @@ def validate_suite(data):
             raise ValueError("draft case requires maintainer review before execution")
         if case.get("fixture") is not None:
             safe_path(Path("/fixture"), case["fixture"])
+        images = case.get("images", [])
+        if not isinstance(images, list) or len(images) > 5:
+            raise ValueError("images must be a list of at most five fixture-relative paths")
+        for image in images:
+            safe_path(Path("/fixture"), image)
+            if Path(image).suffix.lower() not in (".png", ".jpg", ".jpeg", ".webp", ".gif"):
+                raise ValueError("unsupported image extension")
         if case.get("activation", "required") not in ("required", "forbidden"):
             raise ValueError("activation must be required or forbidden")
         if not isinstance(case.get("prompt"), str) or not case["prompt"].strip():
@@ -236,6 +244,14 @@ def run_case(
             ).encode()
         ).hexdigest()
         skill_hash = skill_digest(chosen) if chosen else None
+        images = case.get("images", [])
+        if images and agent != "codex":
+            raise ValueError("image attachments are currently supported only for Codex")
+        image_paths = [safe_path(root, image) for image in images]
+        if any(
+            not image.is_file() or image.stat().st_size > 10 * 1024 * 1024 for image in image_paths
+        ):
+            raise ValueError("images must be existing fixture files no larger than 10 MiB")
         if agent == "codex":
             args = [
                 "codex",
@@ -247,8 +263,12 @@ def run_case(
                 "read-only" if access == "read-only" else "workspace-write",
                 "-m",
                 model,
-                case["prompt"],
             ]
+            for image in image_paths:
+                args.extend(["-i", str(image)])
+            if image_paths:
+                args.append("--")
+            args.append(case["prompt"])
         else:
             tools = (
                 "Read,Glob,Grep,Skill"
@@ -327,6 +347,7 @@ def run_case(
             "agent": agent,
             "agent_version": version.stdout.strip(),
             "model_requested": model,
+            "input_images": list(images),
             "fixture_sha256": fixture_hash,
             "prompt_sha256": hashlib.sha256(case["prompt"].encode()).hexdigest(),
             "case_sha256": hashlib.sha256(
@@ -346,7 +367,7 @@ def run_case(
         shutil.rmtree(root, ignore_errors=True)
 
 
-def compare_conditions(candidate, baseline):
+def compare_conditions(candidate, baseline, baseline_type="none"):
     """Report observable outcomes even when a causal comparison is not established."""
     reasons = []
     for field in (
@@ -364,7 +385,15 @@ def compare_conditions(candidate, baseline):
     ctrace, btrace = candidate.get("trace", {}), baseline.get("trace", {})
     if ctrace.get("activation_observation", {}).get("state") != "TARGET_SELECTED":
         reasons.append("candidate skill selection is not established")
-    if not btrace.get("activation_observation", {}).get("absence_proven", False):
+    baseline_activation = btrace.get("activation_observation", {})
+    if baseline_type == "previous":
+        if baseline_activation.get("state") != "TARGET_SELECTED":
+            reasons.append("previous baseline skill selection is not established")
+        if not baseline.get("skill_sha256") or not candidate.get("skill_sha256"):
+            reasons.append("candidate or previous skill identity is unknown")
+        elif baseline["skill_sha256"] == candidate["skill_sha256"]:
+            reasons.append("candidate and previous skill are identical")
+    elif not baseline_activation.get("absence_proven", False):
         reasons.append("baseline skill absence is not established")
     candidate_models = ctrace.get("observed_models", [])
     baseline_models = btrace.get("observed_models", [])
@@ -463,7 +492,10 @@ def main(argv=None):
     if args.baseline != "skip":
         for case in data["cases"]:
             pair = [r for r in results if r["case"] == case["id"]]
-            comparisons.append({"case": case["id"], **compare_conditions(pair[0], pair[1])})
+            baseline_type = "none" if args.baseline == "none" else "previous"
+            comparisons.append(
+                {"case": case["id"], **compare_conditions(pair[0], pair[1], baseline_type)}
+            )
     report = {"version": 2, "results": results, "comparisons": comparisons}
     (out / "report.json").write_text(json.dumps(report, indent=2) + "\n")
     return int(

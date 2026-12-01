@@ -21,9 +21,12 @@ installed skill references and rerun appropriate behavioral and security checks.
 
 ## Discovery Contract
 
-Route named upstream skill or repository adaptation here. Route ordinary skill
-maintenance to `create-skill`, independent evaluations to `evaluate-skill`,
-and unrelated component discovery to its appropriate owner.
+Route named upstream adaptation, including “steal the good parts,” here.
+`find-skills` owns discovery and `compare-skills` owns source-level comparisons.
+A pilot can return a selective adoption proposal. An authorized change must
+trace each selected mechanism to original evidence, rights, a target location,
+and a case that verifies the resulting behavior. Route ordinary maintenance to
+`improve-skill` and independent evaluations to `evaluate-skill`.
 
 ## Provenance
 

@@ -231,3 +231,19 @@ Some legacy local-wiki and web research records only had date-based URLs. They d
   and custom-field runtime API-map rules remain current.
 - Next review: update the affected sections whenever a material change occurs; do not create a manual change log for ordinary edits.
 - Supporting detail: use `maintainer/evidence/` only for durable evidence that would make this guide difficult to scan.
+
+### Type-aware scaffold pilot
+
+The repository scaffold accepts an optional `--type workflow|tool|knowledge` and
+`--knowledge` to create one routed domain-guide starter. Generic creation remains
+the default; `--dry-run` lists intended files and existing skills are never
+replaced. Markers identify unfinished authoring rather than proving behavior.
+
+Specialist workflow guidance now asks authors to teach the decisions and
+relationships required by the domain, show a defect and an intentional
+exception when useful, and verify the complete final artifact. A list of domain
+terms or a script alone is not the skill's review method.
+
+The Python distribution exposes the same scaffold with `skillkit author
+scaffold`; it bundles the trusted creator script and link helper from the plugin
+source. The plugin's direct script remains usable without installing the CLI.

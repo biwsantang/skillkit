@@ -94,6 +94,67 @@ class ScaffoldTest(unittest.TestCase):
         )
         return self.root / "plugins" / "sample-kit"
 
+    def test_typed_skill_preview_and_existing_skill_are_safe(self) -> None:
+        plugin = self.create_plugin_and_skill()
+        dry = self.run_scaffold(
+            "skill",
+            "sample-kit",
+            "spacing",
+            "--description",
+            "Review spacing.",
+            "--type",
+            "workflow",
+            "--knowledge",
+            "--dry-run",
+        )
+        self.assertIn("domain-guide.md", dry.stdout)
+        target = plugin / "skills" / "spacing"
+        self.assertFalse(target.exists())
+        self.run_scaffold(
+            "skill",
+            "sample-kit",
+            "spacing",
+            "--description",
+            "Review spacing.",
+            "--type",
+            "workflow",
+            "--knowledge",
+        )
+        body = (target / "SKILL.md").read_text()
+        self.assertIn("references/domain-guide.md", body)
+        self.assertIn("decisions", body)
+        self.assertIn("TODO(skillkit)", (target / "references/domain-guide.md").read_text())
+        self.run_scaffold("check-skill", "sample-kit/spacing", "--ready", succeeds=False)
+        for path in [target / "SKILL.md", target / "references/domain-guide.md"]:
+            path.write_text(path.read_text().replace("TODO(skillkit)", "Draft:"))
+        self.run_scaffold("check-skill", "sample-kit/spacing", "--ready")
+        body = (target / "SKILL.md").read_text()
+        self.run_scaffold(
+            "skill", "sample-kit", "spacing", "--description", "Overwrite.", succeeds=False
+        )
+        self.assertEqual((target / "SKILL.md").read_text(), body)
+
+    def test_other_skill_types_and_support_prompts(self) -> None:
+        plugin = self.create_plugin_and_skill()
+        for kind, expected in (("tool", "authorized action"), ("knowledge", "source boundary")):
+            self.run_scaffold(
+                "skill",
+                "sample-kit",
+                f"example-{kind}",
+                "--description",
+                "Example.",
+                "--type",
+                kind,
+                "--support",
+                "tool",
+                "--support",
+                "verification",
+            )
+            body = (plugin / "skills" / f"example-{kind}" / "SKILL.md").read_text()
+            self.assertIn(expected, body)
+            self.assertIn("actual tool inputs", body)
+            self.assertIn("observable verification", body)
+
     def test_generated_contract_and_checks(self) -> None:
         plugin = self.create_plugin_and_skill()
         codex = json.loads((plugin / ".codex-plugin" / "plugin.json").read_text())

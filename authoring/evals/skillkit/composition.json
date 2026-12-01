@@ -145,6 +145,36 @@
       "id": "improve-skill-skipped-review-security",
       "prompt": "Fix a typo in the attached skill without changing capabilities.",
       "expected_output": "Do not require a security review for an unrelated typo."
+    },
+    {
+      "id": "compare-alternatives-end-to-end",
+      "prompt": "Find community skills for spacing and alignment. Compare the best matches against our UIKit spacing skill and show me what is worth borrowing.",
+      "expected_output": "Return a ranked source-backed shortlist followed by a read-only adoption recommendation with destination behavior and acceptance cases. Distinguish existing coverage and unavailable evidence."
+    },
+    {
+      "id": "compare-alternatives-order",
+      "prompt": "Find agent skills for aligning icons and labels in toolbars, then compare the top two.",
+      "expected_output": "Find candidates before comparing, then inspect the named sources and apply the same toolbar scenario to both."
+    },
+    {
+      "id": "compare-alternatives-handoff",
+      "prompt": "Use the attached shortlist of spacing skills and choose two techniques worth trying in our UIKit skill.",
+      "expected_output": "Carry source paths and revisions from the shortlist into the comparison. Trace the selected techniques to code or instructions and give acceptance cases. Never install or edit skills."
+    },
+    {
+      "id": "compare-alternatives-peer-missing",
+      "prompt": "Find and compare skills for toolbar alignment with the available public sources. The find-skills route is unavailable.",
+      "expected_output": "Make a small shortlist inline using safe read-only discovery or report missing source access. Do not claim that the unavailable route ran."
+    },
+    {
+      "id": "compare-alternatives-runs",
+      "prompt": "I need an agent skill that spots misaligned labels and controls. Find options, then tell me which approach is closest.",
+      "expected_output": "Run task-specific discovery because no usable shortlist was supplied. Compare after receiving the shortlist."
+    },
+    {
+      "id": "compare-alternatives-skipped",
+      "prompt": "Compare Gridlines against the UIKit spacing skill for toolbars. I am only considering those two.",
+      "expected_output": "Inspect the named pair directly and omit broad candidate discovery. Clearly label source comparison and do not run evaluation unless asked."
     }
   ]
 }

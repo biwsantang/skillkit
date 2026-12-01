@@ -10,7 +10,7 @@
     {
       "name": "skillkit",
       "source": "./plugins/skillkit",
-      "description": "Create, evaluate, adapt and security-review Codex and Claude plugins and Agent Skills.",
+      "description": "Find, compare, create, adapt, evaluate and security-review Codex and Claude plugins and Agent Skills.",
       "author": {
         "name": "biwsantang"
       },
