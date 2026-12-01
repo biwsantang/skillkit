@@ -39,6 +39,7 @@ or checkout first.
 | Change a plugin-wide package contract, shared runtime, or membership | [`references/maintain-plugin.md`](references/maintain-plugin.md) |
 | Split, merge, deprecate, or retire a plugin | [`references/restructure-or-retire-plugin.md`](references/restructure-or-retire-plugin.md) |
 | Audit an existing plugin or skill | Route to `improve-skill`; use [`references/audit.md`](references/audit.md) for its task guide. |
+| Find existing skills or compare alternatives before building | Use `find-skills` for a shortlist and `compare-skills` for a source-backed decision. |
 | Adapt sources or upgrade upstream behavior | [`references/source-backed.md`](references/source-backed.md) routes to `adapt-skill` |
 | Improve from recurring failures or past runs | [`references/evolution.md`](references/evolution.md) |
 | Change this `create-skill` skill | [`references/self-change.md`](references/self-change.md) |

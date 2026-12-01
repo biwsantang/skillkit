@@ -28,6 +28,25 @@ class CoreEvaluationTests(unittest.TestCase):
         self.assertEqual(result["observed_outcomes"], {"candidate": "FAIL", "baseline": "PASS"})
         self.assertTrue(result["reasons"])
 
+    def test_previous_skill_baseline_requires_selection_not_absence(self):
+        evidence = {
+            "status": "PASS",
+            "trace": {
+                "activation_observation": {"state": "TARGET_SELECTED"},
+                "observed_models": ["m"],
+            },
+            "skill_sha256": "candidate",
+        }
+        previous = {**evidence, "skill_sha256": "previous"}
+        result = runner.compare_conditions(evidence, previous, baseline_type="previous")
+        self.assertNotIn("baseline skill absence is not established", result["reasons"])
+        self.assertNotIn("previous baseline skill selection is not established", result["reasons"])
+        no_selection = {**previous, "trace": {"activation_observation": {"state": "UNKNOWN"}}}
+        result = runner.compare_conditions(evidence, no_selection, baseline_type="previous")
+        self.assertIn("previous baseline skill selection is not established", result["reasons"])
+        result = runner.compare_conditions(evidence, evidence, baseline_type="previous")
+        self.assertIn("candidate and previous skill are identical", result["reasons"])
+
 
 if __name__ == "__main__":
     unittest.main()

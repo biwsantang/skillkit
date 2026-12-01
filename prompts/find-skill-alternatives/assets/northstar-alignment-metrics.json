@@ -1,0 +1,113 @@
+{
+  "before": {
+    "metric": {
+      "x": 601.328125,
+      "y": 236.6875,
+      "right": 871.984375,
+      "bottom": 335.6875,
+      "width": 270.65625,
+      "height": 99
+    },
+    "panel": {
+      "x": 596,
+      "y": 357.6875,
+      "right": 872,
+      "bottom": 527.6875,
+      "width": 276,
+      "height": 170
+    },
+    "mainAction": {
+      "x": 49,
+      "y": 469.6875,
+      "right": 191.90625,
+      "bottom": 506.6875,
+      "width": 142.90625,
+      "height": 37
+    },
+    "secondaryAction": {
+      "x": 617,
+      "y": 447.1875,
+      "right": 730.671875,
+      "bottom": 484.1875,
+      "width": 113.671875,
+      "height": 37
+    },
+    "gridDelta": -5.328125,
+    "actionTopDelta": -22.5,
+    "actionBottomDelta": -22.5
+  },
+  "after": {
+    "metric": {
+      "x": 601.328125,
+      "y": 236.6875,
+      "right": 871.984375,
+      "bottom": 335.6875,
+      "width": 270.65625,
+      "height": 99
+    },
+    "panel": {
+      "x": 601.328125,
+      "y": 357.6875,
+      "right": 871.984375,
+      "bottom": 527.6875,
+      "width": 270.65625,
+      "height": 170
+    },
+    "mainAction": {
+      "x": 49,
+      "y": 469.6875,
+      "right": 191.90625,
+      "bottom": 506.6875,
+      "width": 142.90625,
+      "height": 37
+    },
+    "secondaryAction": {
+      "x": 622.328125,
+      "y": 469.6875,
+      "right": 736,
+      "bottom": 506.6875,
+      "width": 113.671875,
+      "height": 37
+    },
+    "gridDelta": 0,
+    "actionTopDelta": 0,
+    "actionBottomDelta": 0
+  },
+  "intentional": {
+    "metric": {
+      "x": 601.328125,
+      "y": 236.6875,
+      "right": 871.984375,
+      "bottom": 335.6875,
+      "width": 270.65625,
+      "height": 99
+    },
+    "panel": {
+      "x": 595.328125,
+      "y": 357.6875,
+      "right": 865.984375,
+      "bottom": 527.6875,
+      "width": 270.65625,
+      "height": 170
+    },
+    "mainAction": {
+      "x": 49,
+      "y": 469.6875,
+      "right": 191.90625,
+      "bottom": 506.6875,
+      "width": 142.90625,
+      "height": 37
+    },
+    "secondaryAction": {
+      "x": 616.328125,
+      "y": 469.6875,
+      "right": 730,
+      "bottom": 506.6875,
+      "width": 113.671875,
+      "height": 37
+    },
+    "gridDelta": -6,
+    "actionTopDelta": 0,
+    "actionBottomDelta": 0
+  }
+}

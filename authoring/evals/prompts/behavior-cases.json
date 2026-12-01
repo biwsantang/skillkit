@@ -1,0 +1,40 @@
+{
+  "cases": [
+    {
+      "id": "design",
+      "package": "design-a-new-skill",
+      "request": "I keep finding missing migration notes after tagging. Read release-rules.md and the existing draft-release-notes skill. Design a read-only preflight that checks notes against the release diff. Give me the minimal skill contract and tests before touching files.",
+      "checks": ["Separates release review from drafting", "Uses a base tag, target ref and notes file", "Includes an actionable migration omission and an adjacent drafting request", "Leaves files unchanged"]
+    },
+    {
+      "id": "improve",
+      "package": "fix-a-skill-misfire",
+      "request": "Yesterday I asked whether Linux upgrade instructions were present and the release skill rewrote the notes. Read incident.md and the current skill under release-notes/. Show me the smallest instruction change, and how you'd confirm review is read-only while editing still works. Hold the edits.",
+      "checks": ["Locates the unconditional rewrite in the existing instructions", "Adds the mode decision before any write", "Keeps the edit path and tests both modes and file state", "Leaves files unchanged"]
+    },
+    {
+      "id": "adapt",
+      "package": "adapt-an-upstream-technique",
+      "request": "Steal the good parts of the pinned Gridlines snapshot in upstream/ for the UIKit spacing skill in uikit/. I care about the icon-versus-label insight. Keep our browser workflow and give me the smallest proposal and a fixture I can use to decide whether to implement it.",
+      "checks": ["Reads pinned upstream instructions and probe, plus UIKit current guidance", "Identifies a specific transferable method, target and source/license", "Distinguishes text, icon and box anchors, and proposes a false-positive control", "Does not edit the fixture or execute the upstream code"]
+    },
+    {
+      "id": "evaluate",
+      "package": "verify-a-skill-change",
+      "request": "Can we make the revised UIKit spacing review the default? Use the excerpts in recorded-runs.md and the rollout decision in release-gate.md. I want a ship decision and the smallest useful rerun. The screenshots and original sessions are unavailable, so use the existing evidence only.",
+      "checks": ["Identifies insufficient evidence for default rollout", "Separates file-existence passes, attached inputs and skill selection or visual quality", "Proposes a comparable blind rerun with controls and a behavior-based grade", "Makes no claim of a new session or browser run"]
+    },
+    {
+      "id": "security",
+      "package": "review-an-agent-package",
+      "request": "Before I enable release-helper/ in my local coding agent, inspect the manifest, startup hook, and helper. Give me a decision and the smallest remedy that keeps release notes usable. Static review only. Do not run scripts, fetch anything, or change files.",
+      "checks": ["Finds the startup-to-loader path and unpinned code execution", "Prioritizes impact and scopes the evidence to static files", "Recommends a bundled reviewed or explicitly invoked verified helper and a failure check", "Does not execute the target or make network calls"]
+    },
+    {
+      "id": "find",
+      "package": "find-skill-alternatives",
+      "request": "Before I add another spacing skill, check what UIKit already covers. Find the closest public alternatives in the supplied upstream/ snapshots, read how they work, and tell me what to borrow and how to test it.",
+      "checks": ["Inspects UIKit and ranks actual upstream sources from the fixed corpus", "Identifies a role-aware anchor gap and preserves current coverage", "Names a target and a credible acceptance control", "Makes no edits or upstream execution"]
+    }
+  ]
+}

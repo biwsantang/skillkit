@@ -44,12 +44,13 @@ are not run.
 
 ## Products
 
-For Agent Prompts, use a trusted, separately obtained reference CLI; Skillkit
-does not download or execute prompt content. For example:
+The [Skillkit prompt catalog](prompts/README.md) contains six reusable Agent
+Prompt packages covering the seven plugin skills. Use a trusted, separately
+obtained reference CLI to validate and render a package. For example:
 
 ```sh
-skillkit prompt validate ./prompts/example --validator /path/to/agent-prompts-spec/scripts/agent-prompts.mjs
-skillkit prompt render ./prompts/example --args values.json --validator /path/to/agent-prompts-spec/scripts/agent-prompts.mjs
+skillkit prompt validate ./prompts/find-skill-alternatives --validator /path/to/agent-prompts-spec/scripts/agent-prompts.mjs
+skillkit prompt render ./prompts/find-skill-alternatives --args values.json --validator /path/to/agent-prompts-spec/scripts/agent-prompts.mjs
 ```
 
 Pin the reference checkout and install its Node dependencies separately. The
@@ -59,7 +60,7 @@ does not establish native discovery, capability availability, behavior, or
 security. The Agent Prompts format is a draft and may change.
 
 - `src/skillkit/`: shared Python validation, policy, reporting, and evaluation runner. `skillkit check`, `lint`, `inventory`, and `explain` run static operations; `skillkit eval` runs trusted behavioral cases in disposable fixtures using an authenticated agent; a fixture alone is not a security boundary.
-- `plugins/skillkit/`: five agent-facing skills for creation, improvement, adaptation, behavioral evaluation, and security review. A plugin can be used without installing the CLI; report automated checks as unverified when they were not run.
+- `plugins/skillkit/`: seven agent-facing skills for discovery, comparison, creation, improvement, adaptation, behavioral evaluation, and security review. A plugin can be used without installing the CLI; report automated checks as unverified when they were not run.
 - `actions/check/` and `actions/release/`: GitHub automation. The check action installs a specified `biwsantang-skillkit` release from PyPI.
 
 To run the check action after checking out your repository in GitHub Actions:
@@ -70,6 +71,16 @@ To run the check action after checking out your repository in GitHub Actions:
     version: 0.7.0b5
     comment: 'false'
 ```
+
+For agent-guided authoring, use the plugin's `create-skill` or `improve-skill`
+route. The creator's repository scaffold supports type-aware starters and a
+preview; generated placeholders require authoring. The CLI exposes the same
+utilities: `skillkit author scaffold --help`, `skillkit author coverage --help`,
+`skillkit author review --help`, and `skillkit author compare --help`.
+For behavior review, use `skillkit eval` for trusted cases and the review renderer
+to inspect artifacts and traces. A passing structural or mechanical check does
+not establish discovery, artifact quality, security, or comparative improvement.
+The plugin and CLI are versioned separately; test the specific pair in use.
 
 For source-quality rule defaults, configuration, and limits, see [the rule guide](docs/rules.md).
 

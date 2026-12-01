@@ -26,6 +26,25 @@ only when the primary value is ambiguous. Use
 [`skill-design/skill-types/skill-anatomy-patterns.md`](skill-design/skill-types/skill-anatomy-patterns.md)
 only for a non-default or unclear second-level shape.
 
+## Scaffold the chosen shape
+
+After the behavior and primary type are established, the existing scaffold accepts
+`--type workflow`, `--type tool`, or `--type knowledge`; add `--support knowledge`, `--support tool`, or `--support verification` when useful.
+`--knowledge` also selects the routed domain reference. Preview with `--dry-run`. Replace every
+`TODO(skillkit)` marker with task-specific decisions and examples before publishing.
+Use `check-skill <plugin>/<skill> --ready` to reject remaining scaffold markers.
+The starter is not a finished skill or a required set of headings. Existing skills
+are not overwritten; review and edit their established design instead.
+
+```sh
+python3 <create-skill-dir>/scripts/plugin_skills_scaffold.py skill <plugin> <name> \
+  --description "<task and trigger>" --type workflow \
+  --support knowledge --support verification --dry-run
+```
+
+Resolve `<create-skill-dir>` from the loaded skill. Remove `--dry-run` only after
+checking the proposed paths, and choose the type and support for the real task.
+
 ## Inspect the Target Before Encoding It
 
 When the new skill will read, change, or advise on a concrete resource, follow
