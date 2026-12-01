@@ -2,6 +2,12 @@
 
 Versioned independently of the actions package. Tag prefix: `skillkit-v`.
 
+## 0.6.26 - 2026-12-01
+
+- Use the configured repository license for new skill scaffolds.
+- Clarify the division of work between prompts and skills and show how to
+  test handoffs between skills in one request.
+
 ## 0.6.25 - 2026-12-01
 
 - Add read-only skill discovery and source comparison, with selective upstream

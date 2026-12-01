@@ -1,6 +1,6 @@
 {
   "name": "skillkit",
-  "version": "0.6.25",
+  "version": "0.6.26",
   "description": "Find, compare, create, adapt, evaluate and security-review Codex and Claude plugins and Agent Skills.",
   "author": {
     "name": "biwsantang"
