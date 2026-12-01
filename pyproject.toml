@@ -32,7 +32,7 @@ Issues = "https://github.com/biwsantang/skillkit/issues"
 
 [dependency-groups]
 dev = [
-    "ruff==0.15.20",
+    "ruff==0.17.6",
     "mypy==1.19.1",
     "hypothesis>=6.168.5",
     "coverage>=7.16.2",
