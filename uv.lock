@@ -62,7 +62,7 @@ wheels = [
 
 [[package]]
 name = "biwsantang-skillkit"
-version = "0.7.0b6"
+version = "0.7.0b7"
 source = { editable = "." }
 dependencies = [
     { name = "agnix" },

@@ -20,7 +20,7 @@ separately from those limitations; historical reports remain in `authoring/resul
 
 ## Release surface and compatibility
 
-The Python distribution and the Skillkit plugin have independent versions (currently 0.7.0b6 and 0.6.25 respectively); their numbers are not a compatibility assertion. Test a specific pair before release. The `skilllint` and `skill-quality` aliases are transitional; retire them only after checking real consumer usage, announcing a migration, and validating the replacement. The GitHub check action discovers `.skillkit.json` unless portable defaults are explicitly selected. It runs the marketplace validation engine, not the full semantic, behavioral, link, or security review performed or reported separately by `skillkit check`.
+The Python distribution and the Skillkit plugin have independent versions (currently 0.7.0b7 and 0.6.25 respectively); their numbers are not a compatibility assertion. Test a specific pair before release. The `skilllint` and `skill-quality` aliases are transitional; retire them only after checking real consumer usage, announcing a migration, and validating the replacement. The GitHub check action discovers `.skillkit.json` unless portable defaults are explicitly selected. It runs the marketplace validation engine, not the full semantic, behavioral, link, or security review performed or reported separately by `skillkit check`.
 
 The check action discovers the consumer's `.skillkit.json` by default; set
 `portable-defaults: 'true'` to opt out. An explicit `validation-policy-file`
