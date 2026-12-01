@@ -42,6 +42,15 @@ the closest existing skill. Then sort what you know:
 | An implementation detail such as file layout | Defer until the behavior is agreed |
 | An unsafe or high-impact ambiguity | Resolve it before building |
 
+When the user asks what is worth packaging, start with the work they selected,
+even if they have no candidate in mind. Look for everyday requests, repeated
+corrections, and manual workarounds. Capture the user's actual wording and the
+observable miss or extra work. Separate recurrence you can point to from a
+promising one-off. Say what method would change the outcome, inspect the closest
+existing prompt or skill, and use the next preflight step to recommend where it
+belongs. Return that recommendation and one realistic check per candidate.
+If the user asked for ideas, finish with the shortlist and evidence.
+
 A question belongs only if its answer would change the contract. Offer a recommended
 answer with each question.
 

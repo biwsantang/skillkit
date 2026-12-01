@@ -36,6 +36,7 @@ FLAGS = {
     "enforce-action-names",
     "validate-python-hooks",
     "composition-checks",
+    "require-prompt-coverage",
     "allow-plugin-references",
 }
 NAME_ARRAYS = {

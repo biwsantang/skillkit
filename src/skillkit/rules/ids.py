@@ -53,6 +53,8 @@ DUPLICATE_DESCRIPTION = "duplicate-description"
 DUPLICATE_CODE_BLOCK = "duplicate-code-block"
 PARAGRAPH_WORDS = "paragraph-words"
 OUTPUT_CONTRACT = "output-contract"
+PROMPT_COVERAGE = "prompt-coverage"
+PROMPT_CATALOG = "prompt-catalog"
 
 # Provenance
 PROVENANCE_GUIDE = "provenance-guide"

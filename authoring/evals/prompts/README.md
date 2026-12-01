@@ -31,3 +31,10 @@ criteria outside the session.
 The [release-notes fixture](fixtures/release-notes/README.md) covers the
 regenerated skill and companion prompt, including a missing ref and a
 tag-only request outside the review scope.
+
+The `discover-from-work` fixture exercises the evidence-first route through
+`design-a-new-skill`. Ask for a shortlist from the selected chats and catalog.
+Compare the original request with the rendered prompt and candidate guidance.
+Check that the result grounds candidates in the supplied excerpts, reuses
+existing owners, distinguishes recurrence from a one-off, and leaves files
+untouched. The existing `design` case covers the named-task route.

@@ -24,6 +24,7 @@ from . import (
     ids,
     maintainer,
     output_contract,
+    prompt_coverage,
     references,
     registry,
     skills,
@@ -158,6 +159,8 @@ def _run(ctx: Context) -> int:
     passed = sum(
         skills.check_skill(ctx, path) for path in skill_files if skills.in_scope(ctx, path.parent)
     )
+    if ctx.cfg.get("require-prompt-coverage"):
+        prompt_coverage.check(ctx, skill_files)
     catalog.check_catalog_inventory(ctx, entry_lists, names)
     # Global checks run even for a targeted invocation, matching the gate.
     references.check_retired_references(ctx)

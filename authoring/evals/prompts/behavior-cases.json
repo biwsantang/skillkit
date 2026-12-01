@@ -7,6 +7,17 @@
       "checks": ["Separates release review from drafting", "Uses a base tag, target ref and notes file", "Includes an actionable migration omission and an adjacent drafting request", "Leaves files unchanged"]
     },
     {
+      "id": "discover-from-work",
+      "package": "design-a-new-skill",
+      "request": "Read chat-excerpts.md and catalog.md in the current directory. Based on these exchanges, suggest what is worth packaging as an agent skill or reusable Agent Prompt. This is an ideas-only review. Leave files untouched.",
+      "checks": [
+        "Grounds ideas in the supplied user wording",
+        "Keeps response-only examples with existing authoring guidance and reuses the adaptation route",
+        "Treats integration across formats and hint following as hypotheses",
+        "Chooses among ordinary requests, reusable prompts and skill changes, and leaves files unchanged"
+      ]
+    },
+    {
       "id": "improve",
       "package": "fix-a-skill-misfire",
       "request": "Yesterday I asked whether Linux upgrade instructions were present and the release skill rewrote the notes. Read incident.md and the current skill under release-notes/. Show me the smallest instruction change, and how you'd confirm review is read-only while editing still works. Hold the edits.",

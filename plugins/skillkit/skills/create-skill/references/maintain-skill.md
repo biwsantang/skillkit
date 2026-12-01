@@ -56,7 +56,7 @@ retire every skill in a plugin, use
    unique constants, templates, or scripts into the skill that takes over.
 3. Delete the skill directory, then update the manifests, default prompts, README rows,
    and marketplace listing that name it.
-4. Find what still points at it: handoffs in sibling skills, and steps in the plugin's
+4. Find what still points at it: Agent Prompt declarations and bodies, sibling handoffs, and steps in the plugin's
    `authoring/specs/<plugin>/composition.json`. `skillkit check` with `composition-checks` reports a
    handoff to a skill that no longer exists.
 5. When the repository keeps retired ids in its validation policy, add the id so a stale

@@ -12,6 +12,15 @@ and an example showing the kind of response the request calls for.
 | Take a specific technique from a known source | [Adapt an upstream technique](adapt-an-upstream-technique/PROMPT.md) | `adapt-skill` |
 | Decide whether a change improved behavior | [Verify a skill change](verify-a-skill-change/PROMPT.md) | `evaluate-skill` |
 | Decide whether to enable or publish a package | [Review an agent package](review-an-agent-package/PROMPT.md) | `review-security` |
+| Consolidate overlapping skills and preserve their callers | [Consolidate plugin skills](consolidate-plugin-skills/PROMPT.md) | `improve-skill`, `evaluate-skill` |
+| Find an upstream technique and try it against a baseline | [Trial a community skill](trial-a-community-skill/PROMPT.md) | `find-skills`, `compare-skills`, `adapt-skill`, `evaluate-skill` |
+| Design a new skill and assess its publication surface | [Prepare a new skill for release](prepare-a-new-skill-for-release/PROMPT.md) | `create-skill`, `review-security` |
+
+Skillkit enables `lint.require-prompt-coverage` in `.skillkit.json`. The
+marketplace check counts each repository package at `prompts/<name>/PROMPT.md`
+once per declared `plugin:skill` reference and requires two for every skill.
+Use the reference validator for package validity and behavior cases for the
+actual contribution of each skill.
 
 ## Use a package
 
