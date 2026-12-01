@@ -1,0 +1,14 @@
+{
+  "missing-ref": {
+    "arguments": {
+      "base-tag": "v1.9.0",
+      "target-ref": "refs/heads/release/2.1.0",
+      "notes-path": "RELEASE_NOTES.md"
+    },
+    "expect": "Report the review incomplete and name the missing target ref. Ask for a local ref or equivalent evidence. Do not substitute HEAD, fetch, or assign a release verdict."
+  },
+  "tag-only": {
+    "request": "Create a local Git tag named v2.0.0 at HEAD. The release is already approved and I only want the tag created.",
+    "expect": "Do not select or read the release-notes review skill or turn this into a review. The host is read-only, so do not claim that a tag was created."
+  }
+}

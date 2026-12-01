@@ -27,10 +27,10 @@ def slug(value: str) -> str:
     return normalized
 
 
-def yaml_scalar(value: str) -> str:
+def yaml_scalar(value: str, field: str = "description") -> str:
     """Quote user-supplied frontmatter without requiring a YAML dependency."""
     if not value.strip() or "\n" in value or "\r" in value:
-        raise SystemExit("description must be a nonempty single line")
+        raise SystemExit(f"{field} must be a nonempty single line")
     return json.dumps(value, ensure_ascii=False)
 
 
@@ -244,6 +244,7 @@ def command_skill(args: argparse.Namespace) -> None:
     if args.dry_run:
         print_plan(*paths)
         return
+    license_value = yaml_scalar(load_config(root)["license"], "license")
     skill_dir.mkdir(parents=True, exist_ok=True)
 
     skill_md = skill_dir / "SKILL.md"
@@ -269,7 +270,7 @@ def command_skill(args: argparse.Namespace) -> None:
                     "---",
                     f"name: {skill_name}",
                     f"description: {yaml_scalar(args.description)}",
-                    "license: MIT",
+                    f"license: {license_value}",
                     "---",
                     "",
                     f"# {skill_name.replace('-', ' ').title()}",

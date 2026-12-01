@@ -205,6 +205,15 @@ class ScaffoldTest(unittest.TestCase):
         self.assertEqual(codex["interface"]["logo"], "./assets/acme-plugin-logo.svg")
         self.assertTrue((plugin / "assets" / "acme-plugin-logo.svg").is_file())
 
+    def test_skill_inherits_the_repository_license(self) -> None:
+        license_value = "MIT OR Apache-2.0"
+        self.write_config({"license": license_value})
+        plugin = self.create_plugin_and_skill()
+        manifest = json.loads((plugin / ".claude-plugin/plugin.json").read_text())
+        skill = (plugin / "skills/review-sample/SKILL.md").read_text()
+        self.assertEqual(manifest["license"], license_value)
+        self.assertIn(f"license: {json.dumps(license_value)}\n", skill)
+
     def test_contract_skeleton_has_every_heading_and_never_overwrites(self) -> None:
         plugin = self.create_plugin_and_skill()
         skill_id = f"{plugin.name}/{next((plugin / 'skills').iterdir()).name}"
@@ -242,6 +251,8 @@ class ScaffoldTest(unittest.TestCase):
         claude = json.loads((plugin / ".claude-plugin" / "plugin.json").read_text())
         self.assertEqual(claude["author"], {"name": "acme-marketplace"})
         self.assertEqual(claude["license"], "Apache-2.0")
+        skill = (plugin / "skills/review-sample/SKILL.md").read_text()
+        self.assertIn('license: "Apache-2.0"\n', skill)
         self.assertEqual(claude["keywords"], ["sample-kit"])
         self.assertNotIn("repository", claude)
         for key in ("brandColor", "logo", "composerIcon"):

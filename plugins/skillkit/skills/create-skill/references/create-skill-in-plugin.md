@@ -33,7 +33,9 @@ After the behavior and primary type are established, the existing scaffold accep
 `--knowledge` also selects the routed domain reference. Preview with `--dry-run`. Replace every
 `TODO(skillkit)` marker with task-specific decisions and examples before publishing.
 Use `check-skill <plugin>/<skill> --ready` to reject remaining scaffold markers.
-The starter is not a finished skill or a required set of headings. Existing skills
+New skills use the repository license from `.skillkit.json`, the same default
+as generated plugin manifests. The starter is not a finished skill or a
+required set of headings. Existing skills
 are not overwritten; review and edit their established design instead.
 
 ```sh
