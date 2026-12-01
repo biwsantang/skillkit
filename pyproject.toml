@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "biwsantang-skillkit"
-version = "0.7.0b6"
+version = "0.7.0b7"
 description = "Create, check, and evaluate agent skills and plugin marketplaces."
 readme = "README.md"
 authors = [{name = "biwsantang"}]
