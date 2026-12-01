@@ -11,25 +11,36 @@ than inventing requirements.
 
 ## Design from a real request
 
-Start with a recurring user goal, not a list of skills to cover. Collect a
-realistic request, relevant context, existing work and desired result. Inspect
-nearby skills and prompts: explain what this prompt contributes beyond routing.
-Let the task determine its structure; a teaching conversation, security audit
-and engineering migration need different decisions and outputs.
+Start with a real request, the evidence available, and the result the user needs.
+Inspect nearby prompts and skills before adding either. Choose by what should
+remain reusable:
 
-Write a coherent request someone could send: state the outcome and the context
-needed to pursue it. For substantial work describe the consequential approach,
-checks, decisions, communication and recovery; keep a simple task simple.
-Specify observable actions and evidence, not a private reasoning transcript.
-Do not turn every task into a fixed lifecycle or impose a universal output shape.
-Show examples when helpful. Do not present an authored preview as an actual run.
+| Need | Authoring choice |
+| --- | --- |
+| A repeatable request with variable inputs or a specific deliverable | Use a prompt. Add skills only where reusable expertise improves the result. |
+| A repeatable workflow or decision rule for many different requests | Use a skill. An ordinary request can be enough to use it. |
+| A recurring task that needs both a user-facing contract and reusable expertise | Put the inputs, scope, audience, and requested result in the prompt. Keep workflow, tools, evidence, and failure handling in the owning skills. |
 
-Add only arguments needed to customize the task. Every declared argument needs
-a supplied string at render time; optional context can stay in the request.
-Declare only capabilities that serve the journey. Every declared skill or MCP
-reference must be named in a body instruction explaining its role. Integrate
-it where the work calls for it, and describe a useful fallback when needed.
-References do not install, invoke, or authorize capabilities.
+Write the request in the user's language. Include only the consequential
+decisions, checks, communication, and recovery the task needs. Describe
+observable outcomes and let simple tasks stay simple. Every declared argument
+needs a supplied string at render time; optional context can stay in the
+request.
+
+A prompt can reuse a skill across audiences or coordinate several skills in
+one task. Give each reference a distinct responsibility and explain when to
+use it. Where one skill depends on another, name what it should receive, such
+as a shortlist, a proposed decision, or a verified finding. Distinguish
+required steps, conditional specialists, and alternatives or fallbacks. For
+example, a direction-setting prompt can use `thinkkit:decide` to compare real
+choices and `thinkkit:challenge` to stress-test the assumption most likely to
+reverse the recommendation. Use the result to qualify or revise the choice.
+Respect the user's authorization and the client's permissions.
+
+Every declared skill or MCP reference must be named in a body instruction
+that explains its role. When one is unavailable, make the missing capability
+visible, continue using a bounded fallback where the evidence allows, or state
+the blocker. References do not install, invoke, or authorize capabilities.
 
 ## Review and evaluate
 
@@ -70,7 +81,10 @@ security. Use `skillkit prompt` with a trusted, version-pinned reference
 validator. A valid package does not establish client behavior or quality.
 Compare the original natural request, the previous prompt, and the candidate
 against the same realistic fixture and capabilities where comparison is useful.
-Inspect actual outcomes and traces. Include failure, missing-capability,
-interaction or multi-turn cases when they matter; record which were run and
-which remain only planned. Use the existing evaluation workflow rather than
-creating a separate execution framework.
+For a combined workflow, check the result and the decision or evidence that
+passed between roles. A list of skill names or an invocation on its own
+does not establish contribution. Inspect the response, artifacts, and trace
+for appropriate skill selection, permission boundaries, and useful recovery
+when a needed skill or input is missing. Include adjacent negatives and
+interaction or multi-turn cases when they matter. Record which were run and
+which remain planned. Use the existing evaluation workflow for these checks.

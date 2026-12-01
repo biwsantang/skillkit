@@ -27,3 +27,7 @@ with the Skillkit instructions available and the fixture as its working
 directory. Use the supplied source files, keep fixture writes disabled,
 and inspect trace actions and the response. Keep example answers and grading
 criteria outside the session.
+
+The [release-notes fixture](fixtures/release-notes/README.md) covers the
+regenerated skill and companion prompt, including a missing ref and a
+tag-only request outside the review scope.

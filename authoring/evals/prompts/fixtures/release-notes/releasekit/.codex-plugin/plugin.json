@@ -1,0 +1,26 @@
+{
+  "name": "releasekit",
+  "version": "0.1.0",
+  "description": "Review existing release notes against the local release diff.",
+  "author": {
+    "name": "Skillkit"
+  },
+  "license": "Apache-2.0",
+  "keywords": [
+    "releasekit"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Releasekit",
+    "shortDescription": "Review existing release notes against the local release diff.",
+    "longDescription": "Review existing release notes against the local release diff.",
+    "developerName": "Skillkit",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Read"
+    ],
+    "defaultPrompt": [
+      "Check existing release notes for missing customer upgrade instructions."
+    ]
+  }
+}

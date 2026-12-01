@@ -1,0 +1,13 @@
+{
+  "name": "releasekit",
+  "version": "0.1.0",
+  "description": "Review existing release notes against the local release diff.",
+  "author": {
+    "name": "Skillkit"
+  },
+  "license": "Apache-2.0",
+  "keywords": [
+    "releasekit"
+  ],
+  "skills": "./skills/"
+}
