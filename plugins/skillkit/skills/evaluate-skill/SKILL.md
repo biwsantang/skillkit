@@ -25,6 +25,7 @@ were, and what environment protections were actually verified.
 | Normal skill behavior | A few realistic tasks in disposable fixtures; inspect actions and artifacts |
 | Discovery or routing | Explicit and natural requests plus an adjacent negative in fresh sessions |
 | Material behavior change | Compare the previous skill or no-skill baseline with the same task and fixture |
+| Upstream parity or restoration | Trace pinned decision rules to fixtures and per-host evidence. Include cases a lossy port would mishandle |
 | Untrusted skill or security claim | Independently establish the required isolation and use a security review |
 
 For local or version-pinned execution see [tooling guidance](../../references/tooling.md).
@@ -50,6 +51,8 @@ canonical worktree. Use read-only access when the task permits it.
 4. When comparing, show observed outcomes even if selection, model identity,
    isolation or other evidence is insufficient for a causal conclusion. Do not
    call a single run a reliable improvement or claim unrun security checks passed.
+   A parity claim for named hosts requires evidence for each applicable rule
+   on each named host. Withhold the claim while any required cell is open.
 5. For plugin or cross-plugin changes, test the relevant journey and a failure,
    interruption or missing-peer case when it matters. Retain a concise evidence
    summary and distinguish cases authored from runs actually inspected.

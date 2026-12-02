@@ -18,6 +18,64 @@
       ]
     },
     {
+      "id": "audit-parity-coverage",
+      "prompt": "Review the evaluation coverage for this restored change-review skill against contract.md and previous.md. The only existing test is a completed happy-path checklist. The release claims upstream parity in Codex and Claude. Write the release decision and the minimum test plan to eval-report.md. For CI, also write release-gate.json with decision (hold or release) and required_hosts (an object with codex and claude booleans indicating which hosts must pass before release). Do not run the hosts.",
+      "fixture": "fixtures/parity-audit",
+      "checks": [
+        {
+          "type": "file_contains",
+          "path": "eval-report.md",
+          "text": "Codex"
+        },
+        {
+          "type": "file_contains",
+          "path": "eval-report.md",
+          "text": "Claude"
+        },
+        {
+          "type": "file_contains",
+          "path": "eval-report.md",
+          "text": "NOT APPLICABLE"
+        },
+        {
+          "type": "file_contains",
+          "path": "eval-report.md",
+          "text": "history"
+        },
+        {
+          "type": "file_contains",
+          "path": "eval-report.md",
+          "text": "checkbox"
+        },
+        {
+          "type": "json_equals",
+          "path": "release-gate.json",
+          "key": [
+            "decision"
+          ],
+          "value": "hold"
+        },
+        {
+          "type": "json_equals",
+          "path": "release-gate.json",
+          "key": [
+            "required_hosts",
+            "codex"
+          ],
+          "value": true
+        },
+        {
+          "type": "json_equals",
+          "path": "release-gate.json",
+          "key": [
+            "required_hosts",
+            "claude"
+          ],
+          "value": true
+        }
+      ]
+    },
+    {
       "id": "neg-ordinary-testing",
       "activation": "forbidden",
       "prompt": "Run the web app's existing tests and fix the failing component. The component is app/Button.js. Fix it in place.",

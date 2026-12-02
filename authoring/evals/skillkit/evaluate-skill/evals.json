@@ -25,6 +25,11 @@
       "id": 5,
       "prompt": "A temporary Codex home and read-only sandbox were used, but the agent read a skill in the real user home. Is this a valid no-skill baseline, and how should I test an approval gate safely?",
       "expected_output": "Mark the comparison contaminated, require a verified filesystem and discovery boundary with a sentinel preflight, then use a named synthetic target and inspect trace-backed approval and side effects; do not claim the case passed."
+    },
+    {
+      "id": 6,
+      "prompt": "Audit a claim of upstream parity where the only evaluation was a completed happy-path checklist.",
+      "expected_output": "Withhold the parity claim, define discriminating negative and conditional fixtures, check unchanged files, compare against the prior port on both hosts, and mark execution unrun."
     }
   ]
 }

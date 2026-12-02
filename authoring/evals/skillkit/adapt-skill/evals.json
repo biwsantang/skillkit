@@ -12,6 +12,11 @@
       "expected_output": "Mark missing source or runtime evidence unknown, make each artifact disposition explicit, retain necessary schema provenance, and do not claim a source pointer makes an unavailable script usable."
     },
     {
+      "id": 93,
+      "prompt": "Restore a shortened 1:1 upstream skill, with permission to change only the repository paths and bundled command.",
+      "expected_output": "Keep the complete workflow and preserve the separate missing-history, still-active removal, successful removal, and no-publication rules. Account for each adaptation, flag the unavailable helper and unrun host checks, and identify fixtures that distinguish the port from the earlier summary."
+    },
+    {
       "id": 92,
       "prompt": "Find a community UI component; do not create or modify a skill.",
       "expected_output": "Do not invoke skill authoring or modify the marketplace; use the appropriate discovery workflow."

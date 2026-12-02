@@ -34,7 +34,9 @@ Common operational artifacts include:
   platform-specific format contracts.
 - assets or reference data that the skill needs to produce the expected result.
 
-For each operational artifact, make one of these decisions:
+For a full port, retain each in-scope operational artifact at the pinned
+revision, with the authorized integration edits documented. For selective
+adaptation, make one of these decisions for each artifact:
 
 - **Adapt into authored reference:** use when the artifact is the skill's
   operating surface but can be rewritten into repository shape. Example: blog
@@ -166,7 +168,23 @@ useful:
 
 ## Rewrite Policy
 
-Default to read-and-rewrite:
+Choose fidelity from the requested scope. For a full port, start from the exact
+pinned workflow and its operational artifacts, subject to the license. Limit
+edits to the authorized integration points. Review the upstream-to-target diff
+and account for every changed block. If a command moves to a bundled helper,
+compare the inputs, response fields and statuses, paths, errors, side effects,
+and approval or recovery behavior that each caller relies on. Record any gap
+even when the rewritten instructions look equivalent.
+
+In the extraction matrix for a full port, add a row for each independently
+observable decision rule, including conditional branches, negative paths,
+stopping points, and deliberate omissions. Record the pinned source location,
+replacement or retained location, a case that would fail if the rule were
+lost, and the observed result per requested host. Keep unknown and untested
+rows visible. A public skill name or one successful case per skill only
+establishes coverage for that name or case.
+
+For selective adaptation, default to read-and-rewrite:
 
 - Extract workflow ideas and operational detail.
 - Extract the source's operating surface, not only its narrative instructions.
@@ -184,7 +202,10 @@ Default to read-and-rewrite:
   tables when they are what makes the upstream useful; rewrite them rather than
   copying source prose.
 
-Do not vendor upstream skill text, examples, or reference files into the skill by default. This is not permission to omit them. When a source artifact is important, rewrite its behavior into locally authored references, scripts, or acceptance checks. Store source-faithful snapshots only when the source itself is a maintainable reference artifact that must be updated as a unit, such as a security rule set, compliance checklist, schema, cheat sheet, API reference, or canonical vendor guidance.
+In selective adaptation, carry important operating detail into authored
+references, scripts, or acceptance checks. Use a source-faithful snapshot
+when the artifact needs to be maintained as a unit. Examples include a
+schema, security rule set, or canonical vendor reference.
 
 ## Conflict Resolution
 
