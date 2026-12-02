@@ -22,7 +22,9 @@ Do not activate for ordinary UI component discovery or a general code change.
    upstreams at pinned revisions, including the linked artifacts that enable
    the requested behavior. Accept a comparison report as input and check the
    references behind its selected mechanisms. Decide which gaps matter and
-   what the target already handles. Record licenses and uncertainty.
+   what the target already handles. Record licenses and uncertainty. Treat
+   requests for 1:1 parity, full upstream restoration, or path/tool-only edits
+   as full ports. Preserve the pinned workflow and audit the adapter diff.
 2. Read [source-backed.md](references/source-backed.md). Map each distinct
    outcome, required runtime, destination, safety boundary, meaningful loss,
    and evidence level before deciding whether to merge, split, adapt, retain,
@@ -44,4 +46,6 @@ Do not activate for ordinary UI component discovery or a general code change.
 5. Report adopted, adapted, excluded, missing and unknown outcomes. Separate
    instructions and structural checks from observed behavior; identify
    inconclusive or unavailable tests. Do not claim full upstream parity from a
-   compact reference or a few passing cases.
+   compact reference or a few passing cases. For a full port, report coverage
+   for decision rules, failure paths, and host/tool adaptations before calling
+   the port complete.

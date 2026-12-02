@@ -5,6 +5,18 @@ that the fixture, host agent, credentials, or tools provide a
 security boundary. Never evaluate untrusted code or high-risk actions without
 independently established isolation and an appropriate security review.
 
+For full upstream parity, use the adaptation map to select branch-level cases.
+A happy path can pass a shortened workflow. Include fixtures where an omitted
+rule changes the outcome, such as a verified removal versus missing history,
+a missing optional input versus partial required evidence, or a stale write
+request versus the same request with current approval. Check the agent's
+decision and effects on files, including which files must remain unchanged.
+Compare candidate and previous port under comparable conditions when the
+claim is that missing behavior was restored. Report helper contracts and
+agent outcomes separately, and mark each unrun branch and host explicitly.
+When the requested parity claim covers multiple hosts, require evidence for
+each applicable rule on each requested host or withhold that parity claim.
+
 ## Choose the depth
 
 Use static validation for simple edits; use a few realistic fixture tasks for
@@ -35,7 +47,10 @@ skillkit eval --suite /path/to/suite.json --skill /path/to/skill \
 ```
 
 By default only the candidate runs. `--baseline none` adds a no-skill run;
-`--baseline /path/to/previous-skill` uses an older version. `--access read-only`
+`--baseline /path/to/previous-skill` uses an older version. Pass the directory
+containing that version's `SKILL.md`. For a prose-only baseline, prepare an
+equivalent skill fixture before proposing a runnable comparison.
+`--access read-only`
 requests read-only tools; the default `workspace` permits fixture editing.
 Codex uses its workspace-write or read-only mode. Claude uses Read, Glob, Grep,
 Skill, and, for workspace access, Write and Edit; `--allow-shell` additionally

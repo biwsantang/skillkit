@@ -43,6 +43,12 @@ material. Review outputs and trace evidence; distinguish unrun cases from
 graded cases. This revision adds cases but does not claim behavioral scores.
 Rollback by reverting the new skill and its package discovery changes.
 
+The [parity audit fixture](../../evals/skillkit/evaluate-skill/suite.json)
+checks that a tester withholds a release decision based on a single happy path.
+The plan must cover absent tracking, partially unreadable tracking, removal
+baseline recovery, and unchanged files on both hosts. The prompt asks the
+tester to plan these cases without running them.
+
 The source-adaptation follow-up adds a case for contaminated baselines and
 incomplete motion sampling. That case is authored but has not been run as a
 standalone evaluator comparison. The new `adapt-skill` synthetic comparison

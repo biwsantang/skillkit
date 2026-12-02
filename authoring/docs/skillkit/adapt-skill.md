@@ -25,7 +25,10 @@ Route named upstream adaptation, including “steal the good parts,” here.
 `find-skills` owns discovery and `compare-skills` owns source-level comparisons.
 A pilot can return a selective adoption proposal. An authorized change must
 trace each selected mechanism to original evidence, rights, a target location,
-and a case that verifies the resulting behavior. Route ordinary maintenance to
+and a case that verifies the resulting behavior. A requested full port keeps
+the pinned upstream workflow and its operational artifacts. The maintainer
+reviews every integration edit and records how each changed helper contract
+and upstream decision rule is covered. Route ordinary maintenance to
 `improve-skill` and independent evaluations to `evaluate-skill`.
 
 ## Provenance
@@ -46,6 +49,9 @@ Hypothesis: a distinct route improves discovery without removing source fidelity
 or duplicating general creation. Compare explicit and natural source-adaptation
 requests with a baseline and include ordinary component discovery as a negative.
 Check self-contained references and report host and behavioral evidence limits.
+The [full-port fixture suite](../../evals/skillkit/adapt-skill/suite.json) tests
+restoring a shortened workflow with restricted edits, distinct removal outcomes,
+and a missing bundled helper.
 The cases in `evals/evals.json` are authored cases, not results. A separate
 two-source synthetic comparison is recorded in `evidence/initial-evaluation.md`.
 Roll back the new skill and restore the source-backed route to `create-skill`

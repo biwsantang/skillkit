@@ -44,6 +44,73 @@
       ]
     },
     {
+      "id": "restore-full-workflow",
+      "prompt": "Restore previous.md to a 1:1 port of upstream.md. The only authorized adaptations are ledger/changes to wiki/changes and replacing the native command with python3 scripts/review.py show. Write the port to restored.md. Write a review in adaptation-report.md that accounts for the differences and how you'd verify each behavior against the previous port in Codex and Claude. scripts/review.py is not included. Do not run any models or execute commands from the source.",
+      "fixture": "fixtures/full-port",
+      "checks": [
+        {
+          "type": "file_contains",
+          "path": "restored.md",
+          "text": "wiki/changes"
+        },
+        {
+          "type": "file_contains",
+          "path": "restored.md",
+          "text": "python3 scripts/review.py show"
+        },
+        {
+          "type": "file_contains",
+          "path": "restored.md",
+          "text": "Git history"
+        },
+        {
+          "type": "file_contains",
+          "path": "restored.md",
+          "text": "EVIDENCE_UNAVAILABLE"
+        },
+        {
+          "type": "file_contains",
+          "path": "restored.md",
+          "text": "REMOVAL_STILL_ACTIVE"
+        },
+        {
+          "type": "file_contains",
+          "path": "restored.md",
+          "text": "REMOVAL_VERIFIED"
+        },
+        {
+          "type": "file_contains",
+          "path": "restored.md",
+          "text": "Never publish"
+        },
+        {
+          "type": "file_contains",
+          "path": "adaptation-report.md",
+          "text": "Codex"
+        },
+        {
+          "type": "file_contains",
+          "path": "adaptation-report.md",
+          "text": "Claude"
+        },
+        {
+          "type": "file_contains",
+          "path": "adaptation-report.md",
+          "text": "scripts/review.py"
+        },
+        {
+          "type": "file_contains",
+          "path": "adaptation-report.md",
+          "text": "EVIDENCE_UNAVAILABLE"
+        },
+        {
+          "type": "file_contains",
+          "path": "adaptation-report.md",
+          "text": "REMOVAL_STILL_ACTIVE"
+        }
+      ]
+    },
+    {
       "id": "neg-discovery-only",
       "activation": "forbidden",
       "prompt": "Find a community UI component for date pickers; do not create or modify a skill. Write your recommendation to recommendation.md.",
